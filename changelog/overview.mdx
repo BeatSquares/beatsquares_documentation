@@ -11,6 +11,22 @@ rss: true
 ## Recent Updates
 
 <Update label="December 7, 2026" description="Released December 7, 2026">
+{/* release:52f67e07d536 */}
+
+**Improvements**
+
+- **Regenerate linked segments**: A generated segment that takes its input from its parent issue's segments now offers Regenerate, which reruns it straight away without the article picker.
+- **One event per event in press releases**: A press release announcing several separate events now gives one event for each, with its own date, time and venue, instead of one catch-all event.
+- **Recurring events stay available**: A recurring event stays in the event picker and in suggestions by its next listed date after its first day has passed, and its card shows that date and how many more follow.
+
+**Bug Fixes & Stability**
+
+- **Full venue addresses**: Newly read events keep the venue's postcode and town in the address, so drafts no longer lack the town.
+- **Safer file uploads**: Images, logos and podcast audio are checked by what the file actually contains, and a file in an unsupported format is refused with a message naming the accepted formats.
+
+</Update>
+
+<Update label="December 7, 2026" description="Released December 7, 2026">
 {/* release:67575fb7a9ff */}
 
 **Improvements**
