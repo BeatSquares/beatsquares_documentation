@@ -11,6 +11,20 @@ rss: true
 ## Recent Updates
 
 <Update label="December 15, 2026" description="Released December 15, 2026">
+{/* release:983a24a52380 */}
+
+**Improvements**
+
+- **Clearer messages for an unconfirmed send**: When a newsletter's send has not been confirmed yet, the messages refusing an edit, delete or new post say so, and a refused post no longer restarts the wait before the next try.
+
+**Bug Fixes & Stability**
+
+- **Brevo actions keep working on busy accounts**: Post now, Schedule, Cancel, Back to editing and Delete no longer fail with a Brevo rate-limit error on accounts with many open newsletters, though a newsletter sent from Brevo itself can take longer to show as Published.
+- **Newsletters go out as stored**: A newsletter posted through Brevo is sent as it is stored when its send starts, so a change saved just before posting, such as a newly generated subject line, is lost far less often.
+
+</Update>
+
+<Update label="December 15, 2026" description="Released December 15, 2026">
 {/* release:cf07a750f000 */}
 
 **Improvements**
