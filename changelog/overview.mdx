@@ -11,6 +11,28 @@ rss: true
 ## Recent Updates
 
 <Update label="December 17, 2026" description="Released December 17, 2026">
+{/* release:0ed67fa33886 */}
+
+**New Features**
+
+- **Stop a thread rewrite**: When you regenerate one post of an X or Bluesky thread, Keep current stops the rewrite and keeps the text you had.
+
+**Improvements**
+
+- **AI images survive a reload**: Images being generated in the image library stay in view after a reload or in another browser, and the previous images can still be picked meanwhile.
+- **Clear waits with Try again**: Tag and mention suggestions, article import and saving a poll say what they are waiting for and offer Try again when they fail.
+- **Thread posts show they are being rewritten**: A post being regenerated shows its old text dimmed, is marked as generating in the post overview, and Publish and Schedule wait until it is done.
+- **Consistent generating mark**: The post strips of the LinkedIn and Instagram editors mark a post being generated without covering its thumbnail.
+
+**Bug Fixes & Stability**
+
+- **Failed AI images are reported**: A failed image shows its reason with Try again, and in a partly failed set the images that worked are shown and only the missing ones are made again.
+- **Article import no longer hangs**: Importing an article from its address ends with a clear timeout message after five minutes instead of waiting indefinitely.
+- **Your edit is kept**: Text typed into a thread post before regenerating it comes back when the rewrite is stopped or brings no new text.
+
+</Update>
+
+<Update label="December 17, 2026" description="Released December 17, 2026">
 {/* release:df0373d37d83 */}
 
 **Bug Fixes & Stability**
