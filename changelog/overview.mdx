@@ -10,6 +10,46 @@ rss: true
 
 ## Recent Updates
 
+<Update label="December 18, 2026" description="Released December 18, 2026">
+{/* release:274554d8dcc8 */}
+
+**New Features**
+
+- **Generation status on Square cards**: Each Square's card on the overview says how many of its items are generating or have failed.
+- **Keep current**: When the AI writes a segment, slide, tile, post text, podcast script or WhatsApp message again, the old version stays visible and Keep current stops the run and keeps it as it was.
+- **Carousels and threads show up at once**: A carousel or thread made from one article is in the Square's list right after the click, as Generating or as Failed with Try again.
+
+**Improvements**
+
+- **Generating and Failed in every list**: Every type of item reads Generating while it is made, and an item whose generation failed reads Failed with a prompt to open it and try again.
+- **Failures shown in place**: A failed generation shows its reason and Try again where the content goes, and text that was already there stays editable.
+- **Buttons say what they wait for**: While a part is still being written, Generate post, Publish and Schedule say so, and a click goes to that part.
+- **Builds shown where the result appears**: While a post or newsletter is built, the preview shows it in outline, and the newsletter stays on screen after Publish.
+- **Clear reasons for failed builds and publishing**: A failed post or newsletter build shows its reason with Try again, and a refused Publish of a newsletter or podcast says why.
+- **WhatsApp messages start at once**: The dialog closes at the click and the new message shows in the list as Generating.
+- **Change article keeps edited work**: Changing the article of a carousel or thread keeps the old item if it was changed after the click.
+- **Subject line generation you can stop**: Generating a newsletter's subject line survives a reload and can be stopped with Keep current.
+- **Long task lists scroll**: The "What's next" list behind the progress badge scrolls inside its popover, with a fade that shows more is below.
+- **Action bar fits on phones**: The editors' action bar wraps, so Publish and Schedule stay on screen.
+
+**Bug Fixes & Stability**
+
+- **No more outdated polls**: A WhatsApp poll whose new version is blank or half written can no longer be published or scheduled in its older form, and empty messages or unfinished polls can no longer be verified, scheduled or published.
+- **Sources stay right after a failed Change article**: Verifying the old text keeps it linked to its own article.
+- **Lost newsletter runs end clearly**: A newsletter whose automatic run was lost turns Failed with Try again and can be deleted, a retry no longer creates a second copy, and a partly written one opens in its editor.
+- **Late results no longer overwrite edits**: A subject line, podcast metadata or other generation that finishes late no longer writes over what an editor changed meanwhile.
+- **Stuck podcasts and previews fail cleanly**: A podcast stuck on publishing turns Failed after 20 minutes, and a preview that never finishes fails after 10 minutes, both with Try again.
+- **Lost connections handled**: A connection that drops during a click shows a clear message instead of an error page.
+- **Changes from another tab are respected**: A generation started elsewhere closes the open editor, so a later save no longer puts the old text back.
+- **Unreadable facts no longer fail a carousel**: A carousel or thread from one article, or a regenerated tile, no longer fails as a whole when one fact cannot be read.
+- **Typed words over formatted tile text show**: Words typed over a tile's own text appear even when that text has a bold or italic word or a line break.
+- **Names with an ampersand are kept**: Text on tiles and in newsletters that ends in a name like "H&M" keeps its "&".
+- **Undo all changes waits for a save**: Undo all changes in the social post editor waits for a save to finish, and a refused save no longer replaces what the editor typed.
+- **Clearer Instagram font message**: When a tile's font cannot be found, the message talks about the tile instead of a PDF.
+- **Post again after a failed Instagram post**: Post again and Schedule wait until the connected accounts load, and Post again returns once Instagram's 24-hour limit has passed.
+
+</Update>
+
 <Update label="December 17, 2026" description="Released December 17, 2026">
 {/* release:0ed67fa33886 */}
 
