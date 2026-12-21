@@ -42,11 +42,18 @@
                   "core-features/podcast-player-embeds"
                 ]
               },
-              "core-features/creating-newsletters",
+              {
+                "group": "Newsletter",
+                "pages": [
+                  "core-features/creating-newsletters",
+                  "core-features/edit-and-publish-a-newsletter-issue"
+                ]
+              },
               {
                 "group": "WhatsApp",
                 "pages": [
-                  "core-features/creating-whatsapp-messages"
+                  "core-features/creating-whatsapp-messages",
+                  "core-features/schedule-a-whatsapp-message"
                 ]
               },
               {
