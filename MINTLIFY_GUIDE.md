@@ -670,7 +670,7 @@ Summary of what was accomplished.
 
 ### API Reference Template
 
-```mdx
+````mdx
 ---
 title: "API Endpoint Name"
 description: "Description of what this endpoint does"
@@ -758,7 +758,7 @@ response = requests.post(
     Server error occurred
   </Accordion>
 </AccordionGroup>
-```
+````
 
 ---
 
@@ -886,7 +886,7 @@ description: "Common questions and answers about BeatSquares"
 
 ### Component Cheat Sheet
 
-```mdx
+````mdx
 <!-- Callouts -->
 <Note>Note text</Note>
 <Warning>Warning text</Warning>
@@ -932,7 +932,7 @@ code
   <Card>...</Card>
   <Card>...</Card>
 </CardGroup>
-```
+````
 
 ---
 
