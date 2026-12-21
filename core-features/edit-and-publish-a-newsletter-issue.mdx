@@ -1,0 +1,74 @@
+---
+title: "Edit and publish a newsletter Issue"
+description: "Fill the segments of an Issue, check them, and publish the finished newsletter."
+---
+
+An Issue is one edition of your newsletter. It is made of segments, in the order your Square's layout sets. You fill each segment with an article, edit the text BeatSquares writes, and verify it. Once every segment is verified you publish the Issue: BeatSquares builds the finished newsletter and marks the Issue **Ready**. From there you copy the HTML or push it to Brevo as a draft campaign.
+
+<Note>
+  The layout of an Issue, its segments and its look come from your Square's setup, which our team prepares. If **Create Newsletter** is greyed out, the Square has no layout yet: contact us.
+</Note>
+
+## Open or create the Issue
+
+On the Dashboard, open your newsletter Square. Click an Issue in the list, or click **Create Newsletter** to start a new one. The Issue opens in a panel. Click the pencil next to its name to rename it.
+
+## Fill and check each segment
+
+<Steps>
+  <Step title="Add an article">
+    In an empty segment, click **Add item to** *segment name*. In **Add content to** *segment name*, search or filter the articles, tick one and click **Generate**. BeatSquares writes the segment's text; the article you picked is shown on the right.
+
+    <Frame>
+      ![The Add content dialog with articles to pick for a segment](/images/newsletter-issue/add-content.png)
+    </Frame>
+  </Step>
+  <Step title="Edit the text">
+    Click the text to edit it. Before you verify, you can switch between **Variant 1**, **Variant 2** and **Variant 3** to compare versions; a verified segment keeps its variant. Use the toolbar for bold, links, lists and more. Click **Save** (the disk icon) when you are done.
+  </Step>
+  <Step title="Verify it">
+    Click **Verify** (the check mark) in the segment's toolbar. The segment gets a green check, and the bar at the bottom counts it, for example *1 / 4 segments verified*.
+
+    <Frame>
+      ![A verified segment with its toolbar, and the count of verified segments at the bottom](/images/newsletter-issue/segment-verified.png)
+    </Frame>
+  </Step>
+  <Step title="Repeat for the other segments">
+    Do the same for each segment. The toolbar also lets you move a segment up or down, delete it, or **Regenerate** its text.
+  </Step>
+  <Step title="Generate the segments written from the others">
+    Some layouts have segments that BeatSquares writes from the rest of the Issue. Instead of **Add item to…** such a segment shows **Generate** and its name. It stays greyed out with *Verify all segments first* while a segment that has text is not verified; empty segments do not hold it back. BeatSquares writes it from the verified segments, so fill and verify the others first. Then click it, edit the text and verify it like the others.
+  </Step>
+</Steps>
+
+<Note>
+  Editing a verified segment and saving it makes it unverified again. Verify it once more before you publish.
+</Note>
+
+## Publish
+
+When the bar shows every segment verified, for example *4 / 4 segments verified*, click **Publish**. BeatSquares builds the newsletter (the button reads *Generating…* for a moment) and shows the finished version. In the Square's list the Issue is now marked **Ready**.
+
+<Frame>
+  ![A published Issue showing the finished newsletter, with Copy HTML and Push to Brevo at the bottom](/images/newsletter-issue/published.png)
+</Frame>
+
+At the bottom you now have:
+
+- **Copy HTML** copies the finished newsletter, to paste into your own email tool.
+- **Push to Brevo** creates a draft campaign in your Brevo account. A message confirms *Pushed to Brevo*, and the list shows **Draft in Brevo** under **Ready**. You send the campaign from Brevo. The arrow next to the button offers **Send test email**.
+- **Back to editing** reopens the segments for changes.
+
+<Frame>
+  ![The Square's list with the Issue marked Ready and Draft in Brevo](/images/newsletter-issue/list-ready.png)
+</Frame>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Create Newsletter** is greyed out | The Square has no newsletter layout yet. | Contact us. |
+| A segment reads *Verify all segments first* | BeatSquares writes it from the other segments, and one of them that has text is not verified. | Verify the other segments, then click **Generate** on it. |
+| **Publish** is greyed out, *Verify 1 more segment* (or more) | Some segments are not verified, or were edited after verifying. | Verify the segments without a green check. |
+| **Push to Brevo** is greyed out, *Brevo API key is not configured in Organization Settings.* | Your organization is not connected to Brevo. | An Admin adds the Brevo API key under **Settings** → **Brevo**. |
+| **Push to Brevo** is greyed out, *Brevo sender is not configured for this Square.* | The Square has no Brevo sender. | An Admin sets the sender in the Square's **Settings** → **Brevo**. |
