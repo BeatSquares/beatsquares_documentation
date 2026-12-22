@@ -84,6 +84,12 @@
                 ]
               },
               {
+                "group": "Bluesky",
+                "pages": [
+                  "core-features/create-and-post-on-bluesky"
+                ]
+              },
+              {
                 "group": "Templates",
                 "pages": [
                   "core-features/structured-templates"

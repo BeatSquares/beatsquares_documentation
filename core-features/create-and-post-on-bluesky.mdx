@@ -1,0 +1,185 @@
+---
+title: "Create and post a Bluesky post or thread"
+description: "Build a Bluesky post or thread from an article, edit text, attach images and alt text on post 1, verify each post, publish or schedule, and resume a thread that stopped partway."
+---
+
+A Bluesky Square builds a single post or multi-post thread whole from one article (a single post is a thread of 1, up to 15 posts per thread). BeatSquares automatically appends the article link to the end of **post 1** when the thread is built, and decorates links to the source article with any **Link tracking** parameters an Admin configured in the Square's **Settings** → **Publishing** tab.
+
+- When you click **Publish**, BeatSquares sends **post 1** as a new Bluesky post (tagged with the article's language when known) and sends posts 2 onward in order as replies in that thread. While sending, the thread reads **Posting** in the header and **Sending** in the Square's list. Once every post is on Bluesky, it reads **Live** (**Published** in the list) and becomes read-only.
+- When you click **Schedule**, you pick a future date and time (at least 5 minutes ahead). The thread waits as **Scheduled** and goes out automatically at that time. Until it starts sending, you can cancel the schedule with **Cancel schedule** to edit or post it right away.
+- If a thread stops partway through sending, it reads **Failed** and opens on **Edit** with a banner explaining what happened and which post stopped it. Posts that already went out stay live on Bluesky and stay locked at the start of the thread; once you fix the remaining posts, **Post again** continues from the first post not yet on Bluesky.
+
+<Note>
+  Posting to Bluesky requires a Bluesky account connected by an Admin under **Settings** → **Social accounts** and assigned to your Square by our team ([support@beatsquares.com](mailto:support@beatsquares.com)), along with a configured thread Blueprint. If a Square has owners, only its owners can publish or schedule its posts.
+</Note>
+
+## Build a Bluesky post or thread from an article
+
+<Steps>
+  <Step title="Open your Bluesky Square and click Thread from an article">
+    On the Dashboard, open your Bluesky Square and click **Thread from an article**. The **Thread from one article** picker opens.
+  </Step>
+  <Step title="Choose one article and click Build thread">
+    Select an article in the **Articles** tab (or another content tab, such as press releases, if your Square's setup accepts them). Use **Search title or keywords...**, **URL**, or **Source** to filter the list, check **Show used** to include articles already used in published posts, or click **Add article** to add a new one.
+
+    Click **Build thread**.
+
+    <Frame>
+      ![The Thread from one article picker dialog with an article selected and the Build thread button enabled](/images/bluesky/article-picker.png)
+    </Frame>
+  </Step>
+  <Step title="Open the generated thread">
+    The picker closes and your new thread appears in the Square's list under the article's title, marked **From one article** and **Generating**.
+
+    Once BeatSquares finishes writing the posts, the status changes to **New** (or you can click it while **Generating** to watch the progress outline). Click the item in the list to open it on the **Edit** tab.
+  </Step>
+</Steps>
+
+## Edit, attach images and alt text, and verify each post
+
+Every post in a thread must be verified before you can publish or schedule it.
+
+<Steps>
+  <Step title="Review and edit each post's text">
+    The **Posts** card lists every post in the strip at the top alongside your verified progress (for example, `3 of 4 verified`) and the thread cap (`4/15 posts`). Click any post in the strip — or use the **Previous post** and **Next post** arrows at the bottom — to open it beside the **Source** article panel.
+
+    Click directly inside the post card to edit its text:
+
+    - Bluesky allows up to **300 characters** per post (and up to **3,000 bytes**). Every visible character — including an emoji — counts as 1, and web links count at their **full length** (including any **Link tracking** parameters).
+    - When a thread is built, BeatSquares adds the article URL after a space at the end of **post 1** (unless a post already links to it). Editing, saving, or reordering posts does not re-add the link if you remove it.
+    - **Links belong on post 1 only.** On Bluesky, posts 2 onward go out as text-only replies where web links are not clickable. If you put a link in a later post, BeatSquares shows *Link not clickable here* beside the counter and blocks **Save and verify** until you remove or move the link to post 1.
+    - Click **Insert emoji** under the post card to insert an emoji at your cursor, or click **Undo all changes** to discard unsaved edits to the open post.
+
+    <Frame>
+      ![The Posts editor card showing Post 1 open with the decorated article link, an attached photo with alt text from the article's captions, the character counter out of 300, Save and verify, and the Source panel beside it](/images/bluesky/edit-thread.png)
+    </Frame>
+  </Step>
+  <Step title="Attach images and edit alt text on post 1 (optional)">
+    On Bluesky, **only post 1** can hold images (posts 2 onward display *Images go on post 1. On Bluesky, the posts after the first one hold text only.* in place of the image button).
+
+    Open **post 1** and click **Add image** under the post card to open **Images · post 1/N**. Post 1 holds up to **4 static images** (`JPEG`, `PNG`, or `WEBP`); Bluesky posts do not support GIFs. Before uploading, BeatSquares automatically resizes and re-encodes any image larger than 2,000 px on its longest side or 1 MB so it fits Bluesky's upload limits.
+
+    - Pick images from **Segment** (shown when the source article carries usable images), **Pexels**, **Upload**, **URL**, or **Library**.
+    - Images appear under the post text in the order you pick them. Click a selected image again in the picker (or click its remove button on the post card) to remove it.
+    - Click **Done** to close the picker. A counter beside the button shows how many images are attached (for example, `1/4 images`).
+    - **Alt text**: images picked from the article's **Segment** tab automatically carry the article image's caption as alt text (`Alt text · from the article's captions`). Click the pencil icon (**Edit alt text**) under the images to review or write alt text for each image (up to **2,000 characters** per image; blank alt text is allowed and never blocks publishing), then click **Done**.
+    - If post 1 contains both a link and attached images, the post card notes *No link card while post 1 has images. Bluesky shows the images. The link stays clickable in the text.*
+  </Step>
+  <Step title="Add, reorder, regenerate, or delete posts (optional)">
+    - **Add a post**: click **Add post** to insert a blank post immediately after the open post (up to 15 posts in a thread). Write its text before verifying it.
+    - **Reorder posts**: drag a post tile in the strip to a new position, or click **More post actions** (`…`) and choose **Move left** or **Move right**. Keep images and web links on **post 1** — moving a post with images or a link to position 2 or later blocks publishing until it is back in post 1 or cleaned up.
+    - **Delete a post**: click the delete icon on a post tile (or open **More post actions** → **Delete post**) and confirm **Delete**. Deletion is permanent (*This post is removed from the thread and can't be restored.*), and a thread must keep at least one post.
+    - **Regenerate one post**: when **Regenerate** appears beside **More post actions**, click it to rewrite the open post using the rest of the thread as context. Optionally type guidance in **Instruction** (*What should change? (optional)*) and click **Rewrite post**. While it runs, you can click **Keep current** to stop the rewrite and keep the existing text and verification. Each completed rewrite is stored as a new **Variant** (up to 20 per post) and unverifies that post without changing the other posts. To switch between **Variant 1**, **Variant 2**, and so on, make sure the post is unverified and has no unsaved edits.
+    - **Switch to another article**: click **Change article** in the **Source** header (or in **More post actions**), confirm **Pick an article**, and select a different article. BeatSquares opens a new thread immediately as **Generating** and deletes the old thread once the new one finishes — unless someone edited, verified, scheduled, or posted the old thread in the meantime, in which case BeatSquares keeps it and shows a notice explaining why.
+  </Step>
+  <Step title="Save and verify every post">
+    Click **Save and verify** on the open post. BeatSquares saves your text, images, and alt text, marks the post **Verified**, and automatically opens the next unverified post.
+
+    - You can click **To post: verify N more posts** in the header at any time to open the **What's next** list and jump straight to any remaining post.
+    - To take back a post's sign-off (for example, to switch variants), click **Unverify**. Editing a verified post also unverifies it until you click **Save and verify** again.
+    - Once every post is verified, the header badge changes to **Ready to post** and both **Schedule** and **Publish** become enabled in the bottom bar.
+  </Step>
+</Steps>
+
+## Preview and publish now
+
+<Steps>
+  <Step title="Check the mobile preview">
+    Open the **Preview and publish** tab to see **Preview on mobile · Bluesky**. Review the account name and handle, how the posts read in reply order, any attached images on post 1, and links. If post 1 contains a link and no images, the preview notes *Bluesky builds a card for this link from the article.*
+
+    <Frame>
+      ![The Preview and publish tab showing a four-post Bluesky thread connected in reply order on mobile with the article link card note under Post 1](/images/bluesky/thread-preview.png)
+    </Frame>
+  </Step>
+  <Step title="Click Publish">
+    Click **Publish** in the bottom bar.
+
+    BeatSquares locks editing (**Edit · read-only**) and publishes post 1 followed by each reply in sequence on Bluesky. While sending is under way, the header badge reads **Posting**, the bottom bar tracks progress (*Posting N of M posts on Bluesky*), and the Square's list shows **Sending**.
+  </Step>
+  <Step title="Confirm the thread is live">
+    Once every post is on Bluesky, BeatSquares confirms *The thread is live on Bluesky.* and updates the view:
+
+    - The header badge changes to **Live**, and the Square's list updates to **Published** with **Published:** and **Sent:** timestamps.
+    - The preview heading reads **On Bluesky now**, and the bottom bar shows the send time and count (for example, *Posted 22 Dec, 17:58 · 4 of 4 posts on Bluesky*) alongside **Open on Bluesky** to view post 1 on `bsky.app` in a new tab.
+    - Live threads cannot be edited, deleted, or re-posted from BeatSquares (*Already posted. This thread is on Bluesky and can't be changed or posted again from here. To replace it, delete it on Bluesky and create a new post.*).
+    - Once analytics are enabled for your organization, **Bluesky Performance** tracks **Likes**, **Replies**, and **Reposts** daily for 14 days after post 1 goes live (Bluesky does not report impressions, reach, link clicks, or engagement rate).
+  </Step>
+</Steps>
+
+## Schedule a post or thread, or cancel a schedule
+
+<Steps>
+  <Step title="Verify all posts and click Schedule">
+    With every post verified (**Ready to post**), click **Schedule** in the bottom bar. The **Schedule Bluesky Post** dialog opens.
+  </Step>
+  <Step title="Pick the date and time">
+    Select a date in the calendar and enter **Hours** and **Minutes** under **Time** (at least 5 minutes from now). Once the time is valid, the dialog confirms it in green, for example *Scheduled for tomorrow at 9:00 AM*.
+
+    <Frame>
+      ![The Schedule Bluesky Post dialog with tomorrow at 9:00 AM selected and the Schedule Post button enabled](/images/bluesky/schedule-dialog.png)
+    </Frame>
+  </Step>
+  <Step title="Click Schedule Post">
+    Click **Schedule Post**. The thread moves to **Scheduled** in both the header and the Square's list, switches to **Preview and publish**, and shows the scheduled time alongside **Cancel schedule** in the bottom bar. While scheduled, the **Edit** tab reads **Edit · read-only** and prevents edits (*This thread is scheduled for Bluesky. Cancel the schedule to change it.*).
+
+    <Frame>
+      ![A Bluesky Square's list showing items marked Failed, Scheduled, and Published with timestamps](/images/bluesky/list-statuses.png)
+    </Frame>
+  </Step>
+</Steps>
+
+### Cancel a schedule to make changes
+
+Open the **Scheduled** thread and click **Cancel schedule** in the bottom bar. Nothing is sent to Bluesky, the thread reopens on the **Edit** tab with every post still **Verified** (**Ready** in the Square's list), and **Schedule** and **Publish** return so you can edit, pick a new time, or publish immediately.
+
+## Continue a thread that stopped partway
+
+If Bluesky is temporarily unreachable or rate-limited while BeatSquares is sending your thread, BeatSquares retries automatically in the background while the thread stays in **Posting** (**Sending** in the list) — up to 4 retries spaced 15 minutes apart for a rate limit, or up to 5 retries starting after 1 minute for other temporary errors.
+
+If a post is refused permanently or runs out of retries, the thread stops as **Failed** and opens on **Edit**:
+
+- A red banner explains why it stopped (and shows **Not all posts went out** with **Open on Bluesky** when earlier posts are already live, for example *Posts 1–2 are on Bluesky and stay there. Post again continues from post 3.*).
+- Posts already published are marked **Already on Bluesky** (or **On its way to Bluesky** while processing finishes) and stay locked in place at the start of the thread.
+- On the **Preview and publish** tab, the heading reads **On Bluesky now · thread stopped** and lists only the live posts, noting which remaining posts are missing for readers (for example, *Posts 3–4 missing · thread ends here for readers*).
+
+<Frame>
+  ![A failed Bluesky thread on the Edit tab showing the Not all posts went out banner, Posts 1 and 2 marked Already on Bluesky, and Post 3 open for editing](/images/bluesky/stopped-thread.png)
+</Frame>
+
+To finish posting the rest of the thread:
+
+1. Open the post where sending stopped (or any later post). You can edit, add, reorder, or delete posts after the live ones — posts marked **Already on Bluesky** cannot be edited, deleted, moved, or have new posts inserted ahead of them.
+2. Click **Save and verify** on any post you edited or added.
+3. Click **Post again** (or **Schedule** to finish later) in the bottom bar. BeatSquares keeps the live posts untouched and sends the remaining posts as replies starting from the first post not yet on Bluesky.
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Publish** and **Schedule** are greyed out, *Verify N more post(s)* | One or more posts in the thread are unverified, edited without saving, or blank. | Click **To post: verify N more posts** in the header (or select each unverified post in the strip), review or finish its text, and click **Save and verify**. |
+| **Publish** and **Schedule** are greyed out, *This Square has no Bluesky account selected. Contact support to choose a Bluesky account for this Square, then post again.* | No Bluesky account is assigned to this Square yet. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to select a Bluesky account for this Square, then post again. (If your organization has not connected a Bluesky account yet, an Admin connects it first under **Settings** → **Social accounts**.) |
+| **Publish** and **Schedule** are greyed out, *The selected Bluesky account is no longer connected. Contact support to choose a Bluesky account for this Square, then post again.* | The Bluesky account previously assigned to this Square was disconnected. | Have an Admin reconnect the Bluesky account under **Settings** → **Social accounts** if needed, and contact [support@beatsquares.com](mailto:support@beatsquares.com) to assign a Bluesky account to this Square. |
+| **Publish** and **Schedule** are greyed out, *The Square's Bluesky account needs to be connected again. An admin can reconnect it in Settings → Social accounts.* | The Square's Bluesky app password was revoked or lost publishing access. | An Admin opens **Settings** → **Social accounts**, reconnects the Bluesky account with a valid app password, and then returns to the thread to publish or schedule. |
+| **Publish** and **Schedule** are greyed out, *Only the owners of this Square can publish its media items* | This Square has owners and your account is not one of them. | Ask an Admin or an owner of the Square to add you as an owner, or ask an owner to publish or schedule the thread. |
+| **Publish** and **Schedule** show *Waits until generating is done* | BeatSquares is still building the thread or rewriting one of its posts. | Wait for generation to finish, or click the message to jump to the post being rewritten (where you can click **Keep current** to stop a single-post rewrite). |
+| **Save and verify** is greyed out, *This post is N character(s) over Bluesky's limit of 300.* (or counter reads *N over*) | The post text exceeds Bluesky's 300-character limit (links count at their full length, including **Link tracking** parameters). | Shorten the post text until the counter is at or below `300/300`, then click **Save and verify**. |
+| **Save and verify** is greyed out, *This post is N byte(s) over Bluesky's limit of 3,000 bytes. Each emoji takes several bytes, so a post with many emoji can reach this limit first.* | The post fits within 300 visible characters but exceeds Bluesky's 3,000-byte UTF-8 limit because of many multi-byte emoji or special characters. | Remove some emoji or shorten the post text until the warning clears, then click **Save and verify**. |
+| **Save and verify** is greyed out, *Move the link to post 1. On Bluesky, a link is clickable only in post 1.* (and *Link not clickable here* beside the counter) | A web URL appears in post 2 or a later post. | Remove the URL from the later post (or move it into **post 1**), then click **Save and verify**. |
+| **Save and verify** is greyed out on a blank post (*A post needs text.*) | Every Bluesky post requires text before it can be verified. | Type text into the post card (or delete the extra post) and click **Save and verify**. |
+| **Save and verify** is greyed out, *Alt text can have up to 2,000 characters.* | One of post 1's attached images has alt text longer than 2,000 characters. | Click the **Edit alt text** pencil icon under post 1's images, shorten the alt text to 2,000 characters or fewer, click **Done**, and click **Save and verify**. |
+| No **Add image** button on posts 2–15 (*Images go on post 1. On Bluesky, the posts after the first one hold text only.*) | Bluesky replies after post 1 carry text only. If a post with images was moved out of position 1, **Save and verify** and **Publish** are blocked with the same message. | Open **post 1** to attach images, or remove images from any post after post 1 (or move that post back to position 1). |
+| **Add image** is greyed out, *No more images on this post. Bluesky allows at most 4 images in one post.* | Post 1 already has 4 attached images. | Remove an image from post 1 before picking another. |
+| Image error: *Bluesky can't show this GIF. Pick a photo instead.*, *Bluesky can't show GIFs. Pick a photo instead.*, or *Bluesky takes JPEG, PNG and WEBP images.* | You picked a GIF or unsupported image format. | Pick a static `JPEG`, `PNG`, or `WEBP` image instead, then click **Save and verify**. |
+| **Add post** is greyed out, *This thread is full. A thread has at most 15 posts. Remove a post to add another one.* | The thread has reached BeatSquares' 15-post thread limit. | Delete an existing post before adding another one. |
+| **Add post**, **Move left**, **Move right**, or **Delete post** is greyed out, *Posts already on Bluesky keep their place at the start of the thread.* or *Already on Bluesky · can't be changed* | You selected a post that is already live on Bluesky (or on its way to Bluesky), or tried to move or insert a post ahead of live posts in a stopped thread. | Select the last live post or any post after it to add, edit, reorder, or delete remaining posts. |
+| **Schedule Post** stays greyed out (or error: *Pick a time at least 5 minutes from now.*) | The chosen date and time is less than 5 minutes ahead. | Pick a date and time at least 5 minutes in the future. |
+| **Failed** thread after clicking **Build thread**: *This article won't carry a thread. Pick another article.* | The picked article did not have enough material for a thread. | Click **Pick another article** on the failed thread (or delete it and start from another article). |
+| **Failed** banner: *Bluesky refused post N: …* or *Bluesky refused post N. Change it, then post again.* | Bluesky rejected that post's content or formatting. | Edit post N, click **Save and verify**, and click **Post again**. |
+| **Failed** banner: *Image I of post N could not be read. Replace it, then post again.* | BeatSquares could not read or fit one of the images attached to post N when sending. | Remove and re-attach (or replace) that image on post N, click **Save and verify**, and click **Post again**. |
+| **Failed** banner: *This Bluesky account has reached its daily post limit. Post again tomorrow to continue from post N.* | The connected Bluesky account hit Bluesky's daily posting limit. | Wait until the limit resets tomorrow (or click **Schedule** for tomorrow), then click **Post again** to continue from post N. |
+| **Failed** banner: *The Bluesky account needs to be connected again. An admin can reconnect it in Settings → Social accounts, then post again.* | The Bluesky app password or connection failed during sending. | Have an Admin reconnect the Bluesky account under **Settings** → **Social accounts**, then return to the thread and click **Post again**. |
+| **Failed** banner: *The Bluesky account this thread posts to is no longer available to this Square. Contact support to choose a Bluesky account for this Square, then post again.* or error *The first posts of this thread are on another Bluesky account. Contact support to choose that account for this Square, then post again.* | The Square's Bluesky account changed or was removed while the thread was sending or paused partway. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to restore or choose the Bluesky account for this Square, then click **Post again**. |
+| **Failed** banner: *We couldn't confirm whether post N went out on Bluesky. Check the thread on Bluesky before you post again.* or *Post N is still waiting to go out on Bluesky. Post again checks whether it went out before sending anything.* | BeatSquares did not receive a final confirmation for post N. | Check the thread on Bluesky using **Open on Bluesky**. If post N is still waiting or did not appear, click **Post again** (BeatSquares checks held posts before sending anything new). |
+| **Failed** banner: *Post N of M could not be posted to Bluesky after … tries. Post again to continue from post N.* | Temporary failures used up all automatic retries. | Wait a few minutes and click **Post again** to continue from post N. |
+| **Failed** banner: *Bluesky isn't available right now because of a problem on our side. We've been alerted — please try again later.* | Posting to Bluesky is temporarily unavailable on BeatSquares' side (not your Bluesky account). | Wait and click **Post again** later to continue from post N; contact [support@beatsquares.com](mailto:support@beatsquares.com) if it persists. |
+| Deleting a thread from the Square's list is blocked (*This thread is scheduled for Bluesky. Cancel the schedule first, then delete it.*, *This thread is being posted to Bluesky. Try again once it has finished.*, *This thread has already been sent, so it can't be deleted.*, *This thread is on Bluesky, so it can't be deleted.*, or *Posts of this thread are on Bluesky, so it can't be deleted. It keeps the record of them.*) | A thread cannot be deleted while it is **Scheduled**, **Sending**, **Published**, or **Failed** with any post already on Bluesky or on its way to Bluesky (BeatSquares keeps the item as the record of those live posts). | For a **Scheduled** thread, open it and click **Cancel schedule** first if you want to delete it. A thread with posts already on Bluesky stays in the list; delete it on Bluesky directly if you want to take it down. |
