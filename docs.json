@@ -43,6 +43,12 @@
                 ]
               },
               {
+                "group": "Agenda",
+                "pages": [
+                  "core-features/read-the-agenda"
+                ]
+              },
+              {
                 "group": "Podcast",
                 "pages": [
                   "core-features/creating-podcasts",
