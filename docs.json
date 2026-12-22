@@ -36,6 +36,12 @@
             "group": "Core Features",
             "pages": [
               {
+                "group": "Squares",
+                "pages": [
+                  "core-features/set-up-square-notifications"
+                ]
+              },
+              {
                 "group": "Podcast",
                 "pages": [
                   "core-features/creating-podcasts",
