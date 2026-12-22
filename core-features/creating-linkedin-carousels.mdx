@@ -1,170 +1,188 @@
 ---
-title: "Creating LinkedIn Carousels"
-description: "Build a LinkedIn carousel from slides – edit each slide, generate the carousel PDF, then post or schedule it straight to LinkedIn."
+title: "Create a LinkedIn post"
+description: "Create a LinkedIn carousel, single-image, or text post — generate and edit slides on the canvas, write the post text, verify each slide, and build the post."
 ---
 
-LinkedIn carousels in BeatSquares are built from **slides** plus a **post caption**. Each slide is generated from your articles, events, or press releases; you edit the slides directly, generate a downloadable carousel PDF, and then either post it to LinkedIn immediately or schedule it for later.
+BeatSquares lets you create three shapes of LinkedIn posts inside a LinkedIn Square:
 
-{/* TODO: Add an interactive Tango walkthrough embed here once recorded, matching the other format pages. */}
+- **Carousel post** — one or more slides rendered into a single swipeable **Carousel PDF**, paired with **Post text**. Carousels can be built slide by slide from separate articles, or composed whole from one article.
+- **Single-image post** — exactly one slide rendered as a single image (JPEG), paired with **Post text**.
+- **Text-only post** — plain **Post text** with no slides and no rendered file.
 
-<Note>
-  LinkedIn carousels can only be created inside a Square with the output format **LinkedIn**. If you don't have one yet, see [Creating Squares](/core-features/creating-squares).
-</Note>
-
-## Understanding slides and templates
-
-Your carousel follows a default **template** (also called a _blueprint_) that defines its structure – which slides appear, in what order, and how each one is filled. Your template is configured together with the BeatSquares team during onboarding.
-
-A carousel is made up of two kinds of segments:
-
-- **AI segments (slides)** – each AI segment generates **one slide** of the carousel. You select the content **strategy** for each AI segment, which determines how that slide is generated (for example a cover, a news slide, or an outro). A carousel needs **at least one** AI segment and can have as many as you like – one per slide.
-- **Overview segment (post caption)** – generates the post text that accompanies the carousel when it's posted to LinkedIn. Every Square has **exactly one** overview segment.
+When you finish editing and verifying your post and click **Generate post**, BeatSquares builds the post's file (a **Carousel PDF** for a carousel, a single image for a single-image post, or no file for a text-only post) and marks the post **Ready**. Building a post does not send anything to LinkedIn — to preview the finished output, download the PDF, and publish or schedule it, see [Post to LinkedIn or schedule a post](/core-features/post-to-linkedin).
 
 <Note>
-  A LinkedIn Square always has **exactly one** overview segment (the post text) and **one or more** AI segments (the slides). Add another AI segment for every extra slide you want in the carousel.
+  LinkedIn posts can only be created inside a Square with the LinkedIn format (see [Creating Squares](/core-features/creating-squares)). Your Square's available post shapes, slide layouts, and render ratio (`4:5` by default on LinkedIn, or `1:1`) are configured by our team ([support@beatsquares.com](mailto:support@beatsquares.com)).
 </Note>
 
-Each AI segment renders as a single slide with a headline, body text, and a background image. Its layout comes from a **slide template** – by default generated for you from the segment's content strategy, so you can start creating right away. If you want to design your own slide layout, see [Customizing your slide templates](#customizing-your-slide-templates) below.
+## Before you post: LinkedIn account setup
 
-<Tip>
-  Want to change the structure of your carousel (add slides, change the order, adjust how a slide is generated)? Reach out to the BeatSquares team.
-</Tip>
+You can create, edit, verify, and build LinkedIn posts at any time, even before a LinkedIn account is connected. **Post to LinkedIn** and **Schedule** unlock once a publishing account is ready:
 
-## 1. Connect your LinkedIn account
+- **Organization LinkedIn Square**: an Admin connects the organization's LinkedIn account (one account per organization) under **Settings** → **Social accounts** → **LinkedIn** by clicking **Connect a LinkedIn account** and completing authorization. Our team ([support@beatsquares.com](mailto:support@beatsquares.com)) assigns the connected account to each Square — contact support if a Square has no LinkedIn account selected or needs its target account updated after reconnecting.
+- **Personal LinkedIn Square**: the person the Square belongs to connects their own LinkedIn profile directly from the connection card on the Square page (while they remain one of the Square's owners).
 
-Before you can post, your organization needs a connected LinkedIn account. This is a one-time setup.
-
-<Steps>
-  <Step title="Open LinkedIn settings">
-    Go to **Settings** and open the **LinkedIn** section. You can manage LinkedIn connections at both the organization and group level.
-  </Step>
-  <Step title="Connect an account">
-    Start the connection flow and authorize BeatSquares to publish on your behalf. Once authorized, the connected account appears in your settings.
-  </Step>
-  <Step title="Select the target account in your Square">
-    In your LinkedIn Square's settings, choose which connected account this carousel should be posted to.
-  </Step>
-</Steps>
-
-<Note>
-  You can build and generate a carousel before connecting an account, but **Post to LinkedIn** stays disabled until your organization is connected **and** a target account is selected for the Square.
-</Note>
-
-## 2. Create the carousel
+## 1. Create the post
 
 <Steps>
   <Step title="Open your LinkedIn Square">
-    From the Dashboard, open the Square configured for LinkedIn output.
+    On the Dashboard, open your LinkedIn Square.
   </Step>
-  <Step title="Create a new carousel">
-    Start a new carousel from the Square interface.
+  <Step title="Choose a post shape">
+    - Click **Create Linkedin post** to start a draft from your Square's default Blueprint.
+    - If your Square has multiple post shapes or one-article carousels configured, click the arrow next to the button (**More ways to create a LinkedIn post**) and pick the option you want — for example, a carousel Blueprint, a single-image Blueprint, a text-only Blueprint, or **From one article: …**.
+
+    <Frame>
+      ![The More ways to create a LinkedIn post dropdown menu showing From one article, Carousel post, Single-image post, and Text post](/images/linkedin-create/create-menu.png)
+    </Frame>
   </Step>
-  <Step title="Name your carousel">
-    Enter a name. It's used to identify the carousel and as the document title on the posted PDF.
+  <Step title="Pick an article (one-article carousels only)">
+    If you chose a **From one article** option (or clicked **Carousel from an article** on a Square whose Blueprints all build from one article):
+
+    1. Select one article in the **Carousel from one article** picker (or press release, if your Blueprint accepts them) and click **Build carousel**.
+    2. The picker closes and your post appears in the Square's list under the article's title, marked **From one article** and **Generating**.
+    3. Once BeatSquares finishes writing the slides, the badge changes to **New**. Click the post in the list to open it on the **Edit** tab.
+  </Step>
+  <Step title="Rename your post (optional)">
+    Click **Edit title** beside the post name in the header, type a title, and press Enter (or click **Save title**). For carousels, this title identifies the post and is also used as the document title on the posted PDF.
   </Step>
 </Steps>
 
-## 3. Build each slide
+## 2. Build, edit, and verify slides (carousel and single-image posts)
 
-You work through the slides one at a time. The flow for each slide is the same: pick the content, generate it, review and edit, then verify.
+Carousel and single-image posts open on the **Edit** tab with **Post text** at the top and the **Slides** card below. Every slide must be verified before you can build the post. (For a text-only post, skip ahead to [Write a text-only post](#4-write-a-text-only-post).)
 
 <Steps>
-  <Step title="Select content for the slide">
-    Choose the article, event, or press release the slide should be based on. Available content depends on the categories configured in your Square.
+  <Step title="Generate each empty slide">
+    If a slide shows **No content yet**, click **Select source article** on the slide placeholder or inside the **Source** panel:
+
+    1. Search or filter the **Articles** tab (or click **Add article** to add a new one), select the article for this slide, and click **Generate**.
+    2. Repeat for any other empty slides in the **Slides** strip. (On a carousel built from one article, all slides are already generated for you; on a single-image post, the counter reads `1/1 slide` once the single slide has content.)
   </Step>
-  <Step title="Generate the slide">
-    Generate the slide content. BeatSquares fills the slide's headline, body, and image from the selected content.
+  <Step title="Edit text and styling directly on the canvas">
+    Click any text directly on the open slide to edit it — what you see on the canvas is what gets rendered:
+
+    - When you click a text field, the floating **Text** toolbar appears with **Bold**, **Italic**, **Text size** presets (**Aa**), a pixel size input, **Undo**, and **Redo**.
+    - Highlight specific words inside a text field to apply **Bold** or **Italic** only to those selected words.
+    - Click **Undo all changes** in the footer to discard unsaved edits to the open slide.
+
+    <Frame>
+      ![The Slides editor showing the slide strip with Slide 1 Verified and Slide 2 open on the canvas with the floating text toolbar, the Source article panel with the matching passage highlighted, and Save and verify](/images/linkedin-create/edit-slide-canvas.png)
+    </Frame>
   </Step>
-  <Step title="Edit directly on the slide">
-    Edit the text right on the slide preview – what you see is what gets rendered. Use the text formatting options to adjust the on-brand styling that your template allows.
+  <Step title="Adjust the slide image (optional)">
+    Click the background image on the slide — or click **More slide actions** (`…`) in the footer and choose **Select background image** — to open the **Image** toolbar:
+
+    - **Change image**: pick another photo under **Images from the source article** (when the source permits image use), or click **Generate with AI**, **Search Pexels**, or **More options** to upload or pick from your organization's library.
+    - **Crop image**: drag the photo to reposition it, adjust **Zoom**, and click **Done** (or **Reset** / **Cancel**). Finish cropping before saving or verifying the slide.
+    - **Text legibility**: drag **Darken photo behind the text** to improve contrast behind white slide text.
   </Step>
-  <Step title="Write the post caption">
-    Fill in the post caption segment – this is the text that appears alongside the carousel on LinkedIn.
+  <Step title="Check against the Source panel">
+    The **Source** panel beside the slide shows the full source article (*for reference, not posted*) with the passage matching the open slide highlighted:
+
+    - Click **Aa** to cycle the reading text size (Small, Medium, Large), or click **Open article** to open the source URL in a new tab.
+    - Click **Full screen** to read the source alongside a read-only preview of the slide and **Save and verify** (press **Esc** or click **Collapse** to return to editing).
+    - When a strategy returns checked facts, they appear above the article for reference and never block verification.
   </Step>
-  <Step title="Verify each slide">
-    When you're happy with a slide, verify it. Verifying signals that the slide is reviewed and ready.
+  <Step title="Reorder, regenerate, or delete slides (optional)">
+    - **Reorder slides**: drag thumbnails in the **Slides** strip, or open **More slide actions** (`…`) and choose **Move left** or **Move right**.
+    - **Regenerate or swap the article**: on a multi-article post, open **More slide actions** (`…`) and choose **Regenerate slide** or **Change article**. On a carousel built from one article, click **Regenerate** in the footer, optionally type guidance in **Instruction** (*What should change? (optional)*), and click **Rewrite slide** (click **Keep current** while it runs to stop and keep the existing slide); to switch the whole carousel to another article, click **Change article** in the **Source** header.
+    - **Delete a slide**: hover a slide in the strip and click its delete icon, or open **More slide actions** (`…`) → **Delete slide**, and confirm.
+  </Step>
+  <Step title="Click Save and verify on every slide">
+    When you are happy with the open slide, click **Save and verify** in the footer. BeatSquares saves your edits, marks the slide **Verified**, updates the verified count (for example, `2 of 2 verified`), and moves to the next unverified slide.
+
+    - Click the header progress badge (for example, **To post: verify 1 more slide**) at any time to open **What's next** and jump straight to any remaining step.
+    - Editing a verified slide unverifies it until you click **Save and verify** again. Click **Unverify** to take back a slide's verification manually.
   </Step>
 </Steps>
 
-Repeat for each slide in your carousel.
+## 3. Write or generate the post text (carousel and single-image posts)
 
-## 4. Generate the carousel
-
-Once your slides are ready, generate the carousel. BeatSquares renders every slide into a single, swipeable **carousel PDF**.
+Once every slide is verified, the **Post text** card at the top of the **Edit** tab unlocks and expands automatically.
 
 <Steps>
-  <Step title="Generate the carousel">
-    Click **Generate carousel**. Your slides are combined and rendered into a carousel PDF. This runs in the background and can take a moment.
+  <Step title="Generate or write the post text">
+    Click **Generate** in the **Post text** header to draft the caption from your verified slides, or click inside the **Post text** box and write it yourself.
+
+    <Frame>
+      ![The expanded Post text panel showing Saved, Regenerate, character count 224/3000, Hook fits, emoji picker, Tag, and Suggest tags](/images/linkedin-create/post-text-panel.png)
+    </Frame>
   </Step>
-  <Step title="Download and check the PDF">
-    When it's ready, use **Download PDF** to open the rendered carousel and confirm it looks right before posting.
+  <Step title="Edit, tag, and check length">
+    - **Autosave**: your typing saves automatically 2 seconds after you pause (shown as **Saved** in the header) and when you leave the box or click **Generate post**. Click **Undo all changes** to revert to the post text as it was when you opened the post.
+    - **Character limit and mobile hook**: LinkedIn allows up to **3,000 characters** (counting each tagged person or company by its displayed name). Watch the hook check beside the counter — **Hook fits** means your opening fits before LinkedIn's mobile fold (*…mehr*), while *Hook is cut · shorten the first sentence* warns that LinkedIn will fold it.
+    - **Emoji and tags**: use **Insert emoji** to add emoji, or **Tag** / **Suggest tags** to tag up to 10 people or companies.
+    - **Out-of-date warning**: if you edit and re-verify a slide (or delete a slide) after generating the post text, BeatSquares flags **Post text** as out of date. Click **Regenerate** to rewrite it from your updated slides, or click **Dismiss** if the existing caption still matches.
   </Step>
 </Steps>
 
 <Note>
-  Generating the carousel does **not** post anything to LinkedIn – it only produces the PDF. Posting is a separate, deliberate step (see below).
+  **Post text** has no separate Verify button — saving it or clicking **Generate post** signs it off automatically.
 </Note>
 
-## 5. Post or schedule to LinkedIn
+## 4. Write a text-only post
+
+Text-only LinkedIn posts have no slides and open with **Edit** and **Preview** tabs, placing **Post text** beside the source sidebar. If your text Blueprint defines multiple text segments, each appears as a numbered part (for example, **Post text — part 1 of 2**) and BeatSquares joins them in order separated by a blank line when posting.
 
 <Steps>
-  <Step title="Post now or schedule">
-    Click **Post to LinkedIn** to publish immediately, or **Schedule** to post at a future time.
+  <Step title="Choose a source or write directly">
+    - Click **Choose source** to pick an article and click **Generate** (or **Regenerate** later) to draft the text from that article.
+    - Or type directly in **Post text** (up to **3,000 characters**, with **Tag** and **Suggest tags** available under the field).
+
+    <Frame>
+      ![The LinkedIn text-only post editor showing Edit and Preview tabs, Post text with 296/3000 counter, Tag, Suggest tags, Choose source, Regenerate, Save post text, and the source article beside it](/images/linkedin-create/text-post-editor.png)
+    </Frame>
   </Step>
-  <Step title="Track the status">
-    The carousel shows a delivery status: **Pending** (post-now, awaiting confirmation), **Scheduled** (accepted for a future time), or **Published** (live on LinkedIn). If something goes wrong, it shows **Failed** with a message, and you can post again.
+  <Step title="Click Save post text">
+    Click **Save post text** to save your edits (text-only posts do not autosave). Switch to the **Preview** tab if you want to check how the finished text reads before building.
   </Step>
 </Steps>
 
-<Warning>
-  If you edit a slide after generating the carousel, you must **Generate carousel** again before posting. Posting stays disabled until the PDF matches your current slides, so what goes live always reflects your latest edits.
-</Warning>
-
-## Customizing your slide templates
-
-By default, each slide's layout is generated for you from its content strategy. If you want to design your own slide layout, you can author a custom **slide template** on the slide segment. Slide templates use the same structured, block-based editor as newsletters – see [Structured Templates](/core-features/structured-templates) for the full guide.
-
-The recommended pipeline for turning an existing raw Jinja/HTML layout into a clean structured slide template:
+## 5. Build the post with Generate post
 
 <Steps>
-  <Step title="Reformat the raw template">
-    Run your raw Jinja/HTML through the **`reformat-jinja-template`** Claude skill first. It rewrites the markup so it converts cleanly into structured blocks instead of opaque raw fragments. Installation and usage are documented in the [skills repository](https://github.com/BeatSquares/skills/tree/main/reformat-jinja-template).
+  <Step title="Preview on mobile (optional)">
+    On carousel and single-image posts, open the **Preview and publish** tab before building to inspect **Preview on mobile**, check the hook verdict, and step through your slides.
   </Step>
-  <Step title="Paste it into the Slide Template field">
-    In the Square's blueprint, open the slide segment's **Slide Template** field and switch to the **Raw Jinja** tab. Paste the reformatted template.
-  </Step>
-  <Step title="Convert to structured">
-    Click **Convert to structured**. The editor breaks the template into structured blocks and shows how many fragments (if any) were _kept as raw_. Aim for zero – reformat again if the count is higher than expected.
-  </Step>
-  <Step title="Refine and save">
-    Review the blocks, map each variable binding, adjust styling, and save the blueprint. See [Structured Templates](/core-features/structured-templates) for how blocks, bindings, and styles work.
+  <Step title="Click Generate post">
+    When the header pill reads **Ready to post** (or after saving your text-only post), click **Generate post** at the bottom.
+
+    BeatSquares builds the post, marks it **Ready** in the Square's list, and opens the publish view:
+
+    - **Carousel**: renders every slide into a swipeable **Carousel PDF** with **Download** and **Open** buttons alongside the LinkedIn feed preview.
+    - **Single-image post**: renders the single slide as a JPEG image shown directly in the feed preview (no **Carousel PDF** panel).
+    - **Text-only post**: signs off the post text and opens directly in the text-only feed preview with **Back to editing** in the bottom bar.
   </Step>
 </Steps>
 
-<Tip>
-  New to structured templates? Start with [Structured Templates](/core-features/structured-templates) to understand blocks, variable bindings, and styling before authoring your own slide layout.
-</Tip>
+<Note>
+  Clicking **Generate post** never posts anything to LinkedIn. To inspect the rendered output and click **Post to LinkedIn** or **Schedule**, see [Post to LinkedIn or schedule a post](/core-features/post-to-linkedin). If you reopen a **Ready** post via the **Edit** tab (or **Back to editing** on a text-only post), previously verified slides stay verified — verify any slide you changed and click **Generate post** again before posting.
+</Note>
 
-## Tips
+## If it did not work
 
-- **Connect LinkedIn early** – posting stays disabled until your account is connected and a target account is selected, so set this up before your first carousel.
-- **Always check the PDF** – download and review the carousel before posting; the PDF is exactly what your audience will swipe through.
-- **Re-generate after edits** – any slide change requires generating the carousel again before you can post.
-- **Start with the default layout** – the auto-generated slide template is enough to publish; only author a custom template when you need a specific design.
-
-## Troubleshooting
-
-**Post to LinkedIn is disabled?** Check three things: your organization has a connected LinkedIn account, a target account is selected in the Square, and you've generated the carousel PDF (and re-generated it since your last slide edit).
-
-**The carousel didn't post as a swipeable document?** Make sure you generated the carousel PDF before posting – posting delivers the rendered PDF, not the individual slides.
-
-**A slide won't bind or shows empty fields?** The slide's content comes from its strategy. Reach out to the BeatSquares team if a slide's fields aren't filling in.
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Generate post** is greyed out, *Select the source article first* | At least one slide has no source article selected yet. | Open the empty slide, click **Select source article**, pick an article, and click **Generate**. |
+| **Generate post** is greyed out, *Verify N more slide(s)* (or **Post text** reads *Verify N more slide(s) to write the post text*) | One or more slides have not been verified yet, or were edited after verifying. | Click the header progress badge (or select each unverified slide in the strip), review it, and click **Save and verify**. |
+| **Generate post** is greyed out, *Write the post text first* | All slides are verified, but **Post text** is still empty. | Expand **Post text** at the top of the **Edit** tab, click **Generate** or write the caption, and wait for **Saved**. |
+| **Generate post** is greyed out, *The post text is N character(s) too long* | **Post text** exceeds LinkedIn's 3,000-character limit and cannot be saved until shortened. | Shorten **Post text** until the counter is at or below `3000/3000`. |
+| **Generate post** shows *Waits until generating is done* | BeatSquares is still generating or rewriting a slide or the post text. | Wait for generation to finish, or click the message to jump to the part being written (where you can click **Keep current** to cancel a rewrite). |
+| **Save and verify** is greyed out, *Finish cropping first* | Image crop mode is still open on the slide. | Click **Done** (or **Cancel**) in the **Crop** toolbar, then click **Save and verify**. |
+| **Crop image** is greyed out, *This template shows the whole image, so it can't be cropped.* or *Change the image first.* | The slide template fits the full image without cropping, or the slide does not have an image yet. | Pick an image via **Change image** if none is set; templates that show the whole image cannot be cropped. |
+| **Generation failed** when clicking **Generate post**: *The slide template is drawn for …* or *The template's theme sets a … page, but this post renders at … Support can change the slide template [or the theme's @page size] or the Square's render ratio. Then create a new post.* | A slide template or its theme is sized for a different aspect ratio than the post's render ratio (for example, `1:1` vs `4:5`). Because each post keeps the render ratio it was created with, retrying this post cannot succeed. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to update the slide template, the theme's `@page` size, or the Square's render ratio, then create a new LinkedIn post. |
+| **Generate post** is greyed out (*Remove N slide(s)* or *A carousel needs at least one slide. Add a slide first.*), or error: *A LinkedIn carousel needs at least one slide.*, *A single-image LinkedIn post takes exactly 1 slide…*, or *A text-only LinkedIn post carries no slides…* | The number of slides does not match the post's shape. | Ensure a carousel has at least 1 slide, a single-image post has exactly 1 slide, and a text-only post has none, then click **Generate post** again. |
+| One-article carousel stays **Failed**: *This article won't carry a carousel. Pick another article.* | The selected article did not have enough material to build a carousel. | Click **Pick another article** on the failed post (or delete it and choose a different article). |
+| After building, **Post to LinkedIn** and **Schedule** are greyed out, *No LinkedIn account connected. An admin can connect one in Settings → Social accounts.* | Your organization has no connected LinkedIn account yet. | Have an Admin connect the organization's LinkedIn account under **Settings** → **Social accounts** → **LinkedIn**, and contact [support@beatsquares.com](mailto:support@beatsquares.com) if the Square needs its target account selected. |
+| After building, **Post to LinkedIn** and **Schedule** are greyed out, *This Square has no LinkedIn account selected. Contact support to choose a LinkedIn account for this Square, then post again.* or *The selected LinkedIn account is no longer connected. Contact support to choose a LinkedIn account for this Square, then post again.* | No connected LinkedIn account is assigned to this Square, or its previously assigned account was disconnected. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to choose a LinkedIn account for this Square, then post again. |
+| After building, **Post to LinkedIn** and **Schedule** are greyed out, *The selected LinkedIn account can't publish right now. An admin can reconnect it in Settings → Social accounts.* | The connected LinkedIn account's authorization expired or cannot publish. | Have an Admin reconnect the account under **Settings** → **Social accounts** → **LinkedIn**, then return to the post. |
 
 ## What's next?
 
 <CardGroup cols={2}>
-  <Card title="Structured Templates" icon="table-cells" href="/core-features/structured-templates">
-    Author custom slide layouts with structured blocks.
+  <Card title="Post to LinkedIn or schedule a post" icon="paper-plane" href="/core-features/post-to-linkedin">
+    Download the carousel PDF, publish now or schedule for later, and track delivery statuses.
   </Card>
 
   <Card title="Creating Newsletters" icon="envelope" href="/core-features/creating-newsletters">
