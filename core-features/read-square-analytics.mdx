@@ -1,0 +1,149 @@
+---
+title: "Read a Square's numbers"
+description: "Read Reach, Engagement, Revenue, milestones, per-item performance strips, and production and website metrics across the Dashboard, each Square, and published items."
+---
+
+BeatSquares collects channel metrics and editorial production telemetry across your organization's Squares so you can see how your audience is growing, how readers engage with each post or issue, what monthly revenue a Square brings in, and how much editing each AI draft needed.
+
+Numbers appear at three levels — the **Dashboard** (organization-wide totals and quick card previews), each **Square** (top strip, milestone progress, and a compact performance strip on every published item), and inside individual **media items** (full production telemetry, channel performance, and website visits where connected). Whenever BeatSquares has no current measurement for a figure, it displays an em-dash (**—**) or leaves the cell out rather than showing a misleading zero.
+
+<Note>
+  Any Editor or Admin can read analytics for the Squares they have access to. Analytics starts off by default for each organization until an Admin switches it on in **Settings** → **Analytics** (where individual formats can also be hidden). Channel metrics are still collected in the background while analytics is off or a format is hidden, so switching it on shows recently collected figures immediately. Podcast Squares do not have channel metrics, milestones, or per-item strips, though published podcast episodes still show the **Production** card when AI generation history exists.
+</Note>
+
+## Read your numbers step by step
+
+<Steps>
+  <Step title="Check the organization summary on the Dashboard">
+    Open the **Dashboard**. Above your Squares, two bars summarize all active Squares whose format has analytics enabled:
+
+    - **Production bar**: **Posts (week)** (items published in the last 7 days), **Avg. Time to Publish** and **Avg AI-Edit Rate** across those posts, and **Drafts in Progress** (all unpublished drafts currently open).
+
+    <Frame>
+      ![The Dashboard production bar showing Posts (week), Avg. Time to Publish, Avg AI-Edit Rate, and Drafts in Progress](/images/square-analytics/live-ops-bar.png)
+    </Frame>
+
+    - **Reach / Engagement / Revenue pillars**:
+      - **Reach** (*Total*): total current followers or subscribers across your organization's measured Squares, plus today's net change (**+N today** in green or **-N today** in red when non-zero).
+      - **Engagement** (*Avg engagement rate*): the plain average of each channel's own native engagement rate across Squares that currently have a rate. Squares without an engagement rate (such as Bluesky or a Square with no measured items) are excluded rather than counted as 0%. Because each platform defines engagement differently, treat this pillar as an overall directional average.
+      - **Revenue** (*This month*): total revenue for the current calendar month across your Squares. For newsletter Squares with Brevo e-commerce tracking, Brevo's monthly attributed revenue is used; otherwise BeatSquares uses any manual monthly revenue an Admin entered on that Square. Brevo and manual amounts are never added together.
+
+    <Frame>
+      ![The Dashboard pillars showing Reach with today's gain, Engagement average rate, and Revenue for this month](/images/square-analytics/dashboard-pillars.png)
+    </Frame>
+  </Step>
+  <Step title="Hover over a Square card for a quick preview">
+    On desktop, move your pointer over any Square card on the **Dashboard** to reveal a dark overlay with that Square's current **Followers** (or **Subscribers** for newsletters) and daily change, its native rate (**Reaction rate** for WhatsApp, **Open rate** for newsletters, **Engagement** for LinkedIn, Instagram, and X; omitted for Bluesky), **Avg. Time to Publish** when available, and a progress bar toward the next **Milestone**.
+
+    Clicking the card still opens the Square as usual. On touch devices, tap a Square card to open the Square and read the same numbers there.
+
+    <Frame>
+      ![A Square card hover overlay displaying Followers with daily change, Reaction rate, Avg. Time to Publish, and a Milestone progress bar](/images/square-analytics/card-hover-kpis.png)
+    </Frame>
+  </Step>
+  <Step title="Read the top strip inside a Square">
+    Click a Square to open it. Above the item list, the top strip adapts to the Square's format:
+
+    - **WhatsApp, LinkedIn, Instagram, X, and Bluesky Squares** show **Followers** (with today's daily change and a trend arrow once at least 10 daily readings exist), the channel's native engagement rate (omitted on Bluesky), **Avg. Time to Publish**, an **AI Trust** badge (**High**, **Medium**, or **Low**), and **Revenue (month)**.
+
+    <Frame>
+      ![The Square top strip showing Followers with daily change and upward trend arrow, Reaction rate, Avg. Time to Publish, High AI Trust badge, and an em-dash for Revenue (month)](/images/square-analytics/square-metrics-strip.png)
+    </Frame>
+
+    - **LinkedIn and X Squares measured by a connected Plausible site** add two cells after **Revenue (month)**: **Landing sessions (month)** (*session-based*) and **Conversions (month)** (with the conversion rate captioned as *% per session*).
+
+    <Frame>
+      ![A LinkedIn Square's seven-cell top strip including Landing sessions (month) and Conversions (month) from Plausible](/images/square-analytics/linkedin-website-strip.png)
+    </Frame>
+
+    - **Newsletter Squares** show a five-cell production and revenue strip: **Posts (week)**, **Avg. Time to Publish**, **Avg AI-Edit Rate**, **Drafts in Progress**, and **Revenue (month)**. (A newsletter Square's subscriber count and open rate appear on its Dashboard hover overlay, its milestone card, and each published issue.)
+  </Step>
+  <Step title="Check milestone progress and pace">
+    Directly under the top strip, the milestone card tracks progress toward the Square's next follower or subscriber stop — either the next rung on BeatSquares' built-in ladder (100, 250, 500, 1,000, 2,500, 5,000, 10,000, 25,000, 50,000, 100,000, 250,000, 500,000, 1,000,000) or a custom target set by an Admin on the Square's Analytics settings.
+
+    - **WhatsApp, LinkedIn, Instagram, X, and Bluesky Squares** show a horizontal **Milestone path** with a progress bar between **Last reached** and **Next milestone**, the remaining count, and the **Projected** ETA at the current daily growth rate.
+
+    <Frame>
+      ![The Milestone path card showing On track pace, the progress bar from 2.5K to 5K, Last reached, Next milestone with followers to go, and Projected days](/images/square-analytics/milestone-path.png)
+    </Frame>
+
+    - **Newsletter Squares** show a circular progress ring with **Next milestone**, remaining subscribers, **ETA**, and — on wider screens when growth is positive — a **today** counter showing new subscribers gained.
+
+    <Frame>
+      ![The Newsletter milestone donut showing 84% progress toward 5,000 Subscribers, On track pace, subscribers to go, ETA, and today's new subscribers](/images/square-analytics/milestone-donut.png)
+    </Frame>
+
+    Each milestone carries a pace badge based on the projected days remaining:
+
+    - **Within reach**: under 14 days
+    - **On track**: 14 to 59 days
+    - **Slow**: 60 to 364 days
+    - **Stalled**: 365 days or more (still shows the projected ETA), or flat/shrinking growth or no daily baseline yet (shows **—** for **Projected** ETA)
+  </Step>
+  <Step title="Scan the per-item performance strip in the item list">
+    In the Square's item list below the milestone card, every **Published** item displays a compact row of its headline channel numbers followed by **TTP** (time to publish) and **Edited** (AI-edit rate) when available.
+
+    **Draft** items never display a performance strip, and any cell whose metric has not arrived yet is omitted until data is available.
+
+    <Frame>
+      ![Two items in a Square's list: a Draft message with no performance strip above a Published message showing Views, Reactions, TTP, and Edited](/images/square-analytics/item-perf-strip.png)
+    </Frame>
+  </Step>
+  <Step title="Open an item to inspect Production, channel performance, and website cards">
+    Click any published item in the list to open its detail panel. Published LinkedIn and Instagram posts open on the **Preview and publish** tab with the analytics cards at the top; published newsletters, WhatsApp messages, podcast episodes, and X or Bluesky threads show them directly at the top of the panel.
+
+    - **Production** (*First edit → Publication or scheduling*): shows **Time-to-Publish** (elapsed time from the first saved edit to publication or to when someone scheduled it, compared against the channel average — items published or scheduled without edits count as **0 min**), **Characters changed (Levenshtein)** with an **AI** vs. **Edited** split bar, and **AI Trust** (**High** under 15% edited, **Medium** 15%–35%, **Low** over 35%). Hover over the info icons (**i**) beside **Time-to-Publish** and **Characters changed (Levenshtein)** for the full measurement definitions. On open WhatsApp and social drafts that have an AI draft, this card also appears live, badged **Live · still in editor** (showing **Time since first edit** or **No edit yet**, **Currently changed (Levenshtein)**, and **AI Trust (live)**) or **Scheduled · waiting to send** once scheduled.
+
+    <Frame>
+      ![The Production card showing Time-to-Publish, Characters changed (Levenshtein) with the AI and Edited split bar, and High AI Trust](/images/square-analytics/production-panel.png)
+    </Frame>
+
+    - **Channel performance card** (below **Production** on published Newsletter, LinkedIn, Instagram, X, and Bluesky items): shows the full set of per-item channel figures plus a percentage-point comparison (**vs. channel avg**) against the Square's recent average rate (omitted for Bluesky, which has no engagement rate). WhatsApp items have no channel performance card in the item panel — their **Views** and **Reactions** appear in the list strip only.
+
+    <Frame>
+      ![The Newsletter Performance card with Brevo badge showing Sent, Delivered, Opens, CTR, Revenue, Unsubs., Soft and Hard Bounces, Spam, and comparison vs. channel avg Open rate](/images/square-analytics/newsletter-performance.png)
+    </Frame>
+
+    - **Website · session-based** (**Plausible**, below the channel card on credited LinkedIn and X posts): shows **Landing sessions**, **Conversions**, and **Conversion rate** (*per session*) from your connected site.
+
+    <Frame>
+      ![The Website session-based card with Plausible badge showing Landing sessions, Conversions, and Conversion rate per session](/images/square-analytics/website-performance-card.png)
+    </Frame>
+  </Step>
+</Steps>
+
+## What each format measures
+
+Each channel reports its own native engagement rate, per-item list strip, and item detail panel. A Square's engagement rate is the average of its up to 5 most recently published items that have channel metrics.
+
+| Format | Reach and engagement rate | Per-item strip and detail card |
+| --- | --- | --- |
+| **Newsletter** | **Subscribers** · **Open rate** (unique opens / delivered) | **Strip**: **Delivered**, **Opens**, **CTR**, **Revenue**, **TTP**, **Edited** · **Card**: **Newsletter Performance** (**Brevo**) with **Sent**, **Delivered** (% of sent), **Opens** (unique), **CTR** (clicks), **Revenue** (€/k), **Unsubs.** (spam), **Soft Bounces**, **Hard Bounces**, **Spam** |
+| **WhatsApp** | **Followers** · **Reaction rate** (reactions / channel followers) | **Strip**: **Views**, **Reactions**, **TTP**, **Edited** · **Card**: None (views and reactions stay in the list strip; forwards are not reported) |
+| **LinkedIn** | **Followers** · **Engagement rate** (LinkedIn's own reported rate) | **Strip**: **Impressions**, **Engagement**, **Clicks**, **TTP**, **Edited** · **Card**: **LinkedIn Performance** with **Impressions** (reached), **Engagement** (*reported by LinkedIn*), **Reactions**, **Comments**, **Shares**, **Clicks**; plus **Website · session-based** (**Plausible**) when credited |
+| **Instagram** | **Followers** · **Engagement rate** ((reactions + comments + shares + saves) / reach) | **Strip**: **Views**, **Engagement**, **Saves**, **TTP**, **Edited** · **Card**: **Instagram Performance** with **Views** (reached), **Engagement** (total interactions), **Reactions**, **Comments**, **Shares**, **Saves** |
+| **X** | **Followers** · **Engagement rate** ((likes + replies + reposts + bookmarks + link clicks) / post 1 impressions) | **Strip**: **Impressions**, **Engagement**, **Link clicks**, **TTP**, **Edited** · **Card**: **X Performance** with **Impressions**, **Engagement rate** (total interactions), **Likes**, **Replies**, **Reposts**, **Bookmarks**, **Link clicks**; plus **Website · session-based** (**Plausible**) when credited |
+| **Bluesky** | **Followers** · No engagement rate (Bluesky reports no impressions, reach, or clicks) | **Strip**: **Likes**, **Replies**, **Reposts**, **TTP**, **Edited** · **Card**: **Bluesky Performance** with **Likes**, **Replies**, **Reposts** |
+| **Podcast** | No channel reach or engagement rate | **Strip**: None · **Card**: None (**Production** card still appears inside published episodes) |
+
+## How trends, freshness, and website metrics work
+
+- **Reach trend arrow**: compares the average of the last 5 daily reach readings against the 5 daily readings before them (10 daily readings minimum). Changes of **+0.5% or more** show a green upward arrow; changes of **-0.5% or lower** show a red downward arrow; changes within **±0.5%** show a muted percentage with no arrow.
+- **8-day freshness window**: BeatSquares shows a Square's **Reach** (count, daily change, and trend arrow) and its engagement rate only while measurements are still arriving. If a Square goes **8 days** without a new channel or post measurement, both its Reach and its engagement rate turn to **—**, its milestone card hides, and neither counts in the organization's **Reach** or **Engagement** pillars. What keeps a Square current is the latest channel or post measurement — not when you last published — so a Square that publishes once a month keeps its numbers while its channel is still being polled. Website (Plausible) visits do not count as a channel measurement.
+- **Website numbers (Plausible)**: on LinkedIn and X Squares whose links are measured by your connected Plausible site, BeatSquares always labels conversions as **Conversions**, **Conversions (month)**, and **Conversion rate** (*per session*), regardless of which conversion goal your site tracks. Counts are **session-based** — a conversion completed in a later session is not counted, and each unique person who converts in a landing session counts once. A post receives its own **Website · session-based** card only when it is the single published post in that Square containing the linked article (links published before your Square's article-ID parameter gained a prefix are still matched by their bare article ID and credited to their post). If two posts in the same Square share an article, those visits stay at Square level; if two Squares share the same `utm_campaign` value, neither Square is credited for it.
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No analytics bars, pillars, card hover overlays, or Square strips appear anywhere | Analytics is switched off for your organization (it starts off by default). | Ask an Admin to turn analytics on in **Settings** → **Analytics**. |
+| Analytics appears on some Squares, but not on one format (for example, Newsletters) | Either that format is hidden in your organization's analytics settings, or it is a Podcast Square (which has no channel analytics). | Ask an Admin to check the format list in **Settings** → **Analytics**. For Podcast Squares, open a published episode to read its **Production** card. |
+| A Square's **Followers** / **Subscribers** and engagement rate both show **—**, and its milestone card disappeared | The Square has received no new channel or post measurement for more than 8 days (or has not been measured yet). | Check that the Square's channel connection is active (or contact [support@beatsquares.com](mailto:support@beatsquares.com)). Once new channel or post measurements arrive, the numbers return automatically. |
+| **Revenue** or **Revenue (month)** shows **—** | No Brevo e-commerce revenue was attributed in the current calendar month and no manual monthly revenue was entered for the Square. | This is expected when e-commerce revenue is not tracked. On a newsletter Square without Brevo revenue, an Admin can enter manual monthly revenue in the Square's **Settings** → **Analytics** tab (contact [support@beatsquares.com](mailto:support@beatsquares.com) for other formats). |
+| No trend arrow appears next to **Followers** or **Subscribers** | Fewer than 10 daily readings have been collected for that channel, or the earlier 5-day average was zero. | Wait until at least 10 days of measurements have been collected. |
+| The milestone card shows **Stalled** with **—** under **Projected** | Reach is flat or shrinking, or there is no recent baseline reading yet to compute a daily growth rate. | Once the channel shows positive daily growth, **Projected** updates automatically with an ETA. (If a growing channel still shows **Stalled** with a number of days, its ETA is 365 days or more.) |
+| No milestone card appears below the Square's top strip | The Square has no current Reach measurement, or its current Reach has already passed the top of the built-in ladder (1,000,000) or its custom target. | Wait for Reach measurements to arrive. On a newsletter Square with a custom target, an Admin can raise or clear it in the Square's **Settings** → **Analytics** tab (contact [support@beatsquares.com](mailto:support@beatsquares.com) for other formats). |
+| An item in the list has no performance strip | The item is still a **Draft**, or it was just published and neither channel polling nor production telemetry has recorded a metric yet. | Only **Published** items show a performance strip. For a freshly published item, check back after the next channel poll. |
+| A published WhatsApp item shows no channel performance card inside its panel | WhatsApp does not have an editor channel performance card; **Views** and **Reactions** appear only in the Square's item list strip. | Read **Views** and **Reactions** on the item's row in the Square's item list. |
+| **Website · session-based** does not appear on a published LinkedIn or X post | No Plausible site visits are credited to that post yet, the article was posted more than once in the same Square (so visits stay at Square level), or two Squares share the same `utm_campaign`. | Check the Square's top strip for Square-level **Landing sessions (month)** and **Conversions (month)**, and verify the Square's Link tracking parameters do not reuse another Square's `utm_campaign`. |
+| *Analytics couldn't load* with a **Retry** button | The analytics request failed temporarily while no cached numbers were on screen. | Click **Retry** to reload the numbers. If the message persists, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
