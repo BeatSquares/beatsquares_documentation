@@ -94,11 +94,43 @@ Other actions on a scheduled message also cancel its schedule after asking you t
 
 After cancelling a schedule by unverifying or saving an edit, click **Schedule** or **Publish** again when you are ready to send it.
 
+## Automatic retries
+
+When a scheduled message certainly did not go out at its scheduled time — for example, because WhatsApp could not be reached or no connected phone was ready — BeatSquares tries again automatically every 5 minutes for up to an hour. The same applies on an RSS feed Square if a scheduled publish was interrupted before the message reached the feed.
+
+While BeatSquares is trying again:
+
+- In the Square's list, the message keeps its **Scheduled** badge with the note **Trying again** directly below it. No error text is shown on the card while automatic retries are under way. A message waiting for its first send attempt has no note.
+
+<Frame>
+  ![A scheduled WhatsApp message in the Square's list marked Scheduled with Trying again below the badge](/images/whatsapp-schedule/list-trying-again.png)
+</Frame>
+
+- Opening the message shows a **Trying again** notice: *This message could not go out at its time and is still scheduled. We keep trying for up to an hour.*
+
+<Frame>
+  ![The Trying again notice inside an opened WhatsApp message explaining that BeatSquares keeps trying for up to an hour](/images/whatsapp-schedule/opened-trying-again.png)
+</Frame>
+
+While **Trying again** is shown, you do not have to wait if you prefer to act sooner:
+
+- To keep waiting, leave the message as it is. Once a retry succeeds, the **Trying again** note disappears and the message moves to **Sending** and then **Published** (or straight to **Published** on an RSS feed Square).
+- To move it to a later time, click **Schedule**, pick a new date and time at least 5 minutes from now, and click **Update Schedule**. Setting a new send time clears **Trying again** and starts a fresh retry window at the new time.
+- To stop retrying, click **Schedule** and click **Cancel Schedule** (or unverify or save an edit and confirm cancelling the schedule).
+- To send it right away instead, click **Publish** and confirm **Publish now** (or **Publish to RSS feed** on an RSS feed Square).
+
+If the message still cannot go out after an hour, **Trying again** disappears and the badge changes to **Failed** with the reason underneath. Sends that may already have reached WhatsApp — or that WhatsApp did not accept — are never retried automatically and move straight to **Failed** so nothing is posted twice.
+
 ## Retry a failed send
 
-If a WhatsApp send fails — whether published immediately or scheduled — the message stays in the Square's list marked **Failed**, with the reason shown below its title.
+If a WhatsApp send fails — whether published immediately, rejected by WhatsApp, unconfirmed after delivery, or still undelivered after an hour of automatic retries — the message stays in the Square's list marked **Failed**, with the reason shown below its title.
 
-Before retrying, check the reason under the title. If it asks you to check the WhatsApp channel first, confirm the message did not already appear there. If it did not go out, open the message and click **Publish** to send it now or **Schedule** to pick a new send time. Setting a new schedule replaces the failed send.
+Before retrying, check the reason under the title:
+
+- If it says nothing was posted (for example, *WhatsApp did not take the message, so nothing was posted* or *WhatsApp did not accept the message, so nothing was posted*), you can send or schedule it again once any connection issue is resolved.
+- If it says the message may have been posted or asks you to check the channel first (for example, *WhatsApp did not confirm the message, so it may have been posted. Check the channel before you send it again.*), check your WhatsApp channel first to confirm the message did not already appear there.
+
+If it did not go out, open the message and click **Publish** to send it now (confirm **Publish now** if prompted), or click **Schedule** to pick a new send time and click **Update Schedule** (or **Schedule Message** if the previous send was not scheduled). Setting a new schedule replaces the failed send.
 
 ## If it did not work
 
@@ -116,4 +148,5 @@ Before retrying, check the reason under the title. If it asks you to check the W
 | Error when scheduling: *No connected WhatsApp phone is an owner or admin of this channel, so the message can't be scheduled.* or *This Square has no WhatsApp channel, so the message can't be scheduled.* | The Square has no channel configured, or no connected WhatsApp account has owner or admin rights on that channel (for example, the phone disconnected while you had the editor open). | Contact us to reconnect a WhatsApp account with owner or admin rights or configure the Square's channel. |
 | **Schedule Message** or **Update Schedule** stays greyed out after you picked a time | The time is less than 5 minutes from now. | Pick a date and time at least 5 minutes in the future and click **Submit**. |
 | The message shows **Schedule canceled** | The schedule was cancelled, the message was unverified, or an edit to it was saved. | Open it and click **Schedule** or **Publish** again when you are ready. |
-| The message shows **Failed** with a reason underneath | The send failed or WhatsApp did not confirm delivery. | Read the reason; check your WhatsApp channel first if asked, then open the message and click **Publish** or **Schedule** to try again. |
+| The message shows **Scheduled** with **Trying again** below the badge (and a **Trying again** notice when opened) | A scheduled send certainly did not go out at its time (for example, WhatsApp could not be reached, no phone was connected, or an RSS feed publish was interrupted before reaching the feed). BeatSquares retries automatically every 5 minutes for up to an hour. | Wait for an automatic retry to succeed, or open the message to pick a new time with **Schedule**, cancel it with **Cancel Schedule**, or try sending right away with **Publish**. If it still cannot go out after an hour, it changes to **Failed** with the reason. |
+| The message shows **Failed** with a reason underneath | The send failed, WhatsApp did not confirm delivery, or an hour of automatic retries ran out. | Read the reason below the title. If it says the message may have been posted or asks you to check your WhatsApp channel first, confirm it did not already appear there. Otherwise, open the message and click **Publish** or **Schedule** to try again. |
