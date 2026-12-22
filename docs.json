@@ -71,6 +71,12 @@
                 ]
               },
               {
+                "group": "Instagram",
+                "pages": [
+                  "core-features/post-to-instagram"
+                ]
+              },
+              {
                 "group": "Templates",
                 "pages": [
                   "core-features/structured-templates"
