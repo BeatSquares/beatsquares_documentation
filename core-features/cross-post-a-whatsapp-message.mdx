@@ -15,7 +15,7 @@ Each copy stands on its own: editing, rescheduling, cancelling, or deleting the 
 
 <Steps>
   <Step title="Open the message">
-    On the Dashboard, open your WhatsApp Square and click the message you want to send. If you are still editing the text, click **Save** (the disk icon) first.
+    On the Dashboard, open your WhatsApp Square and click the message you want to send. If you are still editing the text, click **Save** (the disk icon) or **Exit** (the **X** icon) first.
 
     If you are new to creating or scheduling messages, see [Schedule a WhatsApp message](/core-features/schedule-a-whatsapp-message).
   </Step>
@@ -29,7 +29,7 @@ Each copy stands on its own: editing, rescheduling, cancelling, or deleting the 
     Under **Also schedule in**, tick each Square that should also receive the message. The number in parentheses shows how many additional Squares you have ticked.
 
     - Click **Select all** to tick every available Square at once (shown when at least two Squares can be picked), or **Deselect all** to clear your ticks.
-    - If more than 10 Squares are available, click **Show all** to display the rest.
+    - If more than 10 Squares are available, click **Show all** (which displays how many more Squares are hidden) to show the rest.
 
     <Frame>
       ![The Schedule Message dialog with a date and time picked and another WhatsApp Square ticked under Also schedule in](/images/whatsapp-cross-post/schedule-dialog.png)
@@ -58,7 +58,7 @@ You can cross-post an already scheduled message to more Squares at any time befo
     - **failed there** — a send failed in that Square (open the copy in that Square to retry it)
   </Step>
   <Step title="Tick more Squares and save">
-    Tick the additional Squares you want to reach and click **Update Schedule**. BeatSquares creates scheduled copies in the newly ticked Squares for the time shown in the dialog.
+    Tick the additional Squares you want to reach — the number in parentheses next to **Also schedule in** counts only the newly ticked Squares — and click **Update Schedule**. A message confirms *Message scheduled successfully*, and BeatSquares creates scheduled copies in the newly ticked Squares for the time shown in the dialog.
 
     <Frame>
       ![The Update Schedule dialog showing an already scheduled Square ticked and locked while another Square is newly ticked](/images/whatsapp-cross-post/add-more-squares.png)
@@ -72,10 +72,11 @@ You can cross-post an already scheduled message to more Squares at any time befo
 
 ## Manage copies on their own
 
-Open any target Square from the Dashboard or from the Square dropdown at the top left to see its copy.
+Close the message panel (click the **X** at the top right), then open any target Square from the Square dropdown at the top left — or from the Dashboard — to see its copy.
 
 - Editing, rescheduling, cancelling, or deleting a copy changes only that Square's message.
 - If you cancel a copy's schedule (before WhatsApp takes it) or delete the copy from its Square, that Square becomes unticked and selectable again under **Also schedule in**. Picking it again creates a fresh copy from the message as it is now.
+- If a copy's send failed after WhatsApp may already have received it, that Square stays locked as **failed there** and the copy cannot be deleted; open the copy in that Square to retry it directly.
 - A cancelled copy stays in its Square's list marked **Schedule canceled**. Once a fresh copy is scheduled or posted in that Square, the older cancelled copy cannot be scheduled or published there.
 
 ## If it did not work
@@ -83,9 +84,11 @@ Open any target Square from the Dashboard or from the Square dropdown at the top
 | What you see | What it means | What to do |
 | --- | --- | --- |
 | **Schedule** is greyed out, *Only the owners of this Square can publish its media items* | This Square has owners and your account is not one of them. | Ask an Admin or an owner of the Square to add you as an owner, or ask an owner to schedule it. |
+| **Also schedule in** does not appear in **Schedule Message** | Your organization only has this one Square, so there are no other Squares to cross-post to. | Once your organization has at least one other active WhatsApp Square you can publish on, **Also schedule in** appears here. |
 | A WhatsApp Square is missing from **Also schedule in** | That Square has no active WhatsApp connection (and does not publish as an RSS feed), is archived, or has owners and you are not one of them. | If the Square has owners, ask an Admin or an owner to add you. Otherwise contact us to check its WhatsApp connection. |
 | *No other squares available for cross-posting. Some squares may be hidden because they don't have active WhatsApp sessions.* | None of your organization's other Squares are eligible WhatsApp Squares that you can publish on. | Check that at least one other WhatsApp Square has an active WhatsApp connection (contact us if not) and that you are an owner if it has owners. |
 | A Square is ticked and greyed out with *already scheduled*, *already posted*, or *failed there* | That Square already holds a copy of this message (or the original). | Open that Square to manage its copy. Cancel its schedule or delete the copy (if it has not been handed to WhatsApp) to cross-post there again, or retry a failed copy directly in that Square. |
 | *Another copy of this post is already scheduled or posted in this Square.* | You tried to schedule or publish a cancelled copy after a fresh copy was already scheduled or posted in the same Square. | Use the active copy in that Square instead, or cancel or delete it first. |
 | **Schedule Message** or **Update Schedule** stays greyed out | No time is picked, or the chosen time is less than 5 minutes from now. | Pick a date and time at least 5 minutes in the future and click **Submit**. |
-| **Schedule** is greyed out, *Finish editing the message first* | The text is still open for editing. | Click **Save**, or click **X** to leave editing. |
+| **Schedule** is greyed out, *Finish editing the message first* | The text is still open for editing. | Click **Save** (the disk icon), or click **Exit** (the **X** icon) to leave editing. |
+| **Schedule** is missing or greyed out with *This message has already been sent* or *The message is being sent* | A sent message opens read-only and cannot be cross-posted, and a message currently being sent cannot be rescheduled. | Create a new message if you want to send the content to other Squares. |
