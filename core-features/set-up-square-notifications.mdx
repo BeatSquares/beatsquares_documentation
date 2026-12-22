@@ -1,0 +1,92 @@
+---
+title: "Set up Square notifications"
+description: "Get notified in Slack or via a Discord webhook when generation finishes or fails, or when an article is automatically added or rejected on a newsletter or podcast Square."
+---
+
+You can set up notifications for a newsletter or podcast Square so BeatSquares posts to a Slack channel — or a Slack-compatible Discord webhook — whenever content generation finishes, fails, or automatically handles an incoming article.
+
+Notifications apply to every generation type on that Square: scheduled generation, auto-generation, and manual generation. Each message names the Square, summarizes what happened, and includes a direct link to open the item or segment in BeatSquares.
+
+Delivery runs in the background (retrying up to three times if a temporary delivery error occurs), so a notification problem never delays or interrupts content generation.
+
+<Note>
+  Any Editor or Admin can configure notifications on a newsletter or podcast Square. BeatSquares sends notifications in Slack's webhook format and accepts HTTPS webhook URLs on `hooks.slack.com`, `discord.com`, and `discordapp.com` only. If you want notifications for another Square type that does not show a **Settings** button for your account (such as a WhatsApp, Instagram, or Bluesky Square), contact us at [support@beatsquares.com](mailto:support@beatsquares.com).
+</Note>
+
+## Before you start
+
+Create an incoming webhook URL in Slack or Discord for the channel that should receive notifications:
+
+- **Slack**: In Slack, open **Apps** → **Incoming Webhooks** (or create an app in your Slack workspace's app settings, turn on **Incoming Webhooks**, and add a new webhook to the target channel). Copy the generated webhook URL starting with `https://hooks.slack.com/services/...`.
+- **Discord**: In your Discord server's channel settings, open **Integrations** → **Webhooks**, create a webhook, copy its URL, and add `/slack` to the end (for example, `https://discord.com/api/webhooks/.../slack`) so Discord accepts Slack-formatted messages.
+
+## Set up notifications
+
+<Steps>
+  <Step title="Open the Square's Notifications tab">
+    On the Dashboard, open your newsletter or podcast Square and click **Settings** in the top bar.
+
+    In the **Settings** dialog, click the **Notifications** tab (the bell icon in the top tab bar).
+
+    <Frame>
+      ![The Settings dialog showing the Notifications tab with Slack Webhook URL, Test, Enable Slack Notifications, and the four event switches](/images/square-notifications/notifications-tab.png)
+    </Frame>
+  </Step>
+  <Step title="Paste your webhook URL">
+    Paste your HTTPS webhook URL into **Slack Webhook URL**. Once a URL is entered, **Test** and **Save Changes** become active.
+  </Step>
+  <Step title="Test the connection (optional)">
+    Click **Test** next to **Slack Webhook URL** to verify that your channel receives messages before you save.
+
+    BeatSquares sends a test message (*Test notification from BeatSquares. Your webhook is configured correctly!*) to your channel and displays *Test message sent!* when the webhook accepts it.
+
+    <Note>
+      **Test** works only with a freshly pasted URL. Once you save, BeatSquares masks the URL and **Test** turns greyed out.
+    </Note>
+  </Step>
+  <Step title="Choose which events send notifications">
+    Leave **Enable Slack Notifications** switched on so notifications go out for this Square.
+
+    Under **Notification Events** and **Auto-Generation Events**, keep on the events you want and switch off any you do not need. All four start switched on by default:
+
+    - **Generation Complete** (*When a media item finishes generating*) — sent when scheduled generation finishes creating an item or when an editor finishes generating a segment manually. Includes the item name, how many segments generated, and an **Open media item** link.
+    - **Generation Failed** (*When generation encounters an error*) — sent when manual segment generation, scheduled generation (on its final attempt), or auto-generation fails. Includes the error text, segment progress if available, and a **Review** link.
+    - **Article Added** (*When an article is auto-added and generated*) — sent when auto-generation assigns an incoming article to an empty segment and finishes generating it. Includes the item name, article title, and a **Review segment** link.
+    - **Article Rejected** (*When an article cannot be assigned*) — sent when auto-generation cannot match an incoming article to an empty segment. Includes the article title, reason, and an **Add manually** link.
+  </Step>
+  <Step title="Save your settings">
+    Click **Save Changes** in the bottom right of the dialog.
+
+    A message confirms *Notification settings saved*. BeatSquares stores the webhook URL securely and replaces it in the field with `**********`.
+
+    <Frame>
+      ![The saved Slack Webhook URL masked as asterisks with the Test button disabled and Enable Slack Notifications switched on](/images/square-notifications/saved-webhook.png)
+    </Frame>
+  </Step>
+</Steps>
+
+## Pause, change, or remove notifications
+
+Reopen **Settings** → **Notifications** on your Square whenever you want to update your setup:
+
+- **Pause all notifications without losing your webhook**: Switch **Enable Slack Notifications** off and click **Save Changes**. Your masked webhook URL (`**********`) stays saved; switch it back on and click **Save Changes** to resume.
+- **Change which events notify you**: Toggle any switch under **Notification Events** or **Auto-Generation Events** while `**********` stays in **Slack Webhook URL**, then click **Save Changes**.
+- **Replace the webhook URL**: Clear `**********`, paste the new HTTPS webhook URL, click **Test** if you want to check it, and click **Save Changes**.
+- **Remove the webhook completely**: Clear **Slack Webhook URL** so the field is empty, then click **Save Changes**. BeatSquares removes the stored webhook.
+
+If you switch to another tab or close **Settings** with unsaved edits, BeatSquares asks *Discard unsaved changes?* — click **Cancel** to stay and click **Save Changes**, or **Discard** to drop your edits.
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Test** is greyed out | **Slack Webhook URL** is empty, the saved URL is masked as `**********`, or a test message is currently sending. | Paste a fresh webhook URL if you want to send a test message. Saved masked URLs cannot be tested without pasting the URL again. |
+| **Save Changes** is greyed out | Nothing on the **Notifications** tab has changed since you opened it or last saved. Toggling **Enable Slack Notifications** while **Slack Webhook URL** is empty also creates nothing to save. | Enter a webhook URL or change an event switch first. |
+| *Webhook URL must use HTTPS* (or *Invalid webhook URL: Webhook URL must use HTTPS*) | The URL does not begin with `https://`. | Paste the full `https://` webhook URL from Slack or Discord. |
+| *Domain not allowed. Allowed: discord.com, discordapp.com, hooks.slack.com* (or prefixed with *Invalid webhook URL:*) | The URL points to a host other than Slack or Discord. | Use an Incoming Webhook URL from Slack (`hooks.slack.com`) or a Slack-compatible Discord webhook URL (`discord.com` or `discordapp.com`). |
+| *Webhook URL resolves to private IP range* or *DNS resolution failed* | The webhook host could not be resolved or resolves to a private network address. | Check the webhook URL for typos and try again. |
+| *Slack webhook rejected the message* | Slack or Discord rejected the test request — for example, the webhook was revoked, part of the URL is missing, or a Discord webhook URL is missing `/slack` at the end. | Copy a fresh webhook URL from Slack (or verify `/slack` is at the end of a Discord webhook URL) and click **Test** again. |
+| *Slack webhook server error* or *Slack webhook network error* | Slack or Discord returned a server error or could not be reached. | Wait a moment and click **Test** again. |
+| *Cannot enable Slack notifications without a webhook URL* | `**********` was entered when no webhook URL was stored yet. | Clear the field, paste your real HTTPS webhook URL, and click **Save Changes**. |
+| *Square was modified by someone else. Reload the square and reapply your changes.* | A colleague saved changes to this Square's notification settings while you had the tab open. | Reload the page, reopen **Settings** → **Notifications**, and reapply your changes so your colleague's update is not overwritten. |
+| No **Settings** button appears on your Square | Only newsletter and podcast Squares open **Settings** for every member. | Contact us at [support@beatsquares.com](mailto:support@beatsquares.com) to set up notifications on another Square type. |
