@@ -67,7 +67,8 @@
               {
                 "group": "LinkedIn",
                 "pages": [
-                  "core-features/creating-linkedin-carousels"
+                  "core-features/creating-linkedin-carousels",
+                  "core-features/post-to-linkedin"
                 ]
               },
               {
