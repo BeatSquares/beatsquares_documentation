@@ -1,0 +1,150 @@
+---
+title: "Read the day's agenda and its evidence"
+description: "Browse confirmed, uncertain, and upcoming occasions on the Agenda, filter by category or Square, inspect verbatim quotes and source links, and copy a shortlist."
+---
+
+The **Agenda** brings together upcoming occasions assembled from your organization's incoming newsletters, monitored web pages, and — where configured for your desk — content stored by your Data Sources. Instead of checking individual newsletters one by one, you can scan what is confirmed for an issue day, see which occasions only have an uncertain timing window, check what is coming over the next seven days, inspect the verbatim quotes behind any row, and copy a clean shortlist into your planning document or rundown.
+
+The Agenda is read-only: opening rows, filtering, sorting, and copying a shortlist never edit or delete your desk's agenda memory.
+
+<Note>
+  The **Agenda** section is enabled per organization. Any signed-in Editor or Admin in an organization with Agenda enabled can read it. If you do not see **Agenda** beside **Squares** in the top navigation bar and would like it enabled for your organization, contact [support@beatsquares.com](mailto:support@beatsquares.com).
+</Note>
+
+## Read the agenda step by step
+
+<Steps>
+  <Step title="Open the Agenda and choose an issue day">
+    In the top navigation bar below the header, click **Agenda** beside **Squares**.
+
+    BeatSquares remembers whichever section tab (**Squares** or **Agenda**) you clicked last and opens there the next time you visit BeatSquares directly. Clicking your organization's logo returns to the Dashboard without changing that remembered section.
+
+    When you open **Agenda** without a specific date in the address, BeatSquares opens your desk's default landing day — tomorrow (the next issue) by default, or today if your organization's agenda settings open on today — using your desk's configured time zone. Hover over the date button beside **Agenda** to see the full date and your desk's time zone.
+
+    Move between days using any of three controls:
+
+    - **Previous day** (`<`) and **Next day** (`>`) arrows beside the date button step one day backward or forward.
+    - **Date button** (for example, **Wed 23 Dec**): click it to open a single-date calendar (weeks start on Monday) and jump straight to any date.
+    - **21-day strip**: directly below the heading, each column represents one day for the next three weeks starting from the selected day, with a proportional bar and the number of confirmed occasions on that day (empty columns have zero confirmed occasions). Where a new month starts, a vertical divider appears and the short month name replaces the weekday letters. Click any column to open that day, or click the currently selected column to refresh that day's list without losing your shortlist.
+
+    <Frame>
+      ![The 21-day strip showing confirmed occasion counts, proportional bars, and a month divider before January](/images/agenda/day-strip.png)
+    </Frame>
+
+    The selected day, sort order, category filter, Square selection, and open evidence item are all stored in the page URL, so you can reload the view, share a link with a colleague, or use your browser's **Back** and **Forward** buttons to step between views. While another day or Square loads, the previous table stays visible and dimmed until the new list arrives.
+  </Step>
+  <Step title="Scan the three date groups and each row">
+    Every issue day is organized into three groups. The headings say *today* only when the selected day is today on your desk's calendar; on any other day they name the date directly:
+
+    - **Confirmed for the selected day** (**Today · \<Day\>** or **\<Day\>**): occasions with a known day or clock time falling on that date. Multi-day spans of up to seven days appear on every day they cover with a `day X of Y` badge; spans longer than seven days appear only on their first and last day.
+    - **Uncertain timing** (**May be today** or **May be on \<Day\>**): occasions whose source gave an uncertainty window (time, day, or week precision) that includes the selected day. These stay separate from confirmed occasions and are excluded from the 21-day strip counts and category counts.
+    - **Upcoming week** (**Ahead · next 7 days** or **Ahead · 7 days after \<Day\>**): occasions whose next confirmed day falls in the seven days after the selected day, listed once under that day with the day shown in the **When** column.
+
+    <Frame>
+      ![The confirmed day group showing the Square picker, Sort by control, and five rows across the Event, When, Latest change, and Sources columns](/images/agenda/confirmed-group.png)
+    </Frame>
+
+    Each row has a selection checkbox followed by four columns:
+
+    - **Event**: the occasion's title, its location prefix (when known) and summary, any configured category badges (primary category first), and flags:
+      - **Status badges**: **Scheduled** is the default and is omitted on rows so exceptions stand out. Other statuses appear as coloured badges — **Possible** (grey), **Happened** (green), **Cancelled** (red), and **Unclear** (amber).
+      - **Evidence and relation flags** (outlined badges): **One newsletter** when only one newsletter carried the occasion, **All mentions non-\<Language\>** when every mention is in a language other than your desk's agenda language, `day X of Y` for multi-day spans, **May be “\<Title\>”** when matching was unsure whether the occasion is the same as another item, and relation summaries (**Part of: \<Title\>**, **Includes \<N\>**, **Same process: \<N\>**).
+    - **When**: up to three lines — the date or clock time in your desk's time zone, how precisely the source fixed it (*Time known*, *Day known*, *Week only*, or *Uncertain timing*), and the source's own quoted wording in italics when available.
+    - **Latest change**: the most recent change recorded after the occasion was created (for example, a moved date, status change, sharpened place, or updated summary) with its relative age. Hover over the age to read the exact timestamp in your desk's time zone. Rows that have not changed since creation leave this column blank.
+    - **Sources**: the number of newsletters and total mentions, up to two newsletter names (with `+N` if more, or *No newsletter named* when all mentions came from web pages), an **Attributed to** line when mentions credit outside outlets (excluding the sending newsletter's or website's own publisher), and a **Web** badge with clickable domain links (one per site, opening the first page read there in a new tab) when mentions came from web pages or web-addressed content items.
+
+    <Frame>
+      ![The uncertain timing group showing a week-only window and a two-day uncertain timing window](/images/agenda/uncertain-group.png)
+    </Frame>
+
+    <Note>
+      Undated occasions, month-only windows, and merged duplicates never appear in any day group (a merged occasion is read on the surviving item instead). **Cancelled** occasions stay on their day so a called-off event does not disappear silently, while **Happened** occasions appear only on their own confirmed day and never under **May be…** or **Ahead**.
+    </Note>
+  </Step>
+  <Step title="Filter by category (when configured for your desk)">
+    If your organization has agenda categories configured, a sticky filter bar appears above the first group with the caption *Counts for the selected day*.
+
+    <Frame>
+      ![The category filter bar showing Counts for the selected day with All and configured categories and their confirmed day counts](/images/agenda/category-filter.png)
+    </Frame>
+
+    Click any category to filter all three date groups to occasions tagged with that category, or click **All** to see every occasion (including any unclassified occasions).
+
+    - Counts beside **All** and each category show confirmed occasions on the selected day before filtering; they stay fixed while you switch categories and overlap when an occasion belongs to more than one category.
+    - Each matching occasion stays in a single row and continues to display all of its category badges (primary category first).
+    - Your chosen category stays in the URL when you reload or move to another day.
+  </Step>
+  <Step title="Narrow to a Square and choose a sort order">
+    At the top right of the first group heading sit up to two controls: **Square** and **Sort by**.
+
+    - **Narrow to a Square**: if your account can access at least one active (non-archived) Square bound to a Data Source, the **Square** picker appears beside **Sort by** (Editors see Squares they own and unowned Squares; Admins see every active bound Square in the organization, listed alphabetically). Click **Square**, search by name if needed, and pick a Square to narrow both the agenda tables and the 21-day strip counts to occasions with at least one mention from content that Square's source bindings (including facets) admit. Pick **All Squares** to return to the whole organization's agenda.
+
+    <Frame>
+      ![The confirmed day group narrowed to a single Square, showing one matching row and the Square name in the picker](/images/agenda/square-narrowed.png)
+    </Frame>
+
+    - **Change the sort order**: choose one of the three options under **Sort by** to reorder all three date groups at once:
+      - **Relevance** (default): occasions carried by the most newsletters first (any web sources count as at most one additional newsletter, regardless of how many sites carried the story), then the most mentions, then the earliest listed day and time.
+      - **Time**: earliest listed day first, with all-day occasions before timed occasions on the same day, then the most newsletters.
+      - **A–Z**: alphabetical by title.
+
+    Both your selected Square and sort order stay in the URL when you move to another day or reload the page.
+  </Step>
+  <Step title="Open a row to inspect its evidence, sources, and related occasions">
+    Click any row's title or summary to open the evidence drawer on the right. Opening a row adds `?item=` to the page URL so you can copy the address to share that specific occasion with a colleague. Click the close button (**×**) or press **Escape** to close the drawer.
+
+    <Note>
+      Narrowing the agenda with the **Square** picker filters the list only — opening a row's evidence drawer always shows **all** mentions and related occasions for that item across your organization.
+    </Note>
+
+    From top to bottom, the evidence drawer shows:
+
+    - **Header and actions**: the occasion's status badge (always shown here, including **Scheduled**), any evidence flags, its title and full summary, **Copy to clipboard**, and — when at least one newsletter mention has a shareable web copy — **View original newsletter** (links to the newest such newsletter issue in a new tab).
+    - **Key facts**: **Event date**, **Precision**, **In the source** (or *No wording given*), **Where**, **Attributed to** (all credited outside outlets), and **First seen** (when the first mention added the occasion, in your desk's time zone).
+    - **Related** (shown only when the occasion is linked to others): lists the occasion it is **Part of:**, sibling occasions (**also part of it:** or **Part of the same occasion:**), occasions it **Includes:**, and other stages in the **Same process:**. Click a linked title to open that occasion — an occasion listed on the day you are viewing opens in place (keeping your shortlist), while one on another day switches to that day and opens it. Following a related link always opens in the **All Squares** view so related occasions outside a narrowed Square remain reachable. Occasions with no issue day (such as month-only items) appear as plain text with their timing and status.
+    - **Mentions**: every mention attached to the occasion, in publication order. Each card names the newsletter (or website domain), email subject (or page title), verbatim quote(s) in the source's original language, an English summary line (*In \<Language\> — …*) for non-English mentions, what matching decided (*New item*, *Same item*, *Updated the item*, or *Uncertain match*), a note (*Gives the time as …*) whenever that mention gave a different date or time from the row's current date, the matching reason, a link to the **Original newsletter** or **Original page** when available, and the received or fetched timestamp in your desk's time zone.
+    - **Log**: up to the three most recent recorded changes to the occasion with timestamps in your desk's time zone.
+
+    <Frame>
+      ![The evidence drawer for a scheduled occasion showing Copy to clipboard, View original newsletter, key facts, Related links, three Mention cards including a French quote and web page mention, and the Log](/images/agenda/evidence-drawer.png)
+    </Frame>
+
+    ### Why a newsletter link may not appear
+
+    **View original newsletter** at the top of the drawer and **Original newsletter** on a mention card appear only when a newsletter issue linked a hosted web copy that is safe to open. No link is shown when:
+
+    - The link in a newly received newsletter contains an email address (written plainly or percent-encoded) or a subscriber identifier parameter — BeatSquares withholds these links so anyone following them cannot read or cancel your organization's subscription.
+    - The newsletter issue did not include a hosted web version (or labeled it in wording BeatSquares does not recognize).
+    - The mention came from a web page or web-addressed content item rather than a newsletter email (use **Original page** on that mention card instead).
+  </Step>
+  <Step title="Shortlist and copy occasions to your clipboard">
+    Tick the checkbox on the left of any row you want to shortlist across any of the three date groups. Ticking checkboxes never opens the evidence drawer, so you can scan and check multiple rows quickly.
+
+    As soon as at least one row is ticked, a sticky bar appears at the bottom of the screen showing the count (for example, `2 occasions selected`), **Clear**, and **Copy to clipboard**.
+
+    <Frame>
+      ![The sticky selection bar at the bottom of the Agenda showing 2 occasions selected, Clear, and Copy to clipboard](/images/agenda/selection-bar.png)
+    </Frame>
+
+    Click **Copy to clipboard** to copy every selected occasion in the order currently displayed on screen (the copy icon briefly changes to a checkmark). Each occasion is copied as two plain-text lines — its date (or date range and clock time) followed by ` · ` and its title on the first line, and its summary on the second line — separated by a blank line, without status labels or newsletter lists. Clicking **Copy to clipboard** inside an open evidence drawer copies that single occasion in the same format.
+
+    Your shortlist stays selected if you change the sort order, switch categories, refresh the current day from the 21-day strip, or open a related occasion listed on the same day. Moving to another day or picking another Square starts a fresh shortlist. Click **Clear** to uncheck all rows at once.
+  </Step>
+</Steps>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Agenda** tab appears in the top navigation bar, or opening `/agenda` sends you back to the Dashboard | The Agenda feature is not enabled for your organization. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to enable the Agenda for your organization. |
+| No **Square** picker appears beside **Sort by** | None of the active Squares your account can reach currently binds a Data Source. | Read the whole-desk agenda as shown, or ask an Admin or BeatSquares support to bind a Data Source to a Square. |
+| **Square** picker is greyed out with *The Squares could not be read. Reload the page to narrow the agenda to one.* | BeatSquares could not load your organization's Square list when the page opened, so the agenda is shown for the whole desk. | Reload the page to load the Square picker again. |
+| No category filter bar appears above the first group | Your organization does not have agenda categories configured. | Browse the agenda without category filtering, or contact [support@beatsquares.com](mailto:support@beatsquares.com) to configure categories for your desk. |
+| **View original newsletter** or **Original newsletter** is missing for an item or mention | The newsletter issue had no hosted web copy, its link wording was not recognized, the link contained an email address or subscriber parameter and was withheld for privacy, or the mention came from a web page. | Read the verbatim quote in the **Mentions** card. For web mentions, click **Original page** instead. |
+| *That item is not on this day's agenda.* or *That item is not on this day's agenda for `<Square>`.* | A direct link named an occasion that is not listed on that day (it may have moved to another day or been merged), or does not match the selected Square's sources. | Switch **Square** to **All Squares** if narrowed, or step to nearby days using the 21-day strip or date stepper. |
+| *No events in “`<Category>`” in this section. Choose All to see every category.* | No occasions in that date group carry the currently selected category. | Click **All** in the category filter bar to view every category again. |
+| *Nothing is dated for …*, *No uncertain window includes …*, or *Nothing is on the agenda for …* | No occasions fall in that group for the selected day (and Square, if narrowed). | Choose a day with a bar in the 21-day strip, or switch **Square** to **All Squares**. |
+| *The evidence behind this row could not be read. It has not been withdrawn — try again.* | Loading the occasion's mentions failed temporarily. | Close the drawer and click the row again, or reload the page. |
+| *This day's agenda could not be read.* or *This day could not be read again. What is shown was read earlier and may be out of date.* | Fetching that day's agenda failed due to a temporary server or network error. | Click **Try again** to reload the day. |
+| *Your session has expired. Sign in again to read the agenda.* | Your sign-in session timed out while reading the Agenda. | Click **Sign in** to authenticate again and return to the Agenda. |
+| *Nothing was copied — the clipboard was refused.* | Your browser blocked clipboard access (for example, due to browser permissions or an unfocused tab). | Allow clipboard access for BeatSquares in your browser settings, ensure the tab is focused, and click **Copy to clipboard** again. |
