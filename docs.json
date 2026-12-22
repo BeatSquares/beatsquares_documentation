@@ -43,6 +43,12 @@
                 ]
               },
               {
+                "group": "Sources",
+                "pages": [
+                  "core-features/add-a-source"
+                ]
+              },
+              {
                 "group": "Agenda",
                 "pages": [
                   "core-features/read-the-agenda"

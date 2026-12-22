@@ -1,0 +1,192 @@
+---
+title: "Add a source"
+description: "Add an RSS feed, sitemap, link roundup, listing page, or personal LinkedIn profile as a content source for your organization."
+---
+
+A content source brings external articles, events, press releases, or web pages into your organization so your team and Squares can turn them into media items. You can add five source types yourself under **Organization Settings** → **Sources**:
+
+- **RSS feed** — imports entries from an RSS or Atom feed as articles, events, or press releases.
+- **Sitemap** — crawls URLs from a sitemap (`<urlset>` or `<sitemapindex>`) as web pages, apartment listings, articles, events, or press releases.
+- **Link roundup** — reads an RSS feed of newsletter or hub issues, then scrapes the outbound third-party articles each issue links to.
+- **Listing page** — reads a single web page that links to your items (such as a newsroom or events calendar without a feed or sitemap) and scrapes every link matching a regular expression pattern.
+- **LinkedIn profile** — imports public posts from up to 20 personal LinkedIn profiles as articles.
+
+When you click **Add Source**, BeatSquares confirms *Source created successfully.*, adds the source to **Content Sources** with an **Active** badge and *Last import: Never*, and runs its first import on the next scheduled tick (unless you choose **No schedule (manual only)**). Adding a source makes it available across your organization; to feed its content into a specific Square, open that Square's **Settings** → **Sources** tab and attach the source there.
+
+<Note>
+  Only **Admin** accounts see **Settings** on the Dashboard and can add content sources or attach them to Squares. Other source types — such as custom website scrapers, email sources, WordPress or JSON API feeds, Google Sheets, Contentful, or S3 imports — are set up by our team; contact [support@beatsquares.com](mailto:support@beatsquares.com) if you need one of those.
+</Note>
+
+## Add a source in Organization Settings
+
+<Steps>
+  <Step title="Open Organization Settings → Sources">
+    On the Dashboard, click **Settings** in the top bar.
+
+    In **Organization Settings**, click the **Sources** tab, then click **Add Source** to open the creation form.
+  </Step>
+  <Step title="Choose the source type and fill in its connection details">
+    Select the **Source type** you want to add, enter a **Name \*** (at least 2 characters), and optionally enter a **Display name** (if left blank, the list shows **Name**).
+
+    Then fill in the fields for your chosen source type (see [Settings by source type](#settings-by-source-type) below for every field and option).
+
+    <Frame>
+      ![Organization Settings open on the Sources tab with Add Source expanded for an RSS feed showing Source type, Name, Display name, Content type, and RSS feed URL](/images/add-source/sources-tab-add-source.png)
+    </Frame>
+  </Step>
+  <Step title="Choose the schedule, image permission, and analysis settings">
+    Review the shared settings below the connection fields:
+
+    - **Schedule**: Pick how often BeatSquares should check this source, or select **No schedule (manual only)** to prevent automatic runs. Available presets are **Every 15 minutes**, **Every hour**, **Every 3 hours**, **Every 6 hours**, **Every 12 hours**, **Daily**, **Daily at 06:00**, and **Weekly** (evaluated in Europe/Berlin local time). Each source type starts with its own default schedule.
+    - **Use this source's images**: Starts **off**. Switch this on only when the rights to this source's pictures are cleared. Changes apply to new generations only; existing drafts keep the images they already have.
+    - **Analysis**: Starts **off** (shown for sources that produce articles, events, or press releases; hidden for **Web page** and **Apartment listing** sitemaps). Switch this on if you want BeatSquares to enrich articles with topics, tags, user needs, genres, and a summary for curation, or score events and press releases. A Square that filters by topics or user needs requires **Analysis** switched on. Changes apply only to items arriving afterwards.
+    - **District for venue address lookup** (shown only when **Content type** is **Event** or **Press release**): If this source covers events for a single district, enter both **City** and **District** so BeatSquares looks up addresses when an item names only the venue. Leave both fields empty for a source covering a whole city or wider area.
+
+    <Frame>
+      ![The lower half of the Add Source form showing Feed has the full text, Auth, Schedule, Use this source's images, Analysis, Advanced settings, Facet filters, Test connection, and Add Source](/images/add-source/schedule-and-switches.png)
+    </Frame>
+  </Step>
+  <Step title="Configure Advanced settings and Facet filters (optional)">
+    - Click **Advanced settings** to reveal type-specific options such as language overrides, URL substring filters, Firecrawl CSS selectors, per-run caps, or first-run archive behavior. Leaving **Advanced settings** collapsed applies each type's defaults.
+    - Click **Facet filters** and click **Add facet** if you want Squares to filter this source by custom values (such as a district or desk):
+      1. Enter a lowercase **Key \*** with no spaces (for example, `district`) and an optional **Display name** shown to editors when binding the source to a Square.
+      2. Choose an **Extraction** method: **Text match** (exact match in imported text) or **LLM (semantic)** (optionally add a **Description** to guide classification). **Metadata field** is disabled until the source is saved (*Fields can be picked after the source is saved.*).
+      3. Type each allowed value into **Values** and press **Enter** (or comma). Values are tagged onto newly imported items, not retroactively.
+  </Step>
+  <Step title="Test the connection (optional)">
+    For **RSS feed**, **Sitemap**, **Link roundup**, and **Listing page** sources, you can click **Test connection** to dry-run your current unsaved configuration against a live, publicly reachable URL without saving anything.
+
+    - **RSS feed**, **Sitemap**, and **Link roundup** preview fetched entries, URLs, or outbound links (plus any warnings if URL filters dropped entries).
+    - **Listing page** lists every link your regular expression matched, how many links were not matched or skipped as off-domain/duplicate, how many URLs the first run would load, and the commonest shapes among links your pattern left out so you can refine the regex.
+
+    Testing is optional — you can save a source without running **Test connection** first. **LinkedIn profile** sources do not have a **Test connection** button.
+  </Step>
+  <Step title="Save the source">
+    Click **Add Source** at the bottom right of the form.
+
+    A confirmation message (*Source created successfully.*) appears, the form collapses, and your new source appears under **Content Sources** with an **Active** badge and *Last import: Never*.
+
+    <Frame>
+      ![The Content Sources list showing newly added RSS feed, Listing page, Sitemap, Link roundup, and LinkedIn profile sources, each marked Active with Last import: Never](/images/add-source/sources-list-active.png)
+    </Frame>
+
+    If you switch to another tab or close **Organization Settings** before clicking **Add Source**, BeatSquares prompts *Discard unsaved changes?* — click **Cancel** to keep editing or **Discard** to drop the form.
+  </Step>
+</Steps>
+
+## Settings by source type
+
+### RSS feed
+
+Default schedule: **Every 12 hours**.
+
+- **Content type \***: **Article** (default), **Event**, or **Press release**.
+- **RSS feed URL \***: Full `http://` or `https://` feed address.
+- **Feed has the full text**: Starts **off**. Switch **on** when the feed already contains the complete article text (BeatSquares stores the feed's text without fetching each article page). Leave **off** for teaser feeds so BeatSquares scrapes each linked page.
+- **Auth**: **None** (default), **Basic Auth** (**Username** and **Password**), or **API Key** (**Header name**, defaulting to `X-API-Key`, and **API key value**).
+- **Advanced settings**:
+  - **Language**: **Auto-detect** (reads the feed's language tag, defaulting to German), **German**, **English**, or **Danish**.
+  - **Include Url Patterns** / **Exclude Url Patterns**: Plain-text substrings (not regular expressions) — press **Enter** after each value. Exclude wins over include.
+  - **Firecrawl**: Optional CSS **Include selectors** and **Exclude selectors** (used when **Feed has the full text** is off).
+  - **Images from the article page**: Starts **off**. For article feeds with **Feed has the full text** off, takes images from the scraped page when a feed entry carries no image. Verify that the page's first image is the article photo, not a site logo.
+  - **Additional Urls**: Extra feed URLs to fetch and merge alongside the primary feed (press **Enter** after each URL).
+  - **Enrichment Concurrency**: Concurrent scrapes per run (`1`–`10`, default `5`, used when **Feed has the full text** is off).
+  - **Max Entries Per Run**: Per-run scrape cap (`1`–`10000`, default `50`, used when **Feed has the full text** is off).
+  - **Auto-reschedule when pending**: Starts **on**. Automatically queues another run when **Max Entries Per Run** is hit.
+  - **Roundup section**: For newsletter feeds whose issues stay one article with structured entries, enter the exact heading of the section holding the entries. Leave blank for regular feeds.
+
+### Sitemap
+
+Default schedule: **Daily at 06:00**. Each sitemap URL can be added only once per organization.
+
+- **Content type \***: **Web page** (default), **Apartment listing**, **Article**, **Event**, or **Press release**.
+- **Sitemap URL \***: Full `http://` or `https://` URL of a `<urlset>` or `<sitemapindex>` XML file.
+- **Auth**: **None** (default), **Basic Auth**, or **API Key**.
+- **Advanced settings**:
+  - **Language** (shown for **Article** sitemaps only): **Auto-detect** (uses the scraped page's language, else German), **German**, **English**, or **Danish**.
+  - **Include Url Patterns** / **Exclude Url Patterns**: Plain-text substrings — press **Enter** after each value. Exclude wins over include.
+  - **Firecrawl**: Optional CSS **Include selectors** and **Exclude selectors**.
+  - **Max Urls Per Run**: Scrapes per scheduled run (`1`–`10000`, default `200`).
+  - **Auto-reschedule when pending**: Starts **on**. Re-queues when the per-run cap is hit.
+  - **Import archive on first run**: Starts **on**. Switch **off** so the first run records existing sitemap URLs as seen without scraping them; switch **Trust `<lastmod>`** off at the same time if the sitemap updates `<lastmod>` on older URLs.
+  - **Trust `<lastmod>`**: Starts **on**. Switch **off** for sitemaps whose `<lastmod>` is stamped at fetch time or frozen, so already-imported URLs are not re-scraped.
+  - **Restrict to base domain**: Starts **on**. Limits scraping to the sitemap's base domain (including subdomains).
+  - **Max Sitemap Depth**: Recursion limit for nested `<sitemapindex>` files (`1`–`5`, default `3`).
+  - **Concurrency**: Concurrent scrapes per run (`1`–`20`, default `5`).
+  - **Additional Urls**: Extra sitemap URLs to merge with the primary sitemap (press **Enter** after each URL).
+
+### Link roundup
+
+Default schedule: **Daily at 06:00**. Crawls a newsletter or hub RSS feed and imports the third-party articles linked from each issue as articles.
+
+- **Newsletter feed URL \***: Full `http://` or `https://` RSS feed URL of the hub or newsletter issues.
+- **Exclude Domains**: Hostnames to drop from extracted outbound links (for example, sponsor or job-board domains) — press **Enter** after each domain. The feed's own domain is always dropped automatically.
+- **Auth**: **None** (default), **Basic Auth**, or **API Key**.
+- **Advanced settings**:
+  - **Include Url Patterns** / **Exclude Url Patterns**: Plain-text substrings applied to outbound article URLs.
+  - **Firecrawl**: Optional CSS **Include selectors** and **Exclude selectors**.
+  - **Max Issues Per Run**: Number of hub pages crawled per run, newest first (leave empty to use the default).
+  - **Max Urls Per Run**: Outbound article scrapes per run (`1`–`10000`, default `200`).
+  - **Auto-reschedule when pending**: Starts **on**.
+  - **Concurrency**: Concurrent scrapes per run (`1`–`20`, default `5`).
+  - **Restrict to base domain**: Shown disabled and **off**, because outbound roundup links point to third-party domains by design.
+
+### Listing page
+
+Default schedule: **Daily at 06:00**. Reads one page per run and scrapes every link matching your regular expression. Pages that paginate or load more on scroll yield only the links visible on that page.
+
+- **Content type \***: **Article** (default), **Event**, or **Press release**.
+- **Listing page URL \***: Full `http://` or `https://` address of the page that lists the item links.
+- **URL pattern (regex) \***: Regular expression (up to 500 characters) matched against each link as the page carries it (for example, `/events/[0-9]+/$`).
+- **Query string of the stored URL**: Controls how BeatSquares normalizes query parameters on matched links (URL fragments are always stripped):
+  - **Strip** (default): drops the entire query string so presentation parameters like `?print=1` do not create duplicates.
+  - **Keep**: keeps the entire query string as linked.
+  - **Named**: keeps only the parameter names you enter in **Canonical Query Params** below (for example, `id` for `/detail?id=5`).
+- **Canonical Query Params**: Parameter names kept when **Named** is selected — press **Enter** after each parameter name. Ignored with **Strip** and **Keep**.
+
+<Frame>
+  ![The Add Source form configured for a Listing page showing Content type Event, Listing page URL, URL pattern (regex), Query string of the stored URL set to Strip, and Canonical Query Params](/images/add-source/listing-page-form.png)
+</Frame>
+
+- **Advanced settings**:
+  - **Language** (for **Article** sources): Leave at **Auto-detect** unless overriding the language of an **Article** listing page (**German**, **English**, or **Danish**).
+  - **Firecrawl**: Optional CSS **Include selectors** and **Exclude selectors**.
+  - **Max Urls Per Run**: Scrapes per run (`1`–`10000`, default `200`).
+  - **Auto-reschedule when pending**: Starts **on**.
+  - **Import archive on first run**: Starts **on**. Switch **off** to record links currently on the page as seen without importing them.
+  - **Restrict to base domain**: Starts **on**. Keeps only matching links on the listing page's base domain (subdomains included).
+  - **Concurrency**: Concurrent scrapes per run (`1`–`20`, default `5`).
+
+### LinkedIn profile
+
+Default schedule: **Every hour**. Imports posts from personal LinkedIn profiles as articles.
+
+- **LinkedIn profile URLs \***: Type each personal profile URL (for example, `https://www.linkedin.com/in/jordan-ellis/`) and press **Enter** to add it as a chip. You can add between 1 and 20 personal profiles per source. Company page URLs (`/company/...`) are not supported here. Tracking parameters are stripped and a trailing slash is added automatically on save.
+- **Advanced settings**:
+  - **Initial import (days)**: How many days of post history to import when a profile is first added (`1`–`365`, default `30`).
+  - **Maximum posts per profile per run**: Cap on posts imported per profile per run (`1`–`1000`, default `100`). If a profile has more new posts than the limit, BeatSquares imports the newest ones and notes on the profile's status card that older posts may have been skipped.
+
+After saving, click the source row in **Content Sources** to view each profile's normalized URL and status card (which starts as *Waiting for first import* until the first scheduled run completes).
+
+<Frame>
+  ![An expanded LinkedIn profile source showing the Waiting for first import status card for the normalized profile URL and the profile chip under LinkedIn profile URLs](/images/add-source/linkedin-profile-status.png)
+</Frame>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | Only **Admin** accounts can open **Organization Settings** and add content sources. | Ask an Admin in your organization to add the source, or to upgrade your role under **Settings** → **Users**. |
+| *url: field required* or *field required* under the URL field | The required feed, sitemap, or listing page URL was left blank. | Enter the full `http://` or `https://` URL and click **Add Source** again. |
+| *url must start with http:// or https://* | The URL is missing its protocol or uses a protocol other than HTTP(S). | Start the URL with `https://` or `http://`. |
+| *A sitemap source with this URL already exists in this organization* | Your organization already has an active or deactivated sitemap source using that exact URL. | Open and update the existing sitemap source in **Content Sources** instead of adding a duplicate, or delete the old one first. |
+| *BasicAuth.username must be a non-empty string*, *BasicAuth.password must be a non-empty string*, *ApiKeyAuth.header_name must be a non-empty string*, or *ApiKeyAuth.value must be a non-empty string* | **Basic Auth** or **API Key** is selected under **Auth**, but one of its credential fields is empty. | Fill in both credential fields, or switch **Auth** back to **None** if the URL is public. |
+| *Fill in both the city and the district, or leave both empty.* | Only one of **City** or **District** was filled under **District for venue address lookup**. | Fill in both **City** and **District**, or clear both fields. |
+| *url_regex: field required*, *url_regex must not be empty: an empty pattern matches every link on the page*, or *url_regex is not a valid regular expression: ...* | On a **Listing page** source, **URL pattern (regex) \*** is blank or has invalid regular expression syntax. | Enter a valid regular expression (up to 500 characters) that matches the item links on the page. |
+| *canonical_query_params must name at least one parameter when canonical_query='named'* | **Query string of the stored URL** is set to **Named**, but no parameter names were added in **Canonical Query Params**. | Type at least one query parameter name (such as `id`), press **Enter** to add it as a chip, and click **Add Source** again — or switch back to **Strip** or **Keep**. |
+| *profile_urls: List should have at least 1 item after validation, not 0* | No personal LinkedIn profile URL chip was added before clicking **Add Source** (or text was typed without pressing **Enter**). | Paste a personal profile URL into **LinkedIn profile URLs \***, press **Enter** so it turns into a chip, and click **Add Source** again. |
+| *Value error, Enter a personal LinkedIn profile URL: https://www.linkedin.com/in/name/* | A URL in **LinkedIn profile URLs \*** is not an `https://` personal LinkedIn `/in/` profile (for example, it is a `/company/` page or another site). | Remove the invalid chip, paste a personal LinkedIn `/in/` profile URL starting with `https://`, press **Enter**, and click **Add Source**. |
+| *Enter a URL before testing the connection.* | You clicked **Test connection** while the URL field was empty. | Enter the feed, sitemap, or listing page URL first, then click **Test connection**. |
+| *Failed to fetch feed. Check URL and authentication settings.*, *Failed to fetch sitemap. Check URL and authentication settings.*, *No entries found in feed...*, *No URLs found in sitemap...*, or *Could not scrape the listing page (...). Try adjusting the selectors.* | BeatSquares could not reach the URL, received an empty or non-feed/non-sitemap response, or could not extract content with the current selectors. | Check the URL for typos, confirm it is publicly reachable (or add **Auth** credentials for feeds/sitemaps), and adjust **Firecrawl** selectors under **Advanced settings** if needed. |
+| *You do not have permission to perform this action.* | Your account does not have Admin permissions for this organization. | Ask an Admin in your organization to add the source. |
+| *Failed to load sources* (*Please close and reopen settings to retry.*) | The Sources tab failed to load your organization's sources. | Close **Organization Settings** and click **Settings** → **Sources** again. |
