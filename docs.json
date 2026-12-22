@@ -77,6 +77,12 @@
                 ]
               },
               {
+                "group": "X",
+                "pages": [
+                  "core-features/create-and-post-on-x"
+                ]
+              },
+              {
                 "group": "Templates",
                 "pages": [
                   "core-features/structured-templates"
