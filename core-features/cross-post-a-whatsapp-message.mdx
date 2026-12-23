@@ -6,10 +6,10 @@ rows: [W7]
 
 When you schedule a WhatsApp message, you can schedule the same message on other WhatsApp Squares in your organization at the same time. BeatSquares creates an independent copy in each Square you pick, already verified and scheduled for that Square's WhatsApp channel (or RSS feed) at the time you chose.
 
-Each copy stands on its own: editing, rescheduling, cancelling, or deleting the message in one Square does not change the copies in the other Squares. BeatSquares keeps track of which Squares already hold the message so no Square gets it twice, and lets you add more Squares later from either the original message or any of its copies.
+Each copy stands on its own: rescheduling, cancelling, deleting, or editing (after cancelling its schedule) the message in one Square does not change the copies in the other Squares. BeatSquares keeps track of which Squares already hold the message so no Square gets it twice, and lets you add more Squares later from either the original message or any of its copies.
 
 <Note>
-  Cross-posting is available only when you **Schedule** a message, not when you click **Publish** to send immediately, and not after a message has already been sent. You can only cross-post to WhatsApp Squares that have a working WhatsApp connection (or publish as an RSS feed) and that you are allowed to publish on. If a Square has owners, only its owners can schedule or cross-post into it.
+  Cross-posting is available only when you **Schedule** a message, not when you click **Publish** to send immediately, and not after a message has already been sent. You can only cross-post to WhatsApp Squares that have a working WhatsApp connection (or publish as an RSS feed) and that you are allowed to publish on. If a Square has owners, only its owners can schedule or cross-post into it, though any Editor can cancel a scheduled message or copy.
 </Note>
 
 ## Schedule a message on other Squares
@@ -39,7 +39,13 @@ Each copy stands on its own: editing, rescheduling, cancelling, or deleting the 
   <Step title="Schedule it">
     Click **Schedule Message**. A message confirms *Message scheduled successfully*.
 
-    Your message is verified and marked **Scheduled** in the current Square. Each Square you ticked now has its own verified, scheduled copy (with the same text, selected variant, image, or poll) set to go out at the time you picked.
+    Your message is verified, marked **Scheduled** in the current Square, and locked against in-place edits while scheduled. Each Square you ticked now has its own verified, scheduled copy (with the same text, selected variant, image, or poll) set to go out at the time you picked — also locked against in-place edits until its schedule is cancelled or sending finishes.
+
+    If a copy could not be created for one or more of the Squares you ticked (for example, because a target Square no longer has a channel configured or saving its copy failed), your message and any other copies stay scheduled. Along with *Message scheduled successfully*, BeatSquares shows a warning naming the Squares that got no copy — for example, *The message is scheduled, but "West Dock Updates" got no copy. To try again, press Schedule and select that Square again.* (or naming all affected Squares with *select those Squares again*). If scheduling the current message itself is refused, no copies are created in any other Square.
+
+    <Frame>
+      <img src="/images/whatsapp-cross-post/failed-copy-warning.png" alt="Warning toast saying the message is scheduled, but West Dock Updates got no copy, and to try again by pressing Schedule and selecting that Square again" width="356" />
+    </Frame>
   </Step>
 </Steps>
 
@@ -61,6 +67,8 @@ You can cross-post an already scheduled message to more Squares at any time befo
   <Step title="Tick more Squares and save">
     Tick the additional Squares you want to reach — the number in parentheses next to **Also schedule in** counts only the newly ticked Squares — and click **Update Schedule**. A message confirms *Message scheduled successfully*, and BeatSquares creates scheduled copies in the newly ticked Squares for the time shown in the dialog.
 
+    If any newly ticked Square does not receive a copy, BeatSquares shows the warning naming that Square while keeping the current message and all other copies scheduled. That Square stays unticked so you can reopen **Schedule** and select it again once the issue is resolved.
+
     <Frame>
       ![The Update Schedule dialog showing an already scheduled Square ticked and locked while another Square is newly ticked](/images/whatsapp-cross-post/add-more-squares.png)
     </Frame>
@@ -75,8 +83,25 @@ You can cross-post an already scheduled message to more Squares at any time befo
 
 Close the message panel (click the **X** at the top right), then open any target Square from the Square dropdown at the top left — or from the Dashboard — to see its copy.
 
-- Editing, rescheduling, cancelling, or deleting a copy changes only that Square's message.
-- If you cancel a copy's schedule (before WhatsApp takes it) or delete the copy from its Square, that Square becomes unticked and selectable again under **Also schedule in**. Picking it again creates a fresh copy from the message as it is now.
+Each copy is managed independently in its own Square: rescheduling, cancelling, deleting, or editing a copy changes only that Square's message.
+
+### Edit a scheduled copy
+
+Like any scheduled WhatsApp message, a scheduled cross-post copy is locked against in-place edits until its schedule is cancelled or sending finishes. Opening a scheduled copy shows a notice below the message — *This message is scheduled for dd.MM.yyyy HH:mm. Cancel the schedule to change it.* — and **Edit**, **Unverify**, and the variant buttons stay greyed out with that notice. You can still copy its text with **Copy**, change its time with **Schedule**, publish it early with **Publish**, or delete it from the list's **...** menu.
+
+<Frame>
+  <img src="/images/whatsapp-cross-post/scheduled-copy-locked.png" alt="A scheduled cross-post copy in another WhatsApp Square with Edit, Unverify, and variant buttons disabled, the scheduled lock notice below the message, and Cancel schedule, Schedule, and Publish in the bottom bar" width="608" />
+</Frame>
+
+To edit a copy's text, image, poll, or variant:
+
+1. Click **Cancel schedule** in the bottom bar (available to every Editor, even on a Square with owners) — or click **Schedule** and click **Cancel Schedule** in **Update Schedule**. BeatSquares confirms *Schedule cancelled successfully*, removes the lock notice, and unlocks **Edit** and **Unverify**.
+2. Click **Edit** to change the text, image, or poll and click **Save** (the disk icon) — or click **Unverify** first if you want to switch to another variant without editing.
+3. Click **Schedule** (or **Publish**) to schedule or send the updated copy on its own.
+
+### How cancelling or deleting a copy affects cross-posting
+
+- If you cancel a copy's schedule (before WhatsApp takes it) or delete the copy from its Square, that Square becomes unticked and selectable again under **Also schedule in** on the original message and its other copies. Picking it again creates a fresh copy from the message as it is now. If you cancelled the copy only to edit it, re-scheduling that copy marks its Square as **already scheduled** again.
 - If a copy's send failed after WhatsApp may already have received it, that Square stays locked as **failed there** and the copy cannot be deleted; open the copy in that Square to retry it directly.
 - A cancelled copy stays in its Square's list marked **Schedule canceled**. Once a fresh copy is scheduled or posted in that Square, the older cancelled copy cannot be scheduled or published there.
 
@@ -84,7 +109,9 @@ Close the message panel (click the **X** at the top right), then open any target
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| **Schedule** is greyed out, *Only the owners of this Square can publish its media items* | This Square has owners and your account is not one of them. | Ask an Admin or an owner of the Square to add you as an owner, or ask an owner to schedule it. |
+| Warning: *The message is scheduled, but "[Square]" got no copy. To try again, press Schedule and select that Square again.* (or *"[Square 1]" and "[Square 2]" got no copy. To try again, press Schedule and select those Squares again.*) | Your message and any other copies are scheduled, but BeatSquares could not create a copy in the named Square(s) — for example, because the Square no longer has a channel configured or saving the copy failed. | Check that each named Square still has a working WhatsApp channel (or RSS feed), then click **Schedule**, tick the named Square(s) again in **Update Schedule**, and click **Update Schedule**. Contact us if a Square's channel or WhatsApp connection needs to be restored. |
+| **Edit**, **Unverify**, **Save**, or the variant buttons are greyed out, and a notice says *This message is scheduled for dd.MM.yyyy HH:mm. Cancel the schedule to change it.* (or an error says *This message is scheduled. Cancel the schedule to change it.*) | Scheduled WhatsApp messages — including cross-post copies — are locked against in-place edits until their schedule is cancelled or sending finishes. | Click **Cancel schedule** in the bottom bar (or click **Schedule** and click **Cancel Schedule** in **Update Schedule**) to unlock the copy, make and save your changes, and click **Schedule** or **Publish** again. |
+| **Schedule** is greyed out, *Only the owners of this Square can publish its media items* | This Square has owners and your account is not one of them. | Ask an Admin or an owner of the Square to add you as an owner, or ask an owner to schedule it. If a message or copy is already scheduled, any Editor can still stop it with **Cancel schedule** in the bottom bar. |
 | **Also schedule in** does not appear in **Schedule Message** | Your organization only has this one Square, so there are no other Squares to cross-post to. | Once your organization has at least one other active WhatsApp Square you can publish on, **Also schedule in** appears here. |
 | A WhatsApp Square is missing from **Also schedule in** | That Square has no active WhatsApp connection (and does not publish as an RSS feed), is archived, or has owners and you are not one of them. | If the Square has owners, ask an Admin or an owner to add you. Otherwise contact us to check its WhatsApp connection. |
 | *No other squares available for cross-posting. Some squares may be hidden because they don't have active WhatsApp sessions.* | None of your organization's other Squares are eligible WhatsApp Squares that you can publish on. | Check that at least one other WhatsApp Square has an active WhatsApp connection (contact us if not) and that you are an owner if it has owners. |
