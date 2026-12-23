@@ -38,6 +38,7 @@
               {
                 "group": "Squares",
                 "pages": [
+                  "core-features/creating-squares",
                   "core-features/set-up-square-notifications",
                   "core-features/read-square-analytics"
                 ]
