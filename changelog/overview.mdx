@@ -10,6 +10,45 @@ rss: true
 
 ## Recent Updates
 
+<Update label="December 23, 2026" description="Released December 23, 2026">
+{/* release:fe35c70f722c */}
+
+**New Features**
+
+- **Mark a LinkedIn post as posted**: A failed LinkedIn post shows a failure banner with Post again and Mark as posted when it may have gone out, and a failed Send now says that the schedule was cancelled.
+
+**Improvements**
+
+- **Canvas edits on every Variant**: What you add, remove or change on one newsletter Variant now shows on every Variant with the same Template, so a Verify sends what the canvas shows.
+- **Clear reason for a failed template**: When a segment's template cannot show the new text, the editor says why and that trying again will probably fail the same way.
+- **Lost generations end sooner**: The LinkedIn, Instagram, X and Bluesky editors show a lost generation as failed after 15 minutes, with Try again where there is one.
+- **Quiz picks that miss a segment are named**: When a quiz pick does not reach another quiz segment, you are told which one still has its old quiz, and it has to be verified again.
+- **Podcast intro and outro sooner**: An intro or outro can be generated once the parts between them are verified.
+- **Empty slides are named**: Generate post stays locked while a LinkedIn or Instagram slide is empty, and the editor names the slide to generate or delete.
+- **Fewer false proofreading findings**: The proofreader skips comments and email-service code, and no longer flags swaps of small words.
+- **No drafts without a LinkedIn connection**: A Personal LinkedIn Square gets no automatic drafts until its holder connects LinkedIn, and drafting starts again once they do.
+- **Personal Squares for LinkedIn only**: Create square offers Personal only for LinkedIn, the one format that posts to a person's own profile.
+- **Warning for template style code**: Code in a Template's own styles works as single fields and a plain if/else, and the Template editor warns when other code in a style has no effect.
+
+**Bug Fixes & Stability**
+
+- **No double thread posts**: An X or Bluesky thread post is no longer sent twice when the answer to a send was lost, and a stopped thread that may already have a post live says so.
+- **Possibly live posts are marked**: A LinkedIn or Instagram post that may already be live is marked that way, and Back to editing warns before it is changed.
+- **No accidental LinkedIn tags**: A LinkedIn post with tag-like text outside a confirmed tag is refused before it is sent, so nobody is tagged by accident.
+- **Full tiles keep their Variants**: A freestyle Instagram tile at 20 Variants refuses a new design instead of deleting the oldest one.
+- **Added slides match their post**: A slide added to a LinkedIn or Instagram post takes the layout the post was made with, and Regenerate on a fixed LinkedIn slide adds no suggested photo.
+- **Warnings name the right file**: Font warnings say the image where a post is not a PDF.
+- **Text and fields stay together**: Generate again keeps the chosen Variant's text and fields together, so a published segment or slide no longer mixes two Variants.
+- **Web addresses stay whole**: A post text that is only a web address is no longer cut at a quotation mark by the Quote Style.
+- **No copyright sign before credits**: A newsletter no longer prints the template's copyright sign before an AI picture's credit label or a stock library's full credit line.
+- **Split blocks can be saved**: A newsletter block added with a styled link can be split, saved and split again.
+- **Added blocks print as typed**: Template code typed into an added newsletter block prints as typed instead of running, and a Save refuses an added block whose own HTML could run code.
+- **No double press releases**: Emailed press releases without a link are no longer stored twice, and link roundups appear only on the articles tab of the content picker.
+- **Sources no longer stay blocked**: A source switched off and on again runs again, and a page listed by two sources of the same organization is stored for both.
+- **Fresher picks for new sources**: A slot that takes the newest items puts a new source's undated archive last, and Squares that pick by signals ignore an e-paper more than four days old.
+
+</Update>
+
 <Update label="December 22, 2026" description="Released December 22, 2026">
 {/* release:8a7f20ee42ef */}
 
