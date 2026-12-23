@@ -1,0 +1,221 @@
+---
+title: "Reorder, delete, and restore a segment"
+description: "Change the order of segments, slides, tiles, and thread posts across formats, remove segments you do not need, and restore deleted segments in newsletters and podcasts."
+rows: [G8]
+---
+
+You can change the order of segments or remove segments you do not need while editing a newsletter Issue, podcast episode, LinkedIn carousel, Instagram post, or X or Bluesky thread. In newsletters and podcasts, a deleted segment stays in place as a dashed placeholder so you can bring it back with **Restore**.
+
+### What happens when you reorder, delete, or restore
+
+- **Verification:** Moving or deleting a segment never unverifies any other segment — verified segments keep their verified status in their new position. Restoring a deleted segment in a newsletter or podcast always brings it back **unverified**, so you must review and click **Verify** again before publishing.
+- **Where Restore is available:** Newsletters and podcasts keep each deleted segment in place with its label, deletion time, and a **Restore** button, preserving its text, variants, and source content. On LinkedIn, Instagram, X, and Bluesky, deleting removes the slide, tile, or post from the strip with no **Restore** control in the editor.
+- **Empty, failed, and generating segments:** You can reorder or delete a newsletter or podcast segment before generating content, after a failed generation, or even while a generation is running. Moving a generating segment delivers the finished text to its new position; deleting it discards the running generation. Restoring a never-generated segment brings back its empty placeholder.
+- **Locked fixed segments:** Fixed segments configured in a Square's Blueprint show a padlock icon (*Locked — managed in blueprint*) and have no move or delete controls. Other segments can still be moved above or below them.
+- **Podcast preview audio:** Deleting a podcast segment deletes its preview audio immediately. Restoring the segment brings back its script, not its audio — click **Generate Preview** again if you want to hear it.
+- **Automatic slide numbers and Post text / Caption on LinkedIn and Instagram:** When a slide or tile template displays automatic slide numbers, totals, or alternating colour schemes, reordering or deleting a slide or tile redraws the remaining slides in the new order automatically. Reordering never marks **Post text** or **Caption** out of date, whereas deleting a content slide or tile marks **Post text** or **Caption** (and any overview slide written from the other slides) **Out of date**.
+- **WhatsApp messages:** A WhatsApp message has a single segment and does not support reordering, deleting, or restoring segments.
+
+<Note>
+  Any **Editor** or **Admin** who can edit a Square's items can reorder, delete, and restore segments while the item is open to edits. For a built (**Ready**) newsletter or podcast, click **Back to editing** first; for a built LinkedIn or Instagram post, switch to the **Edit** tab to reopen it. Items that are scheduled, currently sending, or already sent or live cannot be changed until any schedule is cancelled (and sent or live items stay locked).
+</Note>
+
+## Reorder, delete, and restore a segment in a newsletter or podcast
+
+Newsletters and podcasts share the same segment toolbar, confirmation dialog, and in-place **Restore** placeholder.
+
+### Reorder a segment
+
+<Steps>
+  <Step title="Open the item and hover over the segment">
+    Open your drafted newsletter Issue or podcast episode (on the **Script** tab for podcasts) and hover over the segment you want to move. Its toolbar appears at the top right of the segment.
+
+    <Frame>
+      <img src="/images/reorder-delete-restore-segment/newsletter-toolbar.png" alt="A hovered newsletter segment showing its top-right toolbar with Edit, Move up, Move down, Delete, Regenerate, and Verify buttons" width="598" />
+    </Frame>
+
+    If the segment is currently open for editing, click **Save** (or **Save segment**) or **Exit** first — **Move up**, **Move down**, and **Delete** only appear in view mode.
+  </Step>
+  <Step title="Click Move up or Move down">
+    Click **Move up** (the up arrow) or **Move down** (the down arrow) to swap the segment with the one above or below it.
+
+    - The first segment shows only **Move down**; the last segment shows only **Move up**.
+    - Empty (**Add item to…** / **Generate…**), failed, and generating segments show **Move up**, **Move down**, and **Delete** on hover in the top-right corner.
+    - The new order appears immediately and saves in the background. Verified segments remain verified.
+  </Step>
+</Steps>
+
+### Delete a segment
+
+<Steps>
+  <Step title="Hover over the segment and click Delete">
+    Hover over the segment you want to remove (in view mode) and click **Delete** (the trash icon).
+
+    The **Delete Segment** dialog opens: *This segment will be marked as deleted and hidden from the published output. You can restore it anytime from the same spot in the editor.*
+
+    <Frame>
+      <img src="/images/reorder-delete-restore-segment/newsletter-delete-dialog.png" alt="The Delete Segment confirmation dialog explaining that the segment will be marked as deleted and hidden from the published output, with Cancel and Delete buttons" width="512" />
+    </Frame>
+  </Step>
+  <Step title="Confirm Delete">
+    Click **Delete** to hide the segment from the published output (or **Cancel** to keep it).
+
+    The segment is replaced in place by a dashed placeholder showing its label, how long ago it was deleted (for example, *Deleted just now*), and a **Restore** button. Deleted segments no longer count toward the Issue's or episode's verification total.
+
+    <Frame>
+      <img src="/images/reorder-delete-restore-segment/newsletter-deleted-tombstone.png" alt="A soft-deleted newsletter segment placeholder inside a dashed border displaying the segment label City, Deleted just now, and the Restore button" width="598" />
+    </Frame>
+  </Step>
+</Steps>
+
+<Note>
+  A Media Item must keep at least one active segment. If you confirm **Delete** on the last active segment, BeatSquares keeps it in place and shows a warning: *Cannot delete the last segment. Media item must have at least one active segment.*
+</Note>
+
+### Restore a deleted segment
+
+<Steps>
+  <Step title="Click Restore on the deleted placeholder">
+    Find the dashed placeholder where the segment stood and click **Restore**. Restoring takes effect in one click without a confirmation dialog.
+  </Step>
+  <Step title="Review and verify the restored segment">
+    The segment returns to its original position with its previous text, variants, and source content (or its empty placeholder if it had never been generated).
+
+    Every restored segment returns **unverified** — even if it was verified before you deleted it. Review it and click **Verify** (the check mark) before publishing. On podcasts, click **Generate Preview** if you want preview audio again.
+  </Step>
+</Steps>
+
+## Reorder and delete slides or tiles on LinkedIn and Instagram
+
+In the guided editor for LinkedIn carousels and Instagram posts, you can reorder or remove slides and tiles from either the top strip (**Slides** on LinkedIn, **Tiles** on Instagram) or the open slide's footer menu.
+
+### Reorder slides or tiles
+
+<Steps>
+  <Step title="Open the post on the Edit tab">
+    Open your LinkedIn carousel or Instagram post on the **Edit** tab. Above the open slide or tile, the strip header notes *Drag slides to reorder · hover a slide to delete it, you’ll be asked first* (or *tiles* on Instagram).
+  </Step>
+  <Step title="Drag a slide or tile in the strip, or use the footer menu">
+    You can reorder in either of two ways:
+
+    - **Drag and drop:** Hover over a slide or tile in the strip, grab the six-dot handle (**Drag to reorder**) in its top-left corner, drag until the vertical drop line appears in the gap you want, and release. Dragging near the left or right edge of an overflowing strip scrolls it automatically.
+    - **Footer menu:** Select the slide or tile, click **More slide actions** (`…`) on LinkedIn — or **More tile actions** (`…`) on Instagram — in the footer, and choose **Move left** or **Move right**.
+
+    <Frame>
+      <img src="/images/reorder-delete-restore-segment/linkedin-slide-menu.png" alt="The More slide actions menu on LinkedIn showing Move left, Move right, Regenerate slide, Change article, and Delete slide" width="142" />
+    </Frame>
+
+    Moves appear in the strip immediately and save in the background while keeping every verified slide or tile verified. If your template displays automatic slide numbers, totals, or alternating colour schemes, BeatSquares redraws the slides to match the new order automatically.
+  </Step>
+</Steps>
+
+### Delete a slide or tile
+
+<Steps>
+  <Step title="Open the delete confirmation">
+    You can delete any slide or tile in either of two ways:
+
+    - **From the strip:** Hover over the slide or tile you want to remove and click the red trash icon (**Delete slide** or **Delete tile**) in its top-right corner.
+    - **From the footer menu:** Select the slide or tile, click **More slide actions** / **More tile actions** (`…`), and choose **Delete slide** (or **Delete tile**).
+  </Step>
+  <Step title="Confirm Delete">
+    Click **Delete** in the confirmation dialog (or **Cancel** to keep the slide or tile).
+
+    - The slide or tile is removed from the strip and cannot be restored from the editor. Keep at least one slide or tile in the post so it can still be built with **Generate post**.
+    - Remaining numbered slides automatically close the gap and lower their total count.
+    - On Instagram, when deleting leaves a single tile, the **Tiles** strip and the **Previous tile** / **Next tile** arrows hide automatically; **More tile actions** (`…`) stays in the footer.
+  </Step>
+  <Step title="Check Post text or Caption if marked Out of date">
+    If **Post text** (LinkedIn) or **Caption** (Instagram) was already written from your slides or tiles, deleting a content slide or tile marks it **Out of date** and shows a notice above the text box — for example, *A slide was deleted after this post text was written. Check that the post text still matches. Regenerate it with the button above, or dismiss this if it’s still right.*
+
+    <Frame>
+      <img src="/images/reorder-delete-restore-segment/linkedin-post-text-out-of-date.png" alt="The Post text panel on LinkedIn showing the out-of-date warning banner A slide was deleted after this post text was written with a Dismiss button and the Regenerate button in the header" width="778" />
+    </Frame>
+
+    Click **Regenerate** once the remaining slides or tiles are verified to rewrite the text, edit the text yourself, or click **Dismiss** if the existing text still fits. If your carousel also includes an overview slide (such as an Intro or Outro), check its **Out of date** mark and regenerate or edit it too.
+  </Step>
+</Steps>
+
+## Reorder and delete posts in an X or Bluesky thread
+
+Threads on X and Bluesky use the same **Posts** strip and **More post actions** (`…`) menu as LinkedIn and Instagram, with extra protections once any part of a thread has gone out.
+
+### Reorder posts
+
+<Steps>
+  <Step title="Open the thread on the Edit tab">
+    Open your X or Bluesky thread on the **Edit** tab to view the **Posts** strip above the open post.
+  </Step>
+  <Step title="Drag a post in the strip, or use More post actions">
+    - **Drag and drop:** Hover over a post thumbnail in the **Posts** strip to reveal the top-left six-dot handle (**Drag to reorder**) and top-right trash button, then drag the handle to the gap where you want the post and release.
+    - **Footer menu:** Select the post, click **More post actions** (`…`) in the footer, and choose **Move left** or **Move right**.
+
+    <Frame>
+      <img src="/images/reorder-delete-restore-segment/x-thread-strip-hover.png" alt="The Posts strip in an X thread showing three post thumbnails with Post 2 hovered to reveal its top-left drag grip and top-right delete trash button" width="728" />
+    </Frame>
+
+    Moves save in the background and keep every verified post verified.
+  </Step>
+</Steps>
+
+### Delete a post
+
+<Steps>
+  <Step title="Start deletion from the strip or More post actions">
+    Hover over the post thumbnail in the **Posts** strip and click the red trash icon (**Delete post**), or select the post, click **More post actions** (`…`), and choose **Delete post**.
+
+    The **Delete post** dialog asks you to confirm: *This post is removed from the thread and can't be restored.*
+
+    <Frame>
+      <img src="/images/reorder-delete-restore-segment/x-thread-delete-dialog.png" alt="The Delete post confirmation dialog stating This post is removed from the thread and can't be restored, with Cancel and Delete buttons" width="512" />
+    </Frame>
+  </Step>
+  <Step title="Confirm Delete">
+    Click **Delete** to remove the post permanently from the thread (or **Cancel** to keep it).
+
+    When only one post remains in a thread, both the strip's trash icon and **Delete post** in **More post actions** turn grey with the reason *A thread needs at least one post.*
+  </Step>
+</Steps>
+
+### Partially posted (Failed) threads
+
+If a thread stopped partway through sending, the posts that already reached the platform stay locked at the start of the thread:
+
+- Posts marked **Already on X** / **Already on Bluesky** (or **On its way to X** / **On its way to Bluesky**) have no drag handle or trash icon, and **Move left**, **Move right**, and **Delete post** are greyed out with *Already on X · can't be changed* (or the Bluesky / *On its way* wording).
+- You can still reorder or delete any remaining posts **after** the live ones, but you cannot drag or move a remaining post ahead of a live post — **Move left** on the first unsent post is greyed out with *Posts already on X keep their place at the start of the thread.* (or *Posts already on Bluesky keep their place at the start of the thread.*).
+
+<Frame>
+  <img src="/images/reorder-delete-restore-segment/x-thread-stopped-menu.png" alt="The More post actions menu on Post 3 of a stopped X thread showing Move left disabled with the reason Posts already on X keep their place at the start of the thread, while Move right and Delete post remain enabled" width="250" />
+</Frame>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Move up**, **Move down**, or **Delete** buttons appear on a newsletter or podcast segment | The segment is open in edit mode, is a locked fixed segment (*Locked — managed in blueprint*), is the only segment on a newsletter, or you are editing a WhatsApp message (which has a single segment). | Click **Save** / **Save segment** or **Exit** to leave edit mode. Locked Blueprint segments cannot be edited or deleted by Editors or Admins. |
+| **Move up** / **Move down** is hidden, or **Move left** / **Move right** is greyed out | The segment, slide, tile, or post is already first or last, or another save, move, delete, add, or post build is currently in flight. | Wait for any in-flight save or build to finish before moving again. |
+| Warning toast: *Cannot delete the last segment. Media item must have at least one active segment.* | You tried to delete the sole remaining active segment on a newsletter or podcast (deleted placeholders do not count as active). | Restore another segment or add a new segment first, or delete the whole Media Item from the Square's list if you no longer need it. |
+| **Delete post** and the strip trash icon are greyed out with *A thread needs at least one post.* | Only one post remains in the X or Bluesky thread. | Add another post before deleting this one, or delete the whole thread from the Square's list. |
+| **Delete slide** or **Delete tile** is greyed out while editing a picture (*Finish cropping first*) | Image crop mode is open on the selected slide or tile. | Finish or cancel cropping on the slide or tile, then delete it. |
+| **Move left**, **Move right**, or **Delete post** is greyed out with *Already on X · can't be changed*, *On its way to X · can't be changed*, or *Posts already on X keep their place at the start of the thread.* (or the Bluesky equivalent) | The post is already live on X or Bluesky (or on its way there), or you tried to move an unsent post ahead of live posts in a stopped thread. | Select any unsent post after the live posts to reorder or delete remaining posts. |
+| Warning toast: *Couldn't move the slide. The previous order is back.* (or *tile* / *post*), *Couldn't reorder the slides. The previous order has been restored.*, or *Couldn't move the segment.* | The server refused the reorder or could not be reached, so BeatSquares restored the last saved order. | Check the reason shown in the toast (for example, the item was scheduled or edited elsewhere), reload the page if needed, and try moving again. |
+| Warning toast after moving or deleting a slide or tile: *This slide kept its script: …* or *Variant N of this slide kept its script: …* | A slide whose template uses automatic slide numbers or sequence data could not be re-rendered in its new position, so its previous rendered script was kept. | Open that slide, fix the issue named in the warning, and click **Save and verify**, or contact [support@beatsquares.com](mailto:support@beatsquares.com) if the template needs adjustment. |
+| Warning toast: *This newsletter is scheduled in Brevo. Use Back to editing to cancel the send first.*, *Brevo is sending this newsletter, so it cannot be changed now.*, or *This item has a social post in progress. Use 'Back to editing' to cancel it before making changes.* | A scheduled send or live social post is in progress, so segment changes are blocked to avoid shipping a broken item. | Click **Back to editing** (or **Cancel schedule** on X/Bluesky) to cancel a waiting schedule before changing segments. Wait if sending is already under way. |
+| Warning toast: *This post has already been sent, so your change was not saved. Reload the page to see what went out.* or *Cannot restore a segment on an already-sent media item.*, or the thread shows **Edit · read-only** | The Media Item has already been sent or published (or a podcast has been uploaded to Podigee), so its segments are locked as the published record. | Reload the page to see what went out. To publish a revised version, create a new Media Item (or use **Back to editing** on an unsent ready item). |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Regenerate a segment or change its article" icon="sparkles" href="/core-features/regenerate-a-segment-or-change-its-article">
+    Rewrite a segment from the same source, switch its article, or stop a new run with Keep current.
+  </Card>
+  <Card title="Edit and publish a newsletter Issue" icon="newspaper" href="/core-features/edit-and-publish-a-newsletter-issue">
+    Compare variants, edit on the canvas, proofread, verify, and publish newsletter Issues.
+  </Card>
+  <Card title="Create a LinkedIn post" icon="linkedin" href="/core-features/creating-linkedin-carousels">
+    Generate and edit carousel slides, write post text, verify, and build LinkedIn posts.
+  </Card>
+  <Card title="Create and post on X" icon="message" href="/core-features/create-and-post-on-x">
+    Build X posts and threads from an article, edit and verify each post, and publish or schedule.
+  </Card>
+</CardGroup>
