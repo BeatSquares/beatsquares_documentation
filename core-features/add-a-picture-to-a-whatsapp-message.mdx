@@ -1,0 +1,125 @@
+---
+title: "Add a picture to a WhatsApp message"
+description: "Attach, replace, or remove a picture on a WhatsApp message, check the 4,096-character limit with automatic picture credits, and see how BeatSquares prepares images for delivery."
+rows: [W5]
+---
+
+You can attach one picture to a WhatsApp message, replace it, or remove it before the message is sent. The picture appears at the top of the message bubble in the editor and goes out with your message text as its caption.
+
+### What happens when you add or change a picture
+
+- **In the Square's list:** Saving a picture sets it as the message card's thumbnail in your Square's list. Removing the picture removes the thumbnail.
+- **Verification:** Adding, replacing, or removing a picture on a **Verified** message automatically sets it back to **Draft** so it can be reviewed again before sending.
+- **Delivery format:** WhatsApp only displays JPEG and PNG photos cleanly. When BeatSquares sends your message to a WhatsApp channel, JPEG and PNG images up to 1,600 px on the longest side are sent as they are; other formats (including WebP, AVIF, and HEIC) and larger images are converted to JPEG (up to 1,600 px) automatically so readers never see a broken placeholder.
+- **Cross-posting and RSS feeds:** Cross-posted copies carry the attached picture and any automatic picture credit. On a Square set up to publish as an RSS feed, the picture is included as the item's media enclosure (with any automatic credit appended to the item's text).
+- **WhatsApp polls:** Pictures apply to regular WhatsApp messages only — WhatsApp polls are sent without images.
+
+<Note>
+  Any **Editor** or **Admin** can add, replace, or remove a picture on a WhatsApp message, as long as the message is not locked by a schedule, currently **Sending**, or already **Published**.
+</Note>
+
+## Add a picture to a message
+
+<Steps>
+  <Step title="Open the message and enter edit mode">
+    On the Dashboard, open your WhatsApp Square and click the message in the list.
+
+    Click **Edit** (the pencil icon) in the toolbar above the message bubble. The toolbar switches to edit mode, showing **Exit** (the **X** icon), **Save** (the disk icon), and **Image** (the picture icon).
+
+    If you started a blank message with **Write from scratch**, edit mode opens automatically.
+  </Step>
+  <Step title="Open the Message image dialog">
+    Click the **Image** button (the picture icon; hovering shows **Image**) at the right end of the toolbar. The **Message image** dialog opens (*Choose the image sent with this message*).
+  </Step>
+  <Step title="Choose a picture">
+    Pick a picture from either **AI Generate** or **URL**:
+
+    - **AI Generate:** Lists the AI-generated images available for this message, each marked `Bild mit KI unterstützt` in the top-left corner. Click **Show full prompt** beneath a card if you want to read the prompt used to render it. Click any image tile to attach it immediately.
+
+      <Frame>
+        <img src="/images/whatsapp-picture/message-image-ai.png" alt="The Message image dialog open on the AI Generate tab showing two square AI-generated image tiles marked Bild mit KI unterstützt and Cancel in the footer" width="960" />
+      </Frame>
+
+    - **URL:** Open the **URL** tab, paste an `http://` or `https://` image link into **Image URL** under **Add an image by link**, wait a moment for the preview box below to confirm the image loads, and click **Add image**.
+
+      <Frame>
+        <img src="/images/whatsapp-picture/url-preview.png" alt="The Add an image by link card on the URL tab showing a pasted image URL, the enabled Add image button, the Save a copy to your library switch turned off, and a live preview of the image below" width="576" />
+      </Frame>
+
+    The dialog closes as soon as you pick a picture, and the picture appears at the top of the message bubble.
+  </Step>
+  <Step title="Check the credit and character count, then save">
+    Review how the picture looks above your text in the green message bubble. If the picture carries an automatic credit (such as `Bild mit KI unterstützt`), BeatSquares displays it beneath your text and includes it in the character count against WhatsApp's 4,096-character limit.
+
+    <Frame>
+      <img src="/images/whatsapp-picture/editor-with-picture.png" alt="A WhatsApp message in edit mode showing the variant selector and toolbar with Exit, Save, and Image buttons above a green message bubble containing the attached photo, message text, Bild mit KI unterstützt credit line, and 279/4096 character counter" width="610" />
+    </Frame>
+
+    Click **Save** (the disk icon) in the toolbar to store the picture on the message — or click **Exit** (the **X** icon) or press `Escape` to discard unsaved picture changes.
+
+    On a message with multiple variants (**Variant 1**, **Variant 2**, **Variant 3**), saving a picture on the active variant stores it on the message, and any other variant that does not have its own picture shows it as well.
+  </Step>
+</Steps>
+
+## Replace or remove a picture
+
+<Steps>
+  <Step title="Open Message image in edit mode">
+    Open the message, click **Edit** (the pencil icon), and click the **Image** button (the picture icon) in the toolbar.
+  </Step>
+  <Step title="Pick a replacement or remove the current picture">
+    - **Replace the picture:** Select another tile on **AI Generate**, or paste a new link on **URL** and click **Add image**. The new picture replaces the previous one immediately, and its automatic credit (if any) updates to match the newly chosen picture.
+    - **Remove the picture:** Click **Remove image** at the bottom left of the **Message image** dialog (shown only when a picture is already attached). The dialog closes and the message returns to text only.
+
+    <Frame>
+      <img src="/images/whatsapp-picture/message-image-with-remove.png" alt="The Message image dialog opened for a message that already has a picture, showing the Remove image button at the bottom left and Cancel at the bottom right" width="960" />
+    </Frame>
+  </Step>
+  <Step title="Save your change">
+    Click **Save** (the disk icon) in the toolbar to keep the replacement or removal, or click **Exit** (the **X** icon) to revert to the previously saved picture.
+  </Step>
+</Steps>
+
+## Character limit, credits, and sending
+
+- **4,096-character limit:** Every WhatsApp message has a 4,096-character cap — the same limit whether or not a picture is attached. Each emoji counts as one character.
+- **Automatic picture credits:** An AI-generated picture carries the automatic credit `Bild mit KI unterstützt` (and a stock photo from Pexels carries `Foto: <photographer> / Pexels`, or `Foto: Pexels` when no photographer is named). Pictures added by **URL** carry no automatic credit.
+- **How credits are counted and sent:** BeatSquares shows any automatic credit beneath your message inside the bubble and sends it as the caption's last line after a blank line. That blank line and credit line count toward the 4,096-character limit — for example, `Bild mit KI unterstützt` uses 25 characters. Removing the picture or replacing it with an uncredited link drops the credit line and frees those characters right away.
+- **Text required on WhatsApp channels:** A WhatsApp channel requires message text even when a picture is attached. You can save an image-only draft while working on it, but **Schedule** and **Publish** stay disabled with *Write a message first* until you add text. On a Square set up as an RSS feed, an image without text can be published on its own.
+- **After publishing:** Once a message is **Published**, opening it shows a read-only view of the sent picture, message text, credit line, and send timestamp.
+
+<Frame>
+  <img src="/images/whatsapp-picture/published-with-picture.png" alt="A read-only published WhatsApp message bubble displaying the sent photo, message text, Bild mit KI unterstützt credit line, 279/4096 character counter, and delivery timestamp" width="480" />
+</Frame>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| The **Image** button does not appear in the toolbar | The message is open in view mode; the picture control is only shown while editing. | Click **Edit** (the pencil icon) first, then click the **Image** button. |
+| **Edit** is greyed out, and a notice says *This message is scheduled for dd.MM.yyyy HH:mm. Cancel the schedule to change it.* | Scheduled messages are locked against text and picture edits until their schedule is cancelled. | Click **Cancel schedule** in the bottom bar to unlock the message, change or remove the picture and click **Save**, then schedule it again. |
+| **Edit** is greyed out with *This message is being sent. Wait until sending finishes.*, or no **Edit** button appears on a **Published** message | Messages currently being sent or already delivered to WhatsApp cannot be edited. | Wait for **Sending** to finish, or create a new message if you need to send a different picture. |
+| **Remove image** does not appear in **Message image** | The message does not currently have a picture attached. | Click **Cancel** to close the dialog, or pick a picture to attach one. |
+| **URL** tab shows *That link didn’t load an image. Check the address.*, or **Add image** stays greyed out | The link is not a valid `http://` or `https://` address, or the server did not return a loadable image for the preview. | Make sure the address starts with `https://` and points directly to an image file rather than a web page. |
+| **AI Generate** shows *No AI images yet. Enter a subject and generate one.* | No AI-generated images are stored for this message yet. | Switch to the **URL** tab to paste an image link, or use another available image source. |
+| Character counter shows *• Message too long*, or **Verify**, **Schedule**, or **Publish** is greyed out with *The message is over the character limit* (or a warning says *WhatsApp messages are limited to 4096 characters, the image's credit included; this one is ….*) | Your message text — including the blank line and automatic picture credit, when present — exceeds WhatsApp's 4,096-character limit. | Shorten the message text, or replace or remove the credited picture, then click **Save**. |
+| **Schedule** and **Publish** are greyed out with *Finish editing the message first* | Edit mode is still open after adding or changing a picture. | Click **Save** (the disk icon) to keep your change, or **Exit** (the **X** icon) to discard it. |
+| **Schedule** and **Publish** are greyed out with *Write a message first* | The message has a picture attached but no text; a WhatsApp channel requires caption text alongside a picture. | Click **Edit**, write your message text, and click **Save**. |
+| Error toast says *The image's credit could not be saved, so it would be sent without one. Pick it again.* | BeatSquares could not record the automatic credit for the picture you picked (for example, because of a brief connection issue or because the message became locked). | Open **Message image** and pick the picture again, then click **Save**. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Publish or schedule a WhatsApp message" icon="clock" href="/core-features/schedule-a-whatsapp-message">
+    Send your finished WhatsApp message right away, schedule it for later, or cancel a schedule.
+  </Card>
+  <Card title="Cross-post a WhatsApp message" icon="share-nodes" href="/core-features/cross-post-a-whatsapp-message">
+    Schedule the same message — together with its picture and credit — on other WhatsApp Squares.
+  </Card>
+  <Card title="Choose, crop, and credit a picture" icon="image" href="/core-features/choose-crop-and-credit-a-picture">
+    Manage pictures, crops, and credits across newsletters, LinkedIn slides, Instagram tiles, X, and Bluesky.
+  </Card>
+  <Card title="Creating WhatsApp Messages" icon="message" href="/core-features/creating-whatsapp-messages">
+    Create WhatsApp messages from articles and compare generated variants.
+  </Card>
+</CardGroup>
