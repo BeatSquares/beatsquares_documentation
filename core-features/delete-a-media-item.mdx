@@ -1,0 +1,162 @@
+---
+title: "Delete a Media Item"
+description: "Remove an unsent newsletter Issue, podcast episode, WhatsApp message, LinkedIn or Instagram post, or X or Bluesky thread from a Square, understand when deletion is blocked, and see what happens to schedules and Brevo campaigns."
+rows: [G9]
+---
+
+You can delete any Media Item — a newsletter Issue, podcast episode, WhatsApp message, LinkedIn or Instagram post, or X or Bluesky thread — as long as it has not reached its audience and is not currently being built or sent. Deletion always starts from the item's card in the Square's list, never from inside the editor panel.
+
+### What happens when you delete a Media Item
+
+- **Permanent removal:** Deleting an item is final and cannot be undone. The item leaves the Square's list immediately, disappears from feeds and counts, and cannot be restored, edited, built, or sent again.
+- **If the item is open:** If the item is currently open in the slide-over panel, close the panel first to reach its card menu (and if it is deleted while open, BeatSquares closes the panel automatically).
+- **Scheduled sends:**
+  - Deleting a **scheduled WhatsApp message** or a **scheduled Brevo newsletter** cancels its scheduled send automatically in the same step so it never goes out.
+  - Deleting a **scheduled LinkedIn or Instagram post** or a **scheduled X or Bluesky thread** is blocked until you withdraw or cancel the schedule inside the item first.
+- **External services and copies:** BeatSquares never deletes drafts or campaigns that already exist in Brevo, audio files already copied to your own CDN storage, or cross-posted copies of a WhatsApp message in another Square. When a newsletter has a campaign in Brevo, the confirmation dialog warns you so no one sends it from Brevo.
+- **Segments vs. whole items:** Deleting a Media Item removes the entire item. To remove or restore a single segment inside an open item instead, see [Reorder, delete, and restore a segment](/core-features/reorder-delete-and-restore-a-segment).
+
+<Note>
+  Any **Editor** or **Admin** who can open a Square can delete eligible Media Items in it. On an Organization Square with no owners, every Editor and Admin can delete items; on an owned Square, only its owners and organization Admins have access to the Square.
+</Note>
+
+## Delete a Media Item from the Square's list
+
+<Steps>
+  <Step title="Open the Square and locate the item">
+    From the **Dashboard**, open the Square that contains the item you want to remove. If an item is currently open in the slide-over panel, click **Close panel** to return to the full list.
+  </Step>
+  <Step title="Open the item's actions menu">
+    In the top-right corner of the item card, click the **`...`** button (**Actions for [item title]**). Clicking **`...`** opens the menu without opening the item in the side panel.
+
+    <Frame>
+      <img src="/images/delete-media-item/list-actions-menu-open.png" alt="A Square's item list with the actions menu opened on a Draft WhatsApp card, showing the red Delete menu item directly below the top-right three-dot button" width="1200" />
+    </Frame>
+
+    - If the item can be deleted, **Delete** appears in red and is clickable.
+    - If the item cannot be deleted, **Delete** is greyed out and the reason is printed directly beneath it. See [When an item can and cannot be deleted](#when-an-item-can-and-cannot-be-deleted) below.
+  </Step>
+  <Step title="Click Delete and review the confirmation">
+    Click **Delete**. BeatSquares opens a confirmation dialog titled **Delete "[item title]"?** stating:
+
+    *It will be removed from this overview and will never be sent. This can't be undone.*
+
+    <Frame>
+      <img src="/images/delete-media-item/confirm-dialog-standard.png" alt="The Delete confirmation dialog titled Delete Tuesday city draft? explaining that it will be removed from this overview and will never be sent and cannot be undone, with Cancel and red Delete buttons" width="512" />
+    </Frame>
+
+    If the item is a newsletter with a Brevo draft or Brevo send, a second paragraph explains what happens in Brevo (see [Newsletters connected to Brevo](#newsletters-connected-to-brevo)).
+  </Step>
+  <Step title="Confirm Delete (or Cancel to keep the item)">
+    Click **Delete** to remove the item permanently, or click **Cancel** to keep it.
+
+    When you confirm **Delete**, the card leaves the list immediately and BeatSquares displays a confirmation toast: **Deleted "[item title]".**
+  </Step>
+</Steps>
+
+## Newsletters connected to Brevo
+
+You can delete a newsletter that has been built (**Ready**), pushed to Brevo as a draft (**Ready** with **Draft in Brevo**), scheduled to send through Brevo (**Scheduled**), or whose previous Brevo send was cancelled or failed. The confirmation dialog adds a second sentence telling you what happens to its Brevo campaign:
+
+- **Pushed to Brevo as a draft (Ready · Draft in Brevo):** The confirmation warns: *Its draft campaign in Brevo stays. Delete it there too, so it can't be sent from Brevo.* Open Brevo and delete the draft campaign yourself if you no longer want it there.
+
+  <Frame>
+    <img src="/images/delete-media-item/confirm-dialog-brevo-draft.png" alt="The Delete confirmation dialog for Weekend market guide showing the extra warning: Its draft campaign in Brevo stays. Delete it there too, so it can't be sent from Brevo." width="512" />
+  </Frame>
+
+- **Scheduled to send through Brevo (Scheduled):** You do not need to cancel the schedule first. The confirmation tells you: *Its scheduled Brevo send is cancelled.* When you click **Delete**, BeatSquares suspends the scheduled campaign in Brevo first and then deletes the newsletter.
+
+  <Frame>
+    <img src="/images/delete-media-item/confirm-dialog-brevo-scheduled.png" alt="The Delete confirmation dialog for Thursday commuter briefing showing the extra notice: Its scheduled Brevo send is cancelled." width="512" />
+  </Frame>
+
+  <Note>
+    A scheduled Brevo send can only be cancelled up to **1 minute** before its scheduled send time (and after Brevo finishes confirming a freshly scheduled send, which can take up to 1 minute). Once Brevo starts sending — or while a send is unconfirmed — deletion is blocked.
+  </Note>
+
+- **Previously cancelled or failed Brevo send:** If an earlier Brevo send left a campaign in Brevo, the confirmation warns: *Its campaign in Brevo stays, and Brevo can't delete a campaign once it was scheduled. Make sure no one sends it from Brevo.*
+
+## Withdraw a scheduled LinkedIn, Instagram, X, or Bluesky item before deleting
+
+Unlike WhatsApp messages and Brevo newsletters, a scheduled LinkedIn or Instagram post or a scheduled X or Bluesky thread keeps **Delete** greyed out until you cancel its schedule inside the item.
+
+### Scheduled LinkedIn or Instagram post
+
+<Steps>
+  <Step title="Open the scheduled post and switch to the Edit tab">
+    Click the scheduled post card in the Square's list to open it in the side panel, then click the **Edit** tab at the top of the panel.
+
+    BeatSquares opens the **This post is scheduled** dialog: *Editing it cancels the scheduled post. Schedule it again once the edited version is generated.*
+
+    <Frame>
+      <img src="/images/delete-media-item/withdraw-scheduled-social-dialog.png" alt="The This post is scheduled confirmation dialog stating Editing it cancels the scheduled post. Schedule it again once the edited version is generated., with Cancel and Edit anyway buttons" width="512" />
+    </Frame>
+  </Step>
+  <Step title="Confirm Edit anyway, close the panel, and delete">
+    Click **Edit anyway** to withdraw the scheduled post from LinkedIn or Instagram. Once the post returns to the **Edit** tab, click **Close panel**, open the card's **`...`** menu, click **Delete**, and confirm **Delete**.
+  </Step>
+</Steps>
+
+### Scheduled X or Bluesky thread
+
+<Steps>
+  <Step title="Open the scheduled thread and click Cancel schedule">
+    Click the scheduled thread card in the Square's list to open it in the side panel, then click **Cancel schedule** in the bottom bar. BeatSquares cancels the schedule immediately and returns the thread to **Ready**.
+  </Step>
+  <Step title="Close the panel and delete">
+    Click **Close panel**, open the thread card's **`...`** menu, click **Delete**, and confirm **Delete**.
+  </Step>
+</Steps>
+
+## When an item can and cannot be deleted
+
+Whenever an item cannot be deleted, **Delete** is disabled in its **`...`** menu and BeatSquares prints the reason right beneath it.
+
+<Frame>
+  <img src="/images/delete-media-item/menu-blocked-sending.png" alt="An item's actions menu showing Delete greyed out with the explanation Brevo is sending this newsletter, so it can't be deleted. printed directly beneath it" width="250" />
+</Frame>
+
+| Format | Can be deleted | Cannot be deleted |
+| --- | --- | --- |
+| **Newsletter** | **New**, **Draft**, **Verified**, **Ready** (including **Draft in Brevo** and after a cancelled or failed Brevo send), **Scheduled** (cancels the Brevo send first), or **Failed** generation. | While auto-generating or building, while Brevo is sending or has not confirmed a send, or once **Published** (sent). |
+| **Podcast** | **New**, **Draft**, **Verified**, **Ready** (never uploaded to Podigee, even if uploaded to your own CDN storage), or after a Podigee upload failed or was cancelled *before* creating an episode. | While building audio, while uploading to Podigee, or once an episode exists on Podigee (including after a failed or cancelled upload that left an episode ID). |
+| **WhatsApp** | **New**, **Draft**, **Verified**, **Scheduled** (cancels the schedule automatically), **Failed** generation, or **Failed** schedule before hand-over to WhatsApp. | While sending right now, once handed to WhatsApp (including a message marked **Failed** after hand-over), or once **Published** (sent). |
+| **LinkedIn & Instagram** | **New**, **Draft**, **Verified**, **Ready** (built, never posted), **Failed** generation or **Failed** / withdrawn delivery, or while a one-article carousel is composing for the first time. | While building, while submitting or queued/**Scheduled** (withdraw via **Edit** → **Edit anyway** first), or once **Published**. |
+| **X & Bluesky** | **New**, **Draft**, **Verified**, **Ready** (never posted), **Failed** generation, **Failed** delivery where no post reached the platform, or while a one-article thread is composing for the first time. | While **Scheduled** (click **Cancel schedule** first), while posting, once **Published**, or on a **Failed** thread where one or more posts are already live on X or Bluesky. |
+
+<Note>
+  Regenerating a single segment does **not** prevent you from deleting the Media Item. Only whole-item generation (such as an auto-generated newsletter) or a build step locks deletion until it finishes or fails.
+</Note>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Delete** is greyed out: *This post has already been sent, so it can't be deleted.* (or *This thread has already been sent, so it can't be deleted.*, *This post has already been published, so it can't be deleted.*, or *This thread is on X / Bluesky, so it can't be deleted.*) | The item has already reached its audience, so BeatSquares keeps it as the sent record. | Sent items cannot be deleted from BeatSquares. If you need to remove a live post, delete it directly on the social platform. |
+| **Delete** is greyed out: *This post has already been handed to WhatsApp, so it can't be deleted.* | BeatSquares already handed the message to WhatsApp — even if it shows **Failed** because confirmation was lost, it may have reached the channel. | Check your WhatsApp channel directly; the record stays in BeatSquares and cannot be deleted. |
+| **Delete** is greyed out: *Posts of this thread are on X, so it can't be deleted. It keeps the record of them.* (or *…on Bluesky…*) | A thread stopped partway through sending, leaving at least one post live on X or Bluesky (or held for posting). | Keep the item as the record of the live posts (you can still post or edit the remaining unsent posts inside the thread). |
+| **Delete** is greyed out: *This post is queued for publishing. Withdraw it first, then delete it.* | The LinkedIn or Instagram post is scheduled or queued for publishing. | Open the post, click the **Edit** tab, confirm **Edit anyway**, close the panel, and then delete it from **`...`**. |
+| **Delete** is greyed out: *This thread is scheduled for X. Cancel the schedule first, then delete it.* (or *…for Bluesky…*) | The X or Bluesky thread is waiting for its scheduled send time. | Open the thread, click **Cancel schedule**, close the panel, and then delete it from **`...`**. |
+| **Delete** is greyed out: *This post is being sent right now, so it can't be deleted.*, *This post is still being sent. Try again once it has finished.*, *This thread is being posted to X / Bluesky. Try again once it has finished.*, *Brevo is sending this newsletter, so it can't be deleted.*, or *Brevo has not confirmed this newsletter's send yet, so it can't be deleted.* | Delivery is currently under way or awaiting confirmation from the delivery service. | Wait for delivery to finish. If it fails without reaching the audience, **Delete** becomes available; if it succeeds, it stays on record. |
+| **Delete** is greyed out: *This post is being uploaded to Podigee, so it can't be deleted.* or *This post has an episode on Podigee, so it can't be deleted.* | A Podigee upload is in progress, or an episode already exists on Podigee (BeatSquares cannot tell whether a Podigee episode is still a draft or live). | Wait if an upload is in progress (only if it fails before creating an episode will **Delete** unlock). Episodes that already exist on Podigee cannot be deleted in BeatSquares. |
+| **Delete** is greyed out: *This post is still being generated. Delete it once generation has finished.* (or *This thread is still being generated. Delete it once generation has finished.*) | A whole-item generation or build job is currently running. | Wait for the run to complete (or time out to **Failed**), then delete the item from **`...`**. |
+| Error toast after clicking **Delete**: *Brevo sends this newsletter within a minute, so it can no longer be cancelled.* or *Brevo has started sending this newsletter.* | The scheduled Brevo send is less than 1 minute away or already in progress, so BeatSquares could not stop it in time. | The newsletter stays in your list and cannot be deleted. |
+| Error toast after clicking **Delete**: *The scheduled send is not confirmed yet. Try again in a minute.* | You tried to delete a Brevo newsletter immediately after scheduling it, while Brevo still reports the campaign as a draft. | Wait about a minute for Brevo to confirm the schedule, then click **`...`** → **Delete** again. |
+| Error toast after clicking **Delete** and the item reappears in the list: *This post changed while it was being deleted. Reload and try again.*, *Couldn't delete "[item title]".*, or one of the refusal messages above | Another change, build, or send started on the item after you loaded the list, or the server could not complete the request. | Reload the page to see the item's current status. If it is still eligible, try deleting it again. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Open a Square and read its items" icon="list" href="/core-features/open-a-square-and-read-its-items">
+    Understand every status badge, timestamp, and delivery note in a Square's item list.
+  </Card>
+  <Card title="Reorder, delete, and restore a segment" icon="arrows-up-down" href="/core-features/reorder-delete-and-restore-a-segment">
+    Remove or restore individual segments inside an open newsletter, podcast, or social post.
+  </Card>
+  <Card title="Edit and publish a newsletter Issue" icon="newspaper" href="/core-features/edit-and-publish-a-newsletter-issue">
+    Review, verify, build, and send or schedule newsletters through Brevo.
+  </Card>
+  <Card title="Schedule a WhatsApp message" icon="clock" href="/core-features/schedule-a-whatsapp-message">
+    Schedule, reschedule, cancel, or delete WhatsApp messages before they go out.
+  </Card>
+</CardGroup>
