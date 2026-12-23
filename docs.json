@@ -61,7 +61,8 @@
                 "pages": [
                   "core-features/regenerate-a-segment-or-change-its-article",
                   "core-features/choose-crop-and-credit-a-picture",
-                  "core-features/reorder-delete-and-restore-a-segment"
+                  "core-features/reorder-delete-and-restore-a-segment",
+                  "core-features/delete-a-media-item"
                 ]
               },
               {
