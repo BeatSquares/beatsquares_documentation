@@ -39,6 +39,7 @@
                 "group": "Squares",
                 "pages": [
                   "core-features/creating-squares",
+                  "core-features/open-a-square-and-read-its-items",
                   "core-features/set-up-square-notifications",
                   "core-features/read-square-analytics"
                 ]
