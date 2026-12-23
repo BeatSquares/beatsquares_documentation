@@ -5,7 +5,7 @@ description: "Preview a built Instagram post, publish it now or schedule it for 
 
 Once you have written and verified your tiles and caption and built the post with **Generate post**, BeatSquares renders your tile images and marks the post **Ready**. Building a post does not send anything to Instagram — the post reaches your audience only when you click **Post to Instagram** or **Schedule**.
 
-- When you click **Post to Instagram**, BeatSquares hands your tiles, caption, and optional first comment to Instagram immediately. While Instagram processes the post, the post reads **Sending** in the Square's list and **Pending…** in the bottom bar. Once Instagram confirms it is live, the post is marked **Published**.
+- When you click **Post to Instagram**, BeatSquares hands your tiles, caption, and optional first comment to Instagram immediately. While Instagram processes the post, the post reads **Sending** in the Square's list and **Pending…** in the bottom bar.
 - When you click **Schedule**, you choose a future date and time (at least 5 minutes ahead). The post waits in the Square's list marked **Scheduled** and goes out automatically at that time. Until it goes out, you can send it right away with **Send now** or cancel the schedule by reopening the **Edit** tab.
 - If Instagram refuses a post or cannot confirm delivery, the post is marked **Failed** in the Square's list and opens with a banner explaining what happened and what to do next.
 
@@ -19,7 +19,7 @@ Once you have written and verified your tiles and caption and built the post wit
   <Step title="Open a ready post">
     On the Dashboard, open your Instagram Square and click a post marked **Ready** in the list. It opens on the **Preview and publish** tab.
 
-    If your post is still in the **Edit** tab (for example, marked **Verified**), verify every tile, confirm your caption is saved, and click **Generate post** at the bottom. BeatSquares renders the tile images, marks the post **Ready**, and switches to **Preview and publish**.
+    If your post is still in the **Edit** tab (for example, marked **Draft** or **Verified**), make sure every tile has content and is verified, confirm your caption is saved, and click **Generate post** at the bottom. BeatSquares renders the tile images, marks the post **Ready**, and switches to **Preview and publish**.
   </Step>
   <Step title="Check the preview">
     Review how your post will appear on Instagram:
@@ -36,14 +36,7 @@ Once you have written and verified your tiles and caption and built the post wit
   <Step title="Click Post to Instagram">
     Click **Post to Instagram** in the bottom bar.
 
-    A message confirms *Post submitted — awaiting publish.* The button changes to **Pending…** (disabled), a **Pending** icon appears beside the post title, and the post moves to **Sending** in the Square's list while Instagram confirms delivery.
-  </Step>
-  <Step title="Confirm it is published">
-    Once Instagram confirms the post is live, BeatSquares shows *Published to Instagram 🎉*:
-
-    - Beside the post title, a green check icon shows **Published** with the send time when hovered.
-    - In the bottom bar, **Schedule** and **Post to Instagram** are replaced by *Posted to Instagram* with the time.
-    - In the Square's list, the badge changes to **Published** with the **Published:** and **Sent:** timestamps.
+    A message confirms *Post submitted — awaiting publish.* The button changes to **Pending…** (disabled), **Schedule** disables, a **Pending** icon appears beside the post title, and the post moves to **Sending** in the Square's list while Instagram confirms delivery.
   </Step>
 </Steps>
 
@@ -77,9 +70,9 @@ Once you have written and verified your tiles and caption and built the post wit
 
 ### Send a scheduled post early
 
-Open the **Scheduled** post and click **Send now** in the bottom bar. BeatSquares cancels the scheduled slot on Instagram first and then sends the post immediately, confirming *Schedule canceled — sending now.* The post moves to **Pending** (**Sending** in the list) until Instagram confirms it is live.
+Open the **Scheduled** post and click **Send now** in the bottom bar. BeatSquares cancels the scheduled slot on Instagram first and then sends the post immediately, confirming *Schedule canceled — sending now.* The post moves to **Pending** (**Sending** in the list) while Instagram processes delivery.
 
-If the immediate send fails after the schedule has already been canceled, the post moves to **Failed** and asks you to re-schedule it.
+If the immediate send fails after the schedule has already been canceled, the scheduled slot stays canceled and the post moves to **Failed** with a failure banner so you can post again or reschedule it.
 
 ### Cancel a schedule or edit a post
 
@@ -169,10 +162,12 @@ The Square's Instagram connection expired, was revoked, or belongs to a personal
 | **Pending…** and **Schedule** are greyed out, *A post is already in progress.* | The post was already submitted to Instagram and is awaiting confirmation. | Wait for Instagram to confirm delivery (it will update to **Published** or **Failed**). |
 | **Generation failed** when clicking **Generate post**: *The slide template is drawn for …* or *The template's theme sets a … page, but this post renders at … Support can change the slide template [or the theme's @page size] or the Square's render ratio. Then create a new post.* | A tile template or theme is sized for a different aspect ratio than this post's render ratio (for example, `4:5` vs `1:1`). Because a post keeps the render ratio it was created with, retrying this post will fail the same way. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to update the slide template, theme page size, or Square's render ratio, then create a new Instagram post. |
 | Error: *Every tile in an Instagram carousel must share one aspect ratio. … Re-create the post so its tiles are rendered together, at one ratio.* | Tiles in the carousel were rendered at different aspect ratios. | Create a new post so all tiles are rendered together at one aspect ratio. |
-| Error: *Tile … has no content yet. Generate it, or remove it, before posting.* | One of the tiles in the carousel has no content yet. | Open the **Edit** tab, generate or write that tile (or delete it), verify it, and click **Generate post** again. |
+| **Generate post** is greyed out, *Generate or delete tile [M]/[N]* (and the progress badge reads **To post: generate 1 more tile** or **To post: generate [N] more tiles**); or error: *Tile … has no content yet. Generate it, or remove it, before posting.* | One or more tiles in the carousel have no content yet, so BeatSquares locks **Generate post** until every tile is filled or removed. (If an empty tile still needs a source article, the badge reads **To post: select the source article** and **Generate post** shows *Select the source article first*; for an empty overview tile such as an intro or outro, **Generate post** shows *Generate the [name] first*; if no tiles have content yet, it shows *Generate the tiles first*.) | Click the progress badge to open **What's next** and click **Generate tile [M]/[N]** to jump straight to that tile, then generate it (or delete it from the tile strip or **More tile actions**), verify every tile, and click **Generate post**. |
 | Error: *An Instagram post needs at least one tile.* or *An Instagram carousel takes at most 10 tiles…* | Instagram carousels require between 1 and 10 tiles. | Open the **Edit** tab, ensure the post has 1 to 10 verified tiles, and click **Generate post**. |
 | Error: *No caption found — add overview text before posting.*, *An Instagram caption is limited to 2200 characters…*, or *An Instagram first comment is limited to 2200 characters…* | Instagram requires a caption and limits both the caption and the optional first comment to 2,200 characters each. | Open the **Edit** tab, add or shorten the **Caption** or **First comment**, and click **Generate post**. |
+| **Generation failed** on a tile or the caption in the **Edit** tab after 15 minutes with no answer (*Nothing is lost. Try again to generate it once more.*, or *Nothing is lost, your text is kept.* above existing content) | BeatSquares lost contact with the tile or caption generation run. While a run is in progress, **Generate post** waits (*Waits until generating is done*) and the status switches to **Taking longer than usual…** after 3 minutes; after 15 minutes with no answer, the editor marks the run failed. | Click **Try again** on the tile or caption to start a new run immediately (for an empty tile, you can also click **Select source article** or delete the tile). If earlier content was kept, editing the caption or clicking **Save and verify** on that tile (*Waits until generating is done*) unlocks once BeatSquares finishes clearing the stalled run (within about a minute). |
+| **Generation failed** after clicking **Generate post**: *Generation timed out — please retry* | Rendering the tile images timed out or the build run was lost (a stalled build is marked failed after 20 minutes). Your tiles and caption are kept. | Click **Try again** above the editor to rebuild the post. |
 | **Schedule Post** stays greyed out (or error: *Pick a time at least 5 minutes from now.*) | The chosen date and time is less than 5 minutes ahead. | Pick a date and time at least 5 minutes in the future. |
 | Error when clicking **Edit**: *This post is still being sent. Try again once it has finished.* or *This post is still being published. Reopen it for editing once it is live.* | BeatSquares is still finishing the send to Instagram, so it cannot be canceled or reopened yet. | Wait a moment until the post settles as **Published** or **Failed**, then try again. |
 | Error: *Instagram isn't available right now because of a problem on our side. We've been alerted — please try again later.* | There is a temporary issue on BeatSquares' side (not your Instagram account). | Wait a few minutes and try posting or scheduling again. |
-| Error: *A tile's fonts won't show as in the preview — re-import the template with the CSS inline and try again* | A tile uses a font that cannot be loaded when rendering the tile image. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to update the template's font setup. |
+| Warning chip (**1 warning** / **N warnings**) in a tile's header: *Generating the post will fail: the image can't load [font]. The template's theme needs an @font-face for it.* or *Generating the post will fail: this slide's template styles its &lt;head&gt; (a stylesheet link or &lt;style&gt;), which the image leaves out. The template needs that CSS inline, so it moves into the shared theme.* — or **Generation failed** after clicking **Generate post**: *A tile's fonts won't show as in the preview — re-import the template with the CSS inline and try again* | A tile's template uses a font with no `@font-face` in the theme or keeps CSS in its `<head>` that the rendered tile image leaves out. Retrying **Generate post** will fail the same way until the template is updated. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to update the template's font or stylesheet setup so the CSS is inline in the theme, then try again. |
