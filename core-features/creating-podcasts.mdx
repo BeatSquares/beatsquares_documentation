@@ -1,121 +1,171 @@
 ---
 title: "Creating Podcasts"
-description: "Turn articles into a finished podcast episode – segment by segment, with AI-generated audio, variants, and background music."
+description: "Turn articles into a podcast episode — segment by segment, with AI-generated scripts, variants, two-speaker dialogue editing, intro and outro segments, and episode metadata."
 ---
 
-Podcasts in BeatSquares are built segment by segment. Each segment is based on one or more articles, generates its own audio, and can have its own background music and variants. You review and verify each segment independently before publishing the full episode.
+Podcasts in BeatSquares are built segment by segment. Each content segment is written from one or more source articles, generates up to three script variants, and can be edited and verified independently. Once the content segments between them are verified, you can generate the episode's intro and outro segments, add episode metadata, and verify every segment so the episode is ready to publish.
+
+When every segment is verified, the episode is marked **Verified** in the Square's list and **Publish** becomes active at the bottom of the **Script** tab.
 
 <Note>
-  Podcasts can only be created inside a Square with the output format **Podcast**. If you don't have one yet, see [Creating Squares](/core-features/creating-squares).
+  Podcasts can only be created inside a Square with the output format **Podcast**. If you do not have one yet, see [Creating Squares](/core-features/creating-squares). Before **Create Podcast** becomes active, the Square needs a blueprint (configured with our team) and its three required global audio files — **Intro1**, **Background jingle**, and **Outro** — uploaded under the Square's **Settings** → **Audio Assets** tab.
 </Note>
 
-## Understanding segments and templates
+## Understanding segments, templates, and audio assets
 
-Your podcast follows a default **template** (also called a _blueprint_) that defines its structure – which segments appear, in what order, and how each one is filled. Your template is configured together with the BeatSquares team during onboarding.
+Your podcast follows a **blueprint** (template) that defines its structure — which segments appear, in what order, and how each one is written. Your blueprint is configured with the BeatSquares team during onboarding.
 
-A podcast contains different kinds of segments:
+A podcast episode can include different kinds of segments:
 
-- **Content segments** – built from one or more articles. Each has its own generated audio and optional background music.
-- **Overview segment** – a special intro or summary segment that uses all your other segments as input. It can only be generated once all content segments are verified.
+- **Content segments** — written from one or more articles (or other content types configured on the segment). Each generates up to three script variants that you can compare, edit, and verify.
+- **Intro and outro (overview segments)** — special segments that summarize the content segments between them. Neither end reads or waits for the other: as soon as every content segment with text is verified, both the intro and the outro can be generated immediately, in either order. (Any other overview segment in a blueprint waits until every other segment with text is verified.)
+- **Fixed segments** — read-only segments marked with a lock icon and managed in the blueprint. They are automatically verified when the episode is created.
+
+Background music is configured at the Square level rather than per segment: when an episode is published, BeatSquares mixes your narrated segments over the Square's global **Background jingle**, together with its **Intro1**, **Outro**, and optional **Partner announcement** files from **Settings** → **Audio Assets**.
 
 <Tip>
-  Want to change the structure of your podcast (add segments, change the order, adjust how a segment is generated)? Reach out to the BeatSquares team.
+  Want to change the structure of your podcast (add or remove segment types, change how a segment is generated, or configure segment dividers)? Reach out to [support@beatsquares.com](mailto:support@beatsquares.com).
 </Tip>
 
 ## 1. Create the podcast
 
 <Steps>
   <Step title="Open your podcast Square">
-    From the Dashboard, click **View square** on a Square configured for podcast output.
+    On the Dashboard, click the card for your podcast Square.
   </Step>
-  <Step title="Click 'Create podcast'">
-    Start a new episode from the Square interface.
+  <Step title="Click Create Podcast">
+    Click **Create Podcast** at the top right (or in the empty state if this is the Square's first episode). BeatSquares creates the episode immediately and opens it in a panel with two tabs: **Script** and **Metadata**.
   </Step>
-  <Step title="Name your podcast">
-    Enter a name. Podcasts cannot be saved without one.
+  <Step title="Rename your episode">
+    New episodes start with a default name (such as *Episode 1*). Click **Edit title** (the pencil icon beside the episode name), enter your episode name, and click **Save title** (the disk icon). Press `Esc` or click **Cancel editing** (**×**) to keep the previous name. **Save title** stays disabled if the name is empty or unchanged.
   </Step>
 </Steps>
 
 ## 2. Build each content segment
 
-You can work on segments in any order. The flow for each segment is the same: add articles, generate, review, choose a variant, add music, and verify.
+You can fill content segments in any order. For each segment, add source content, generate the script, compare variants, edit if needed, and verify.
 
 <Steps>
-  <Step title="Add articles">
-    Click **Add articles** on the segment. By default, you'll see articles from the same Square. To pull in articles from elsewhere, check **Search for articles outside this square**. Select your articles and click **Add to segment**.
-  </Step>
-  <Step title="Generate the segment">
-    Click **Generate** to create the audio for this segment. You can keep working on other segments while it generates in the background.
-  </Step>
-  <Step title="Listen to the result">
-    Use the built-in player to listen. Check the content, tone, and pacing. You can also generate a preview for individual words or short phrases to test how they sound.
+  <Step title="Add articles and generate the script">
+    Click **Add item to** *segment name* on an empty content segment. The **Add content to** *segment name* dialog opens on **Articles** (or the content types allowed by that segment's blueprint).
+
+    - Search using **Search title or keywords...**, or narrow the list with the filter buttons such as **URL** and **Source**.
+    - By default, you see unused articles from sources connected to this Square. Check **Include external sources** to include items from other sources in your organization, or check **Show used** to include items already used in this Square.
+    - Click **Add article** at the top right if you need to add a new article on the spot.
+    - Tick one or more items (some segments accept only one item) and click **Generate**.
+
+    <Frame>
+      <img src="/images/podcasts/add-content.png" alt="The Add content dialog for a podcast segment with articles from the Square, Include external sources and Show used checkboxes, search and filter controls, and the Generate button" width="1280" />
+    </Frame>
+
+    The dialog closes and script generation starts immediately: the segment displays *Generating…*, the source article appears in the right-hand sidebar, and *Waits until generating is done* appears beside **Publish**. You can keep working on other segments while it runs in the background.
   </Step>
   <Step title="Compare variants">
-    BeatSquares generates several variants per segment. Click **Var 2**, **Var 3**, etc. to hear different phrasings, tones, and emphases. Pick the one that fits the segment best.
-  </Step>
-  <Step title="Choose background music (optional)">
-    Click the **music** icon to browse and pick a track. Different segments can have different music to match their tone.
+    BeatSquares generates up to three script variants per segment. Hover over the segment to reveal its toolbar, then click **Variant 1**, **Variant 2**, or **Variant 3** on the left to compare different phrasings and angles.
+
+    - A green dot marks the variant that will be sent.
+    - Switching variants to read them does not change which variant will be sent — saving edits or clicking **Verify** chooses the variant currently on screen.
+
+    <Frame>
+      <img src="/images/podcasts/segment-toolbar.png" alt="A generated two-speaker podcast segment with its hover toolbar showing Variant 1, Variant 2 marked with a green dot, and Variant 3 on the left, and the segment action buttons on the right" width="775" />
+    </Frame>
   </Step>
   <Step title="Edit the script (optional)">
-     Click **Edit segment** to manually adjust the script before it's converted to audio. Or click the **Edit** icon (✏️) to review and tweak the generated text.
+    Click directly on the segment's script — or hover over the segment and click **Edit** (the pencil icon) — to edit the text of the variant on screen.
+
+    - **Two-speaker dialogue segments:** Each line shows a speaker badge (**SPEAKER 1** or **SPEAKER 2**) beside an editable text field. Click a speaker badge to switch speakers, hover between two lines and click **insert here** to add a line in between, click **Add Speaker 1 line** or **Add Speaker 2 line** at the bottom, or hover a line and click **Delete this line** (**×**).
+    - **Single-speaker segments:** Edit the script directly in the text box.
+    - Click **Save** (the disk icon) to store your changes, or click **Exit** (**×**) or press `Esc` to discard unsaved edits. **Save** stays disabled until you make a change, and a podcast script cannot be saved empty.
+
+    <Frame>
+      <img src="/images/podcasts/dialogue-editor.png" alt="The two-speaker podcast dialogue editor with SPEAKER 1 and SPEAKER 2 toggles, editable line fields, Add Speaker 1 line and Add Speaker 2 line buttons, and Exit and Save buttons" width="775" />
+    </Frame>
+  </Step>
+  <Step title="Reorder, delete, or regenerate segments (optional)">
+    Hover over any segment to use the remaining toolbar controls:
+
+    - **Move up** and **Move down** reorder segments without unverifying them.
+    - **Delete** (trash icon) opens **Delete Segment** to mark the segment as deleted and hide it from the finished episode. A deleted placeholder appears in its place with a **Restore** button; restoring a segment brings its script back unverified.
+    - **Regenerate** (sparkles icon) reopens the content picker so you can regenerate with the same or different articles. While a new script runs, the previous script stays visible dimmed underneath with **Keep current** to cancel the run and restore the earlier script, sources, and verification.
   </Step>
   <Step title="Verify the segment">
-    When you're happy with the segment – content, variant, and music – click **Verify segment**. You can unverify later if you need to make changes.
-  </Step>
-</Steps>
+    When you are happy with the script and variant, hover over the segment and click **Verify** (the check mark).
 
-Repeat for each content segment in your podcast.
-
-## 3. Generate the overview segment
-
-The overview is a special segment (typically intro or summary) that uses all your other segments as input. It can only be generated once everything else is verified.
-
-<Steps>
-  <Step title="Verify all content segments">
-    Make sure every content segment shows a "Verified" status before continuing.
-  </Step>
-  <Step title="Generate the overview">
-    Click **Generate overview** to create it.
-  </Step>
-  <Step title="Review and verify">
-    Listen, pick the best variant, and verify it just like a normal segment.
-  </Step>
-</Steps>
-
-<Warning>
-  If you see an error when generating the overview, check that all content segments are verified. The overview won't generate otherwise.
-</Warning>
-
-## 4. Publish and share
-
-<Steps>
-  <Step title="Publish">
-    Once all segments (including the overview) are verified, click **Publish**. This combines everything into a single, finalized podcast file.
-  </Step>
-  <Step title="Listen to the finished episode">
-    Use the built-in player to listen to the full podcast – all segments combined.
-  </Step>
-  <Step title="Download or share">
-    You can now download the podcast file for distribution on external platforms, or share it directly from BeatSquares (via Podigee).
+    A green check appears in the top-right corner of the segment, its variant selector locks to the chosen variant, and the button changes to **Unverify** so you can unverify later if you need to switch variants.
   </Step>
 </Steps>
 
 <Note>
-  Need to change something after publishing? Click **Back to editing** above the player to open the episode in the editor again. Change the segments you need (a changed segment loses its verification), verify them again, and click **Publish** to build the episode again.
+  Editing and saving a verified segment, regenerating it, or restoring a deleted segment makes it unverified again. Verify it once more before generating overview segments or publishing.
 </Note>
 
-## Tips
+Repeat these steps for each content segment in your episode.
 
-- **Work segment by segment** – focus on perfecting one before moving to the next, rather than generating everything at once.
-- **Listen to all variants** – the AI often surprises you with creative angles you wouldn't have picked from the first one.
-- **Vary background music** – different tracks for different segments help create rhythm and emotional contrast across the episode.
-- **Generate the overview last** – it needs every other segment verified to work.
+## 3. Generate the intro and outro (overview segments)
 
-## Troubleshooting
+Intro and outro segments summarize the content segments between them. Neither end depends on the other: as soon as every content segment with text is verified, both **Generate Intro** and **Generate Outro** unlock right away.
 
-**Can't generate the overview segment?** Make sure every content segment is verified.
+<Steps>
+  <Step title="Verify your content segments">
+    Verify every content segment between the intro and outro that has text. Empty content segments and locked fixed segments do not hold generation back. While any content segment with text is still unverified, the intro and outro cards stay greyed out with *Verify all segments first*.
+  </Step>
+  <Step title="Generate the intro and outro in any order">
+    Click **Generate** *segment name* (for example, **Generate Intro** or **Generate Outro**). You do not need to generate or verify the intro before generating the outro, or the outro before generating the intro — you can generate either one first or start both.
 
-**Background music not applying?** Save your music selection before regenerating the segment.
+    <Frame>
+      <img src="/images/podcasts/overview-generate.png" alt="An unlocked Generate Intro card ready to generate once the content segments between the intro and outro are verified" width="775" />
+    </Frame>
+  </Step>
+  <Step title="Review, edit, and verify each one">
+    Compare variants, edit the dialogue or script if needed, and click **Verify** on each overview segment just like a content segment.
+
+    Once every active segment is verified, the episode reads **Verified** in the Square's list and **Publish** becomes active at the bottom of the panel.
+  </Step>
+</Steps>
+
+<Tip>
+  If you edit or unverify a content segment after generating your intro or outro, **Regenerate** on those overview segments waits until your content segments are verified again.
+</Tip>
+
+## 4. Add episode metadata (optional)
+
+Before publishing, switch to the **Metadata** tab at the top of the panel to fill in the episode's publishing details: **Episode Title**, **Sub-title**, **Description**, and **Shownotes**.
+
+<Steps>
+  <Step title="Generate or write the metadata">
+    Click **Generate** at the top right of **Podcast Metadata** (when enabled for your Square) to draft the title, sub-title, description, show notes, and chapter marks from your content segments' scripts, or type directly into the fields.
+
+    - If you edit a field while generation is running, your edit is kept when generation finishes.
+    - When regenerating over existing metadata, click **Keep current** to stop the run and keep your previous text.
+  </Step>
+  <Step title="Save the metadata">
+    Click **Save Metadata** at the bottom of the card. A confirmation message reads *Metadata saved successfully*. (**Save Metadata** waits with *Waits until generating is done* while metadata generation is running.) Return to the **Script** tab whenever you want to review your segments or check that **Publish** is active at the bottom of the panel.
+
+    <Frame>
+      <img src="/images/podcasts/metadata-tab.png" alt="The Podcast Metadata tab showing the Generate button, Episode Title, Sub-title, Description, and Shownotes fields, and the Save Metadata button" width="812" />
+    </Frame>
+  </Step>
+</Steps>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Create Podcast** is greyed out, *Please configure at least one blueprint in the Settings tab before creating a media item.* | The Square has no podcast blueprint yet. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to configure the Square's blueprint. |
+| **Create Podcast** is greyed out, *Please upload the required audio files in the Settings tab first.* | One or more of the three required global audio files (**Intro1**, **Background jingle**, **Outro**) are missing. | Open the Square's **Settings** → **Audio Assets** tab and upload **Intro1**, **Background jingle**, and **Outro**. |
+| **Save title** is greyed out | The episode name is empty or matches the current saved name. | Enter a non-empty episode name that differs from the current one, then click **Save title**. |
+| **Save** is greyed out in segment edit mode, *Cannot save: Script cannot be empty* | All text was cleared from the segment script. | Enter script text (or add a dialogue line with text), or click **Exit** (**×**) to discard your changes. |
+| **Variant 1/2/3** buttons are greyed out (*cannot switch variant when verified*) | The segment is currently verified, which locks its variant selection. | Click **Unverify** in the segment's toolbar to unlock variant switching, pick another variant, and click **Verify** again. |
+| **Generate Intro** or **Generate Outro** is greyed out with *Verify all segments first* | At least one content segment between them has text and is not verified yet (or no content segment has text yet). | Generate and verify every content segment with text; you do not need to generate or verify the other end (intro or outro) first. |
+| **Generate** on an overview segment shows *Preparing data for overview generation…* | A verification request is still being saved. | Wait a moment for verification to finish, then click the overview segment again. |
+| *Generation failed* — *The new text can't be shown in its template, and trying again will probably fail the same way. Contact support to have the template corrected.* | Text was written, but the segment's template cannot display it. | Contact support at [support@beatsquares.com](mailto:support@beatsquares.com) to have the template corrected. |
+| *Generation failed* — “*This article does not fit here. Pick another article.*”, “*This article does not have enough points to fill the list. Pick another article.*”, or “*No text could be written from this article. Pick another article.*” | The segment's generation rules declined the selected article. | Click **Change sources** and pick a different article. |
+| *Generation failed* (with earlier script still shown underneath) | A regeneration failed, but your previous script is preserved. | Click **Try again**, click **Change sources**, or edit and **Verify** the preserved script directly (while open for editing, **Try again** is hidden so a new run cannot overwrite your edits). |
+| **Metadata Generation Disabled** on the **Metadata** tab | Automatic metadata generation is turned off for this Square. | Fill in **Episode Title**, **Sub-title**, **Description**, and **Shownotes** manually and click **Save Metadata**, or contact [support@beatsquares.com](mailto:support@beatsquares.com) to enable metadata generation. |
+| **Publish** shows *Waits until generating is done* (or *Waits until generating is done (N segments)*) | One or more segment scripts are still generating. | Wait for generation to finish. Clicking **Publish** scrolls to the first segment that is still generating. |
+| **Publish** is greyed out, *Cannot publish:* listing *Not all overview segments have been generated* or *Verify N more segment(s)* | At least one overview segment has not been generated yet, or one or more segments are unverified (including any edited or restored segment). | Generate any remaining overview segments and click **Verify** on every unverified segment. |
+| **Publish** is greyed out, *Only the owners of this Square can publish its media items* | The Square has owners and a webhook configured, and your account is not an owner. | Ask a Square owner or Admin to add you under **Settings** → **Owners**, or ask an owner to publish the episode. |
+| *The audio couldn't be generated* above the editor | Audio synthesis or mixing failed after clicking **Publish**; all your scripts are kept. | Read the message under the heading — for missing audio files, upload them in **Settings** → **Audio Assets**; if a segment was edited after Publish, verify it and publish again; otherwise click **Try again**, check **Settings** → **General** → **TTS Configuration**, or contact [support@beatsquares.com](mailto:support@beatsquares.com). |
 
 ## What's next?
 
