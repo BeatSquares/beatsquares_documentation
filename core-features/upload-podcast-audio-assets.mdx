@@ -1,0 +1,108 @@
+---
+title: "Upload podcast audio assets"
+description: "Upload, replace, and delete the global intro, background jingle, partner announcement, and outro audio files for a podcast Square."
+rows: [P2]
+---
+
+Global podcast audio assets are the shared music and audio clips that BeatSquares mixes into every episode published from a podcast Square. You upload them once at the Square level under **Settings** → **Audio Assets**, and they apply to every episode produced in that Square.
+
+Before **Create Podcast** becomes active on a podcast Square, the Square needs its three required global audio files — **Intro1**, **Background jingle**, and **Outro** — uploaded (in addition to a blueprint configured with our team). Once those three files are in place, **Create Podcast** unlocks immediately and BeatSquares uses your uploaded audio whenever an episode is published.
+
+<Note>
+  Any Editor or Admin can upload, replace, and delete global audio assets on a **Podcast** Square. Only **Podcast** Squares include the **Audio Assets** tab in **Settings**.
+</Note>
+
+## Audio asset slots and how episodes use them
+
+The **Audio Assets** tab lists five global audio slots in fixed order:
+
+| Slot | Required? | How BeatSquares uses it when publishing an episode |
+| --- | --- | --- |
+| **Intro1** | Required | Plays as uploaded at the very start of the episode, before the spoken intro. |
+| **Background jingle** | Required | Loops underneath the spoken **Intro** and **Outro** segments. Regular content segments play without background music. |
+| **Intro2 (tbd)** | Optional (unused) | Reserved for future use. Uploading a file here stores it, but BeatSquares does not include it in published episodes. |
+| **Partner announcement** | Optional | Plays as uploaded right after the spoken **Intro** segment and before the first content segment. |
+| **Outro** | Required | Plays as uploaded at the very end of the episode, after the spoken outro. |
+
+<Tip>
+  Need short divider sounds played between individual content segments? Segment-specific dividers are configured in the Square's blueprints by our team. Contact [support@beatsquares.com](mailto:support@beatsquares.com) to add or change them.
+</Tip>
+
+## Supported audio formats and file size
+
+- **Formats**: **MP3**, **WAV**, **M4A**, or **AAC**. BeatSquares inspects each uploaded file's audio contents rather than relying only on its filename.
+- **File size**: Keep each file under **4.5 MB** when uploading through the web app.
+
+## Upload audio assets
+
+Changes on the **Audio Assets** tab save as soon as each upload finishes — there is no **Save Changes** button on this tab.
+
+<Steps>
+  <Step title="Open the Square's Audio Assets tab">
+    On the Dashboard, open your podcast Square and click **Settings** in the top bar.
+
+    In the **Settings** dialog, click the **Audio Assets** tab (the music-note icon in the top tab bar). The **Global Podcast Audio Assets** card lists all five slots.
+
+    <Frame>
+      <img src="/images/podcast-audio-assets/empty-audio-assets-tab.png" alt="The Settings dialog open on the Audio Assets tab showing the Global Podcast Audio Assets card with Upload buttons for Intro1, Background jingle, Intro2 (tbd), Partner announcement, and Outro" width="1296" />
+    </Frame>
+  </Step>
+  <Step title="Upload the three required files">
+    Click **Upload Intro1**, choose an **MP3**, **WAV**, **M4A**, or **AAC** audio file from your computer, and wait for the upload to complete.
+
+    A confirmation message reads *Successfully uploaded `<filename>`*. The slot updates to show **File:** followed by your uploaded filename, together with the slot's action buttons.
+
+    <Frame>
+      <img src="/images/podcast-audio-assets/uploaded-row.png" alt="An uploaded Intro1 audio asset row showing the filename intro-theme.mp3, audio player bar, download and red trash delete icon buttons, and the Replace button" width="1212" />
+    </Frame>
+
+    Repeat the same upload step for **Upload Background jingle** and **Upload Outro**.
+  </Step>
+  <Step title="Upload a partner announcement (optional)">
+    If you want a sponsor or partner message played after the spoken intro and before the first content segment, click **Upload Partner announcement** and choose your audio file.
+  </Step>
+  <Step title="Close Settings and check Create Podcast">
+    Click **Close** (**×**) at the top right of the **Settings** dialog to return to your Square.
+
+    Once **Intro1**, **Background jingle**, and **Outro** are all uploaded (and the Square has a blueprint configured), **Create Podcast** becomes active in the top bar and in the empty state.
+
+    <Frame>
+      <img src="/images/podcast-audio-assets/create-podcast-unlocked.png" alt="The podcast Square header bar showing Morning Briefing, the Settings button, and an active Create Podcast button" width="1200" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Replace or delete an audio file
+
+Reopen **Settings** → **Audio Assets** on your podcast Square whenever you want to swap or remove an uploaded file:
+
+- **Replace a file**: Click **Replace** on the right side of the slot and pick a new **MP3**, **WAV**, **M4A**, or **AAC** file. BeatSquares replaces the stored file right away, updates the filename shown under **File:**, and confirms *Successfully uploaded `<filename>`*.
+- **Delete a file**: Click the red trash icon (**Delete `<slot name>`**) next to **Replace**. BeatSquares removes the file immediately without a confirmation dialog, displays *Successfully deleted audio file*, and restores the **Upload `<slot name>`** button so you can upload a new file into that slot right away.
+
+<Warning>
+  Deleting **Intro1**, **Background jingle**, or **Outro** immediately greys out **Create Podcast** again until you upload a replacement file into that slot. Existing episodes also cannot be published while any of those three required files is missing.
+</Warning>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Create Podcast** stays greyed out, *Please upload the required audio files in the Settings tab first.* | At least one of the three required global audio slots (**Intro1**, **Background jingle**, **Outro**) is still empty. | Open **Settings** → **Audio Assets** and upload an audio file to all three required slots. |
+| **Create Podcast** is greyed out, *Please configure at least one blueprint in the Settings tab before creating a media item.* | The podcast Square does not have a blueprint configured yet. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to configure the Square's blueprint. |
+| *Please upload an audio file.* | The file you picked is not recognized as an audio file. | Choose an **MP3**, **WAV**, **M4A**, or **AAC** audio file and try again. |
+| *Failed to upload audio file. Please try again.* | The file is in an unsupported format (such as OGG or FLAC, or a non-audio file with an audio extension), is larger than the 4.5 MB web upload limit, or could not reach BeatSquares. | Convert the file to **MP3**, **WAV**, **M4A**, or **AAC**, make sure it is under 4.5 MB, and upload it again. If the error continues, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| *Failed to delete audio file. Please try again.* | The delete request failed on the server or the connection dropped. | Check your connection and click the trash icon (**Delete `<slot name>`**) again. |
+| No **Audio Assets** tab appears in **Settings** | The Square's output format is not **Podcast**. | Open a **Podcast** Square, or see [Creating Squares](/core-features/creating-squares) to create one. |
+| Publishing an episode fails with *Required audio files are missing - please upload them in podcast settings* | One or more of **Intro1**, **Background jingle**, or **Outro** was deleted after the episode was created. | Open **Settings** → **Audio Assets**, upload the missing required file(s), and publish the episode again. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Creating Podcasts" icon="microphone" href="/core-features/creating-podcasts">
+    Create your first podcast episode, build its segments, and edit scripts.
+  </Card>
+
+  <Card title="Podcast Player Embeds" icon="play" href="/core-features/podcast-player-embeds">
+    Embed published podcast episodes on your website.
+  </Card>
+</CardGroup>

@@ -70,6 +70,7 @@
                 "group": "Podcast",
                 "pages": [
                   "core-features/creating-podcasts",
+                  "core-features/upload-podcast-audio-assets",
                   "core-features/podcast-player-embeds"
                 ]
               },
