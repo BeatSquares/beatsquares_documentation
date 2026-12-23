@@ -1,0 +1,160 @@
+---
+title: "Pick content for a segment"
+description: "Choose articles, events, press releases, polls, web pages, and social media posts for a segment using tabs, search, filters, external sources, and already-used marks."
+rows: [SR10]
+---
+
+Use the content picker to choose the source material BeatSquares writes or renders a segment from — whether you are filling an empty segment, replacing the source behind an existing segment, or starting a message or social post from content.
+
+### What happens after you pick content
+
+When you confirm your selection (for example, by clicking **Generate** or **Create post**):
+
+- BeatSquares closes the picker, attaches the selected item(s) to the segment, and updates the source panel.
+- AI-written segments start generating right away from your selection, and formatting segments render directly into their template.
+- If the segment was previously verified, changing its source content clears verification so you can review and verify the new version before publishing.
+
+<Note>
+  Any **Editor** or **Admin** who can edit a Square's items can open the content picker and choose content for a segment.
+</Note>
+
+## Step-by-step: pick content for a segment
+
+<Steps>
+  <Step title="Open the content picker">
+    Open the picker from the item or Square you are working in:
+
+    - **Newsletter or podcast (empty segment):** Open the draft item and click **Add item to** *segment name*.
+    - **Newsletter or podcast (filled segment):** Hover over the segment and click **Regenerate** (the sparkles icon). On a failed segment, you can also click **Change sources**.
+    - **LinkedIn or Instagram (multi-article slide or tile):** Click **Select source article** on an empty slide or tile, or open **More slide actions** / **More tile actions** (`…`) and choose **Change article**.
+    - **WhatsApp:** On the Square's list, click **Create Message** (or open the dropdown beside it and choose a **Create** *blueprint* entry that takes content).
+    - **One-article LinkedIn, Instagram, X, or Bluesky posts:** Choose the one-article creation action on the Square's list, or click **Change article** inside an open draft and confirm **Pick an article**.
+
+    The dialog opens as **Add content to** *segment name* (or **Select content** / **Change article**, depending on where you opened it). Existing sources are not pre-selected.
+  </Step>
+  <Step title="Choose a content-type tab">
+    Use the tab strip at the top of the picker to switch between content types:
+
+    - **Articles**
+    - **Events**
+    - **Press Releases**
+    - **Polls**
+    - **Web Pages**
+    - **Social media posts**
+
+    (If your Square holds apartment listings or quizzes, or a segment's Blueprint specifically uses them, **Apartments** and **Quizzes** tabs also appear.)
+
+    <Frame>
+      <img src="/images/pick-content/picker-articles-tabs.png" alt="The Add content to Editor's Pick dialog showing all six content-type tabs (Articles, Events, Press Releases, Polls, Web Pages, Social media posts), the Add article button, search box, Include external sources and Show used checkboxes, URL, Source, Category, and More filters chips, article cards including one marked Image rights not cleared for this source, and pagination" width="768" />
+    </Frame>
+
+    **Which tabs appear:**
+
+    - **Blueprint-narrowed segments** show only the content type(s) that segment accepts — for example, an events segment shows only **Events**, a polls segment shows only **Polls**, and a social post formatting segment shows only **Social media posts**.
+    - **Unnarrowed pickers** show **Articles** (always visible, even if the Square currently holds no articles) plus every other content type that the Square's bound sources hold at least one item of. On an unnarrowed **WhatsApp** picker, **Social media posts** is never shown even when the Square holds imported social posts.
+
+    **Adding content by hand:** On the **Articles** tab, **+ Add article** lets you enter or import a new article; on the **Polls** tab, **+ Add poll** lets you enter a new poll. Once saved, the new item is pinned and selected at the top of page 1 even if the Square's filters would otherwise exclude it. Other tabs have no **Add** button.
+
+    **One content type per segment:** Switching to another tab clears any items you checked on the previous tab. Only the active tab's selection is sent when you confirm.
+  </Step>
+  <Step title="Search, filter, and sort the list">
+    Use the search box and filter chips below the tabs to narrow the list. Changing any search term, filter, or sort order returns you to page 1.
+
+    - **Search title or keywords...**: Type words from the headline or body text. BeatSquares searches automatically after a short pause and ranks matches by relevance, dropping weak hits.
+      - On **Articles**, searches use up to the first 16 words and automatically match the language(s) of your organization's stored articles. On other tabs, keyword searches use German word stemming.
+      - On **Articles** and **Polls**, you can also paste a full `http://`, `https://`, or `www.` link directly into the search box for an exact URL lookup.
+    - **URL** (shown on **Articles**, **Events**, **Press Releases**, **Polls**, **Web Pages**, and **Apartments**; hidden on **Social media posts** and **Quizzes**): Click **URL**, paste a link into **URL (exact)** (*Paste a URL...*), and click **Apply** (or press **Enter**). The chip highlights as **URL (1)**; reopen it and click **Clear** to remove the filter.
+      - Exact URL lookup ignores `http://` vs. `https://`, `www.`, trailing slashes, and common tracking parameters (`utm_*`, `fbclid`, `gclid`, and similar). On **Articles**, it also matches WordPress permalinks by their trailing post ID on the same domain.
+      - On **Events**, a **URL** lookup ignores the "today onward" date window so you can find past events, and returns every event announced on that page.
+    - **Source**: Multi-select dropdown listing the Square's sources that produce the active tab's content type. Tick one or more sources (the menu stays open so you can check several in one pass; the chip highlights as **Source (N)**), then click outside the menu to close it.
+      - On **Events**, **Source** lists both event sources and press-release sources (since press releases announcing an event can also create events).
+    - **Category** (**Articles** tab only, shown when articles in the Square's sources carry editorial sections): Multi-select dropdown sorted alphabetically; highlights as **Category (N)**.
+    - **More filters** → **Edition** (**Articles** tab only, shown when articles in the Square's sources carry edition values): Choose **All editions** or a specific edition (listed newest-first); highlights as **More filters (1)**.
+    - **Sort: Event date** (**Events** tab only): Switch between **Event date** (default — upcoming and ongoing events soonest first, or best text match first while searching) and **Recently added** (latest imported events at the top, even while searching). Reopening the picker resets the order to **Event date**.
+
+    <Frame>
+      <img src="/images/pick-content/picker-events-tab.png" alt="The Events tab showing URL, Source, and Sort: Event date chips, Show used checked, an ongoing multi-day exhibition date range, a dimmed already-used event marked Published, an upcoming single-day event with venue, and a recurring event displaying +2 more dates" width="768" />
+    </Frame>
+
+    By default, the **Events** tab lists events happening from today onward, including ongoing multi-day events (shown as a date range, such as `12/22/2026 – 1/6/2027`) and recurring events (shown with their next upcoming date and how many dates follow, such as `12/27/2026 · +2 more dates`).
+  </Step>
+  <Step title="Look outside this Square (optional)">
+    By default, every tab shows only content that matches this Square's configured sources, facet filters, and conditions.
+
+    Tick **Include external sources** to widen the current tab's list to all content of that type across your entire organization — ignoring the Square's bound sources, facet selections, topics, user needs, and date window.
+
+    - Each card still displays its source name below the date so you can see which source outside the Square an item came from.
+    - Ticking **Include external sources** widens only the open tab's list; it does **not** add hidden content-type tabs to the tab strip.
+    - **Include external sources** resets to unchecked the next time you open the picker.
+  </Step>
+  <Step title="Show already-used items (optional)">
+    To keep you from running the same story twice, BeatSquares hides items this Square has already used whenever the picker opens.
+
+    Tick **Show used** to bring those items back into the list across every tab while the picker is open. Already-used items appear dimmed with their latest use in this Square:
+
+    - **Published** *date* — carried in an active segment of a published or sent item in this Square (for WhatsApp, once handed to WhatsApp via **Send now** or its schedule; for newsletters, podcasts, and social posts, once **Publish** was pressed or the item was sent, even if a posted social item was later sent back to editing).
+    - **Scheduled for** *date* — carried in an active segment of a scheduled WhatsApp message or scheduled social post waiting to go out in this Square.
+
+    <Frame>
+      <img src="/images/pick-content/picker-external-and-used.png" alt="The Articles tab searched for ferry with both Include external sources and Show used checked, showing a selected article from an outside-Square source (Regional Desk), an article marked Image rights not cleared for this source, and a dimmed already-used article labeled Published 12/20/2026, with 1 item selected and Generate enabled" width="768" />
+    </Frame>
+
+    <Frame>
+      <img src="/images/pick-content/picker-used-marks.png" alt="The Select content dialog with Show used checked and radio-button selection, showing dimmed articles labeled Published 12/22/2026 and Scheduled for 12/25/2026 alongside an unused article" width="768" />
+    </Frame>
+
+    **What does not count as used:**
+
+    - Items used only in **Draft** media items, unsent items sent back to editing, failed or cancelled schedules or sends, or deleted media items and deleted segments.
+    - Items published or scheduled in a **different Square** of your organization — usage is tracked per Square.
+
+    Dimmed items are a warning, not a block: you can still select and reuse them if you want to cover the item again. **Show used** resets to unchecked the next time you open the picker.
+  </Step>
+  <Step title="Review item details, select content, and confirm">
+    Before selecting a card, check its details:
+
+    - Click the **Open in new tab** icon beside a title to view the original page in a new browser tab without toggling the card's selection.
+    - If a card shows a dimmed greyscale thumbnail and **Image rights not cleared for this source**, that source has **Use this source's images** switched off — you can still pick the item for its text, but BeatSquares will not use its pictures in generated output.
+
+    Click a card (or its checkbox / radio button) to select it:
+
+    - **Multiple items (checkboxes):** Select as many items as you need. Lists show 12 items per page; use **Previous**, the page numbers, and **Next** to browse — selections stay checked as you move between pages, and the footer counts *N items selected*.
+    - **Single item (radio buttons):** Some pickers accept only one item — for example, one-article social posts, WhatsApp **Articles** / **Press Releases** / **Polls**, or any segment whose strategy writes from a single item (which also displays *This segment is written from one item, so you can pick one.* above the footer). Clicking another item moves your selection to it.
+
+    Click **Generate** (or **Create post**, **Build carousel**, or **Build thread**, depending on the format) to confirm, or click **Cancel** to close without changes.
+  </Step>
+</Steps>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| A content-type tab (such as **Events**, **Polls**, **Web Pages**, or **Social media posts**) is missing | Either the segment's Blueprint narrows the picker to specific content types, the Square's bound sources hold no items of that type yet, or you opened an unnarrowed **WhatsApp** picker (which never offers **Social media posts**). Ticking **Include external sources** never adds hidden tabs. | Check whether the segment is built for a different content type, or ask an Admin to attach a source producing that content type under Square **Settings** → **Sources**. |
+| The **Events** tab appears, but reads *No items available* | The Square holds only past events (which still keep the **Events** tab visible), while the default list starts from today. | Use the **URL** filter chip to look up a past event by its link, or tick **Include external sources** to browse upcoming events from other sources in your organization. |
+| **Category**, **More filters**, or **Source** does not appear | **Category** and **More filters** (**Edition**) appear only on **Articles** and only when articles in the Square's sources carry those fields; **Source** appears only when sources producing that tab's content type are available. | Use **Search title or keywords...** or **URL** instead, or tick **Include external sources** if the item sits outside this Square's sources. |
+| No **URL** filter chip appears | **Social media posts** and **Quizzes** do not support exact-URL filtering. | Search by words from the post caption or quiz question in **Search title or keywords...**, or narrow by **Source**. |
+| No **+ Add** button appears at the top right | Manual creation from the picker is available only on **Articles** (**+ Add article**) and **Polls** (**+ Add poll**). | Switch to **Articles** or **Polls** when allowed, or add content for other types through their connected source. |
+| An item you know exists is not in the list | It may belong to a source or facet outside this Square, have already been used in this Square, or (on **Events**) have already ended. | Tick **Include external sources** to search outside this Square, tick **Show used** to show items already published or scheduled in this Square, or use **URL** on **Events** to find a past event. |
+| *No items match your search* | No item on this tab matched your keywords and active filter chips. | Clear or shorten your search text (keep article searches concise), check active filter chips marked with `(1)` or `(N)`, or tick **Include external sources** and **Show used**. |
+| Thumbnail is greyed out and reads *Image rights not cleared for this source* | **Use this source's images** is switched off for that item's source (or the item has no source), so its images will not be included in generated output. | You can still pick the item for its text and choose another picture later, or ask an Admin to turn on **Use this source's images** for that source under **Organization Settings** → **Sources** if image rights are cleared. |
+| You can select only one item (radio buttons, or *This segment is written from one item, so you can pick one.*) | This segment's generation strategy or format takes a single source item at a time. | Pick the single item you want to write from and confirm. |
+| Your selection cleared when you switched tabs | Each segment holds items of one content type at a time, so switching tabs resets the previous tab's selection. | Stay on one tab while picking items, then confirm. |
+| **Generate** or **Create post** is greyed out and the footer reads *No items selected* | No item is selected on the currently open tab. | Select at least one item on the active tab to enable the confirm button. |
+| Error: *This message is written from one item. Pick one.* or *This segment is written from one item…* | You tried to save or generate a single-item segment with more than one item attached. | Pick a single item for the segment and generate again. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Regenerate a segment or change its article" icon="sparkles" href="/core-features/regenerate-a-segment-or-change-its-article">
+    Rewrite a generated segment, swap source articles, stop a run with Keep current, or recover from a failed generation.
+  </Card>
+  <Card title="Choose, crop, and credit a picture" icon="image" href="/core-features/choose-crop-and-credit-a-picture">
+    Replace or crop segment images and manage image credits when a source's image rights are not cleared.
+  </Card>
+  <Card title="Add a source" icon="rss" href="/core-features/add-a-source">
+    Connect new RSS feeds, sitemaps, link roundups, listing pages, or LinkedIn profiles for your organization.
+  </Card>
+  <Card title="Edit and publish a newsletter Issue" icon="newspaper" href="/core-features/edit-and-publish-a-newsletter-issue">
+    Compare variants, edit generated text, proofread, verify segments, and publish newsletter Issues.
+  </Card>
+</CardGroup>

@@ -59,6 +59,7 @@
               {
                 "group": "Generating and editing",
                 "pages": [
+                  "core-features/pick-content-for-a-segment",
                   "core-features/regenerate-a-segment-or-change-its-article",
                   "core-features/choose-crop-and-credit-a-picture",
                   "core-features/reorder-delete-and-restore-a-segment",
