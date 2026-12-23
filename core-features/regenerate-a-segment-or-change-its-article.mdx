@@ -1,0 +1,224 @@
+---
+title: "Regenerate a segment or change its article"
+description: "Regenerate AI-written segments, slides, and posts across formats, switch source articles, stop a new run with Keep current, and recover from a failed generation."
+rows: [G2]
+---
+
+When an AI-written segment, slide, or post does not read the way you want — or you decide to cover a different story instead — you can regenerate it with the same source content or switch it to another article. While a new run is writing over existing text, your previous version stays visible underneath so you can stop the run at any time with **Keep current**.
+
+### What happens during and after regeneration
+
+- **Which segments can be regenerated:** Any AI-written or template-rendered segment can be regenerated. Locked fixed segments (managed in the Square's setup) and hand-written manual segments cannot be generated or regenerated. Every segment keeps the Blueprint settings it was created with, so later setup changes do not alter how an existing segment regenerates.
+- **While a run is active:**
+  - If the segment already has text, the existing text stays visible in place, dimmed and non-editable, beneath a spinner pill reading **Regenerating…** with a **Keep current** button. (A first generation with no prior text shows an outline placeholder under **Generating…** with no **Keep current**.)
+  - After **3 minutes** (5 minutes for a first one-article carousel or thread build, 10 minutes for a full auto-generated newsletter), the pill switches to **Taking longer than usual…**.
+  - Starting a run while a segment is open for editing closes editing and discards unsaved typing on newsletters, podcasts, and WhatsApp. On LinkedIn, Instagram, X, and Bluesky, the editor stays open and out of reach while the run goes on, and unsaved typing returns if the run writes no text.
+  - You cannot edit or verify a segment while it is regenerating, and clicking **Regenerate** a second time on the same segment does nothing while the first run is live. You can still move or delete the segment; if you move it, the new text lands in its new position, and if you delete it, the result is discarded.
+  - Finishing actions for the item wait until every active run completes and display *Waits until generating is done* — **Publish**, **Proofread**, and **Verify all segments** (newsletters); **Publish** (podcasts); **Generate post** (LinkedIn and Instagram); and **Publish** and **Schedule** (WhatsApp, X, and Bluesky). Clicking a waiting button scrolls straight to the segment that is generating.
+  - In the Square's list, the item shows **Generating** while a segment is being written (built newsletters and podcasts keep their **Ready** or **Published** badge, and single-slide or single-post rewrites on a one-article carousel or thread keep the item's current badge until the new version lands).
+- **Once the run finishes:** The new text replaces the previous text (or is added as a new **Variant** on a one-article carousel slide or thread post), and the segment becomes unverified so you can review and verify it again.
+
+<Note>
+  Any **Editor** or **Admin** who can edit a Square's items can regenerate its segments, change source articles, and stop a run with **Keep current**, as long as the item is not locked by sending, scheduling, or live publication.
+</Note>
+
+## Regenerate or change the article on a newsletter or podcast segment
+
+Newsletters and podcasts share the same segment toolbar and content picker.
+
+<Steps>
+  <Step title="Open the item and hover over the segment">
+    Open your newsletter Issue or podcast episode from the Square's list and hover over the segment you want to rewrite. Its toolbar appears at the top right of the segment.
+
+    <Frame>
+      <img src="/images/regenerate-segment/newsletter-toolbar.png" alt="A verified newsletter segment hovered to show its variant switcher and toolbar with Edit, Move up, Move down, Delete, Regenerate (sparkles icon), and Unverify buttons" width="598" />
+    </Frame>
+  </Step>
+  <Step title="Click Regenerate">
+    Click **Regenerate** (the sparkles icon).
+
+    - **Content segment:** Opens the **Add content to** *segment name* picker. No items are pre-selected.
+    - **Overview segment** (such as an Intro, Outro, or Overview written from the other segments): Starts regenerating immediately, unless its strategy also accepts extra source items, in which case the picker opens first. **Regenerate** stays greyed out on an overview segment until every content segment with text is verified.
+    - **Linked sub-square segment:** Starts regenerating immediately from its parent segments, with no picker.
+  </Step>
+  <Step title="Keep the same article or pick a different one, then click Generate">
+    In **Add content to** *segment name*:
+
+    - To regenerate from the **same article**, select that article again (check **Show used** if it was already used in a published item).
+    - To **change the article**, select one or more different items. If the segment accepts only one item, the picker uses radio buttons and notes *This segment is written from one item, so you can pick one.*
+    - Use **Search title or keywords...**, **URL**, **Source**, **Include external sources**, or **Add article** to find or add what you need.
+
+    Click **Generate**. The picker closes, the right-hand source sidebar updates to your selection, and the segment dims under **Regenerating…** until the new text arrives.
+  </Step>
+  <Step title="Review and verify the new text">
+    When generation completes, compare any variants, edit the text if needed, and click **Verify** (the check mark) before publishing.
+  </Step>
+</Steps>
+
+### Newsletter subject & preview text and podcast metadata
+
+- **Newsletter Subject & preview text** (on published Issues in Squares configured with overview metadata): Click **Regenerate overview**. Whenever the **Subject** or **Preview text (preheader)** fields contain saved or unsaved text, BeatSquares asks **Replace subject & preview text?** before overwriting them — click **Regenerate** to confirm. Clicking **Save** while a run is active ends the run and keeps your saved text; **Post now** and **Schedule** wait while subject generation runs.
+- **Podcast Metadata** (on the **Metadata** tab): Click **Generate** at the top right of **Podcast Metadata** to rewrite the title, sub-title, description, and show notes. **Save Metadata** waits with *Waits until generating is done* while the run is active.
+
+Both panels show **Regenerating…** with **Keep current** whenever a run is writing over existing text.
+
+## Regenerate or change the article on LinkedIn, Instagram, X, and Bluesky
+
+How you regenerate or swap an article in the guided social editor depends on whether the item is built slide by slide from separate articles or composed whole from one article.
+
+### Multi-article LinkedIn and Instagram posts
+
+Each slide (LinkedIn) or tile (Instagram) has its own source article and can be regenerated or switched independently without affecting the rest of the post.
+
+<Steps>
+  <Step title="Open the slide or tile and click More actions">
+    Open the post on the **Edit** tab, select the slide or tile in the strip, and click **More slide actions** (`…`) on LinkedIn — or **More tile actions** (`…`) on Instagram — in the footer.
+
+    <Frame>
+      <img src="/images/regenerate-segment/multi-article-slide-menu.png" alt="The More slide actions menu showing Move left, Move right, Regenerate slide, Change article, Select background image, and Delete slide" width="198" />
+    </Frame>
+  </Step>
+  <Step title="Choose Regenerate or Change article">
+    - Click **Regenerate slide** (or **Regenerate tile**) to rewrite the open slide immediately from its current source article.
+    - Click **Change article** to open **Add content to** *slide/tile name*, pick one or more replacement items, and click **Generate**. Only that slide or tile is replaced; the other slides keep their text and verification.
+
+    Review the updated slide and click **Save and verify**.
+  </Step>
+  <Step title="Regenerate Post text or Caption (optional)">
+    To rewrite **Post text** (LinkedIn) or **Caption** (Instagram) from your verified slides or tiles, click **Regenerate** in the **Post text** header (or in the row under the **Caption** box when expanded on Instagram).
+
+    **Regenerate** on **Post text** / **Caption** waits until every slide or tile finishes generating and is verified (for example, *Verify 1 more slide first*). While it runs, the existing text stays dimmed under **Regenerating…** with **Keep current**.
+  </Step>
+</Steps>
+
+### One-article carousels and threads (LinkedIn, Instagram, X, and Bluesky)
+
+An item marked **From one article** was composed whole from a single article. You can rewrite one slide or post in place with context from the rest of the item, or replace the entire carousel or thread from a different article.
+
+#### Rewrite one slide or post
+
+<Steps>
+  <Step title="Select the slide or post and click Regenerate">
+    Open the carousel or thread on the **Edit** tab, select the slide or post you want to rewrite, and click **Regenerate** beside **More slide actions** / **More post actions** (`…`) in the footer.
+
+    <Frame>
+      <img src="/images/regenerate-segment/rewrite-slide-popover.png" alt="The Regenerate popover showing the optional Instruction text box with placeholder What should change? (optional) and the Rewrite slide button" width="320" />
+    </Frame>
+  </Step>
+  <Step title="Add an optional instruction and click Rewrite">
+    Type optional guidance in **Instruction** (*What should change? (optional)*) — or leave it blank for a fresh take — and click **Rewrite slide** (LinkedIn), **Rewrite tile** (Instagram), or **Rewrite post** (X and Bluesky).
+
+    BeatSquares rewrites only that slide or post using the rest of the carousel or thread as context. While it runs, the open slide or post dims under **Regenerating…** with **Keep current**, stops counting as verified, and temporarily locks **Change article** and **Post text** / **Caption** regeneration.
+  </Step>
+  <Step title="Review the new Variant and verify">
+    Each completed rewrite is saved as a new **Variant** (up to 20 per slide or post) and selected automatically without altering the other slides or posts. To switch between **Variant 1**, **Variant 2**, and earlier versions later, make sure the slide or post is unverified and has no unsaved edits, then click **Save and verify** when ready.
+  </Step>
+</Steps>
+
+<Note>
+  On X and Bluesky threads that stopped partway through sending, posts already live on the platform (or on their way there) do not offer **Regenerate**; only posts not yet sent can be rewritten. Fixed closing slides on a composed carousel regenerate directly with no instruction box.
+</Note>
+
+#### Switch the whole carousel or thread to another article
+
+A one-article carousel or thread never changes its article in place — BeatSquares builds a fresh item from the new article and removes the old one once the new one finishes.
+
+<Steps>
+  <Step title="Click Change article">
+    Click **Change article** (the replace icon) in the **Source** panel header, or open **More slide actions** / **More post actions** (`…`) and choose **Change article**.
+
+    BeatSquares asks **Change the article?** and explains that a new carousel or thread will open immediately as **Generating**, and that the current item and its edits will be deleted once the new one is done.
+
+    <Frame>
+      <img src="/images/regenerate-segment/change-article-confirm.png" alt="The Change the article? confirmation dialog stating that a new carousel is built from the picked article and the current carousel and its edits are deleted when done, with Cancel and Pick an article buttons" width="512" />
+    </Frame>
+  </Step>
+  <Step title="Confirm and pick the replacement article">
+    Click **Pick an article** to open the **Change article** picker (clicking **Cancel** or pressing `Esc` leaves everything unchanged).
+
+    Select one article (or press release, if your Blueprint accepts them) and click **Build carousel** (LinkedIn and Instagram) or **Build thread** (X and Bluesky).
+  </Step>
+  <Step title="Wait for the new item to finish">
+    The new carousel or thread opens immediately as **Generating**. Once it is built, BeatSquares deletes the old item automatically.
+
+    If someone edited, verified, scheduled, or posted the old item while the new one was being built, BeatSquares keeps the old item and displays a dismissible notice on the new one (*The new carousel [or thread] is open. The old one was kept: …*) explaining why.
+  </Step>
+</Steps>
+
+## Stop a new run with Keep current
+
+Whenever a segment, slide, post, post text, subject line, or metadata panel is showing **Regenerating…** over existing text, you can cancel the run and keep what you had before.
+
+<Steps>
+  <Step title="Click Keep current inside the Regenerating… pill">
+    Click **Keep current** beside **Regenerating…** over the dimmed segment, slide, or post.
+
+    <Frame>
+      <img src="/images/regenerate-segment/keep-current-newsletter.png" alt="A regenerating newsletter segment showing dimmed earlier text behind a centered pill with a spinner, Regenerating…, and the Keep current button" width="598" />
+    </Frame>
+  </Step>
+  <Step title="Confirm the earlier version is restored">
+    The dimming and spinner clear immediately and your earlier text becomes interactive again. The cancelled run will never overwrite the segment or turn it into a failure later.
+  </Step>
+</Steps>
+
+### What Keep current restores
+
+- **Earlier text:** Your previous text stays intact because BeatSquares only replaces stored text at the end of a completed run.
+- **Earlier source articles:** If you picked a different article before regenerating, **Keep current** switches the segment's source article back to the one its existing text was written from.
+- **Earlier verification:** If the segment was **Verified** before you started the run, **Keep current** restores its **Verified** status with the original person and timestamp — even if an earlier run failed and you clicked **Keep current** on a **Try again** run.
+- **When verification does not return:** If you edited the segment's text or clicked **Unverify** after that verification, the segment stays unverified because the earlier sign-off belonged to different text.
+- **Linked quiz segments:** If you replaced a quiz across linked quiz segments and stop the run with **Keep current**, the previous quiz is restored in all linked quiz segments, and the other quiz segments need to be verified again.
+- **WhatsApp schedules:** On a WhatsApp message whose schedule was cancelled before regeneration, **Keep current** brings back the text and verification, **not** the cancelled schedule. A warning reads *This message is no longer scheduled. To send it later, schedule it again.*
+- **If the new run finished first:** If the new text landed on the server before your click on **Keep current** arrived, the new text stays and is displayed on screen.
+
+## Recover when a generation fails
+
+If a generation run fails — or gives no answer for **15 minutes** — BeatSquares displays **Generation failed** with the reason (when known) and recovery actions.
+
+<Frame>
+  <img src="/images/regenerate-segment/failed-segment-newsletter.png" alt="A failed newsletter segment showing a red Generation failed alert with the message This article does not fit here. Pick another article., Try again and Change sources buttons, and the preserved earlier text below" width="598" />
+</Frame>
+
+- **Click Try again** to start a fresh run with the same source content. On WhatsApp, failed AI messages show **Try again** both on the card in the Square's list and inside the message editor (fixed and hand-written WhatsApp messages never show **Try again**).
+- **Click Change sources** (on newsletter and podcast content segments) — or **Select source article** / **More actions** (`…`) → **Change article** (on LinkedIn and Instagram slides/tiles) — to pick a different article and generate again.
+- **Keep, edit, or verify the earlier text:** Whenever the segment already had text before the failed run, that text stays usable directly beneath the **Generation failed** card. You can edit it, switch Variants, or click **Verify** to accept the kept text and clear the failure. (Saving an edit alone does not clear the failure banner; verifying or running a successful regeneration does.)
+- **While editing on newsletters, podcasts, and WhatsApp:** Opening the preserved text for editing hides **Try again** and **Change sources** so a new run cannot overwrite what you are typing. Save or click **Exit** to bring them back.
+- **Composed slide or post rewrites:** If a **Rewrite slide**, **Rewrite tile**, or **Rewrite post** run is declined or stops without an answer after 15 minutes, BeatSquares keeps the existing text and verification and shows a dismissible warning banner above the card (*This slide [or post] kept its text. …*) so you can adjust **Instruction** and try again.
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Regenerate** button appears on a segment | The segment is a locked fixed segment, a hand-written manual segment, an ungenerated segment, or a WhatsApp message (WhatsApp offers **Try again** only when generation fails). On X and Bluesky, posts already live on the platform do not offer **Regenerate**. | Edit manual segments directly, add content to empty segments, or check whether the item is already live or scheduled. |
+| **Regenerate** is greyed out on a newsletter or podcast overview segment | At least one content segment with text is still unverified, or a verification save is in progress. | Verify all content segments with text, then click **Regenerate** on the overview segment. |
+| **Regenerate** is greyed out on **Post text** / **Caption** (*Verify N more slide(s) first*, *Verify N more tile(s) first*, or *Waits until generating is done*) | **Post text** and **Caption** are written from verified slides or tiles, and at least one slide or tile is still generating or unverified. | Wait for any running slide/tile to finish and click **Save and verify** on all remaining slides or tiles, then click **Regenerate**. |
+| **Change article** is greyed out (*Waits until generating is done*, or a lock reason such as scheduled/live) | On a one-article carousel or thread, **Change article** waits while any slide or post is being written, and is disabled whenever the item cannot be deleted (for example, while scheduled, sending, or already live). | Wait for the running rewrite to finish (or stop it with **Keep current**), or cancel a schedule before changing the article. Live items cannot be replaced from here. |
+| No **Keep current** button appears beside **Generating…** | This is the segment's first generation and there is no earlier text to restore. | Wait for the run to complete or fail; you can also delete the segment if you do not need it. |
+| Error toast: *Couldn't stop the new version. Try again.* | Your click on **Keep current** could not reach the server, so the run may still be going. | Check your connection and click **Keep current** again, or reload the page to see whether the new text has already landed. |
+| **Publish**, **Proofread**, **Verify all segments**, **Generate post**, or **Schedule** shows *Waits until generating is done* | At least one segment, slide, post, or subject line is still generating. | Wait for generation to finish, or click the message/button to jump straight to the generating segment and stop it with **Keep current**. |
+| **Generation failed** — *This article does not fit here. Pick another article.*, *This article does not have enough points to fill the list. Pick another article.*, or *No text could be written from this article. Pick another article.* | The segment's generation rules declined the selected article because it lacked fit or material. | Click **Change sources** (or **Change article**) and select a different article. |
+| **Generation failed** — *The new text can't be shown in its template, and trying again will probably fail the same way. Contact support to have the template corrected.* | Text was written, but the segment's template cannot display it. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to have the template fixed. If earlier text appears underneath, you can still edit or verify that text. |
+| **Generation failed** after 15 minutes, with **Edit** / **Verify** / **Save and verify** briefly disabled (*Waits until generating is done*) | A run gave no answer for 15 minutes and BeatSquares gave it up. The server clears the timed-out claim within about a minute. | Click **Try again** immediately to start a fresh run, or wait up to a minute if you want to edit or verify the preserved earlier text instead. |
+| **Try again** on WhatsApp is greyed out (*This message is scheduled. Cancel the schedule to try again.*, *This message is being sent right now.*, or *This message has already been sent.*) | A WhatsApp message cannot be regenerated while scheduled, sending, or already sent. | For a scheduled message, click **Cancel schedule** first, then click **Try again**. Sent messages cannot be regenerated. |
+| Warning on WhatsApp after **Keep current**: *This message is no longer scheduled. To send it later, schedule it again.* | The message's earlier schedule was cancelled before regeneration; **Keep current** restores the message and verification, not the schedule. | Click **Schedule** to set a new send time, or **Publish** to send immediately. |
+| Warning above a composed slide or post: *This slide [or post] kept its text. It could not be rewritten from the article. Try a different instruction.* (or *Its rewrite stopped without an answer. Try again.* / *Its rewrite took too long. Try again.*) | A single-slide or single-post rewrite was declined, failed, or timed out; the existing text and verification were preserved. | Click **Regenerate**, adjust **Instruction** if the rewrite was declined, and click **Rewrite slide** / **Rewrite post** again. |
+| Error: *This segment was changed at the same moment. Check it and try again.* | Another person or open browser tab updated the same segment at the exact same moment you started a change or run. | Reload or review the latest version of the segment, then try regenerating or changing its article again. |
+| Notice on a new carousel or thread after **Change article**: *The new carousel [or thread] is open. The old one was kept: …* | Someone edited, verified, scheduled, or posted the previous item while the replacement was being built, so BeatSquares did not delete the previous item automatically. | Dismiss the notice once read, and delete the old item manually from the Square's list if you no longer need it. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Edit and publish a newsletter Issue" icon="newspaper" href="/core-features/edit-and-publish-a-newsletter-issue">
+    Compare variants, edit on the canvas, proofread, verify, and publish newsletters.
+  </Card>
+  <Card title="Creating Podcasts" icon="microphone" href="/core-features/creating-podcasts">
+    Build podcast segments, edit two-speaker dialogue, and generate episode metadata.
+  </Card>
+  <Card title="Create a LinkedIn post" icon="linkedin" href="/core-features/creating-linkedin-carousels">
+    Generate and edit carousel slides, write post text, verify, and build LinkedIn posts.
+  </Card>
+  <Card title="Create and post on X" icon="message" href="/core-features/create-and-post-on-x">
+    Build X posts and threads from an article, edit and verify each post, and publish or schedule.
+  </Card>
+</CardGroup>
