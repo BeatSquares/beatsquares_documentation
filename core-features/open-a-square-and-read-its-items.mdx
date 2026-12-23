@@ -1,0 +1,169 @@
+---
+title: "Open a Square and read its items"
+description: "Open any Square, read its day-grouped list of items and timestamps, understand every status badge and note, and tell Ready apart from Published across formats."
+rows: [D2]
+---
+
+Opening a Square takes you straight to the list of items produced in that Square — newsletter issues, podcast episodes, WhatsApp messages, LinkedIn or Instagram posts, or X and Bluesky threads. Each item appears as a card with its timestamps, its current status badge, any delivery note or failure reason, and an actions menu.
+
+Clicking any card opens the item in a slide-over panel without leaving the Square so you can review, edit, verify, build, or send it, then close the panel and return to the list.
+
+<Note>
+  Any **Editor** or **Admin** can open the Squares they have access to and read their item lists. If a Square has assigned owners, Editors who are not owners do not see that Square on their Dashboard and cannot open it.
+</Note>
+
+## Open a Square and read its list
+
+<Steps>
+  <Step title="Open a Square from the Dashboard">
+    On the **Dashboard**, click any Square card under **All Company Squares**, **Your Square**, **Shared with you**, or — for Admins — **Team Profiles**.
+
+    Before you even click in, each Square card summarizes two things about its items:
+
+    - **AI generation indicator** (when applicable): shows **N failed** in red if one or more items failed AI generation in the last 7 days, or **N generating** with a pulsing dot if none failed and at least one item is currently generating. The count tracks items (not individual segments) and excludes failed sends, because this indicator reports AI work only.
+    - **Publication date**: shows **Last published** followed by the date and time, or **Not published yet** when nothing in the Square has counted as published yet (podcast Squares stay **Not published yet** because podcasts do not report when an episode goes live).
+
+    <Frame>
+      <img src="/images/square-items/dashboard-square-cards.png" alt="The All Company Squares section on the Dashboard showing five Square cards with 1 generating on City Desk LinkedIn, 1 failed on Local Alerts and Morning Briefing, Last published timestamps, and Not published yet on City Desk Podcast and City Desk on X" width="704" />
+    </Frame>
+  </Step>
+  <Step title="Use the Square header to switch Squares or start a new item">
+    At the top of the Square page, the header gives you three controls:
+
+    - **Square switcher** (top left): shows the current Square's name. Open it to jump directly to any other Square you have access to, or select **Square overview** to return to the Dashboard.
+    - **Settings** (top right, when available): opens the Square's settings dialog. Every member sees **Settings** on newsletter and podcast Squares; the holder and co-owners see it on a Personal LinkedIn Square; and Admins see it on LinkedIn, X, and Bluesky Squares (for link tracking). WhatsApp and Instagram Squares do not show **Settings** to client accounts.
+    - **Create** button (top right): starts a new item in the Square's format — for example **Create Newsletter**, **Create Podcast**, **Create Message**, **Create Linkedin post**, or **Create X post**.
+
+    <Frame>
+      <img src="/images/square-items/square-header.png" alt="The Square header bar showing the Morning Briefing switcher dropdown on the left and the Settings and Create Newsletter buttons on the right" width="852" />
+    </Frame>
+
+    On a Personal LinkedIn Square, the LinkedIn connection card or status line appears directly below the header. When analytics is turned on for your organization and the Square's format, the Square's metrics strip and milestone card also appear above the item list (see [Read a Square's numbers](/core-features/read-square-analytics)).
+  </Step>
+  <Step title="Scan the day-grouped list and load older items">
+    Items are sorted newest first by creation time and grouped under date separators in your local time zone:
+
+    - **TODAY** and **YESTERDAY** for the current and previous calendar day.
+    - Day and month (for example **9 DECEMBER**) for earlier days in the same calendar year.
+    - The four-digit year (for example **2025**) for items from earlier years.
+
+    BeatSquares loads **10 items** at a time. When a Square has older items, click **Load More** at the bottom of the list to append the next 10 items.
+
+    When a Square has no items yet, the list shows an empty state (for example **No X posts**) with a **Create** button in the center of the card.
+
+    While any item in the list is **Generating**, BeatSquares refreshes the list automatically every 10 seconds so badges update without a manual reload.
+
+    <Frame>
+      <img src="/images/square-items/newsletter-statuses.png" alt="The TODAY section of Morning Briefing showing newsletter cards with New, Draft, Verified, Ready, Ready with Draft in Brevo, Scheduled, Sending, and Published status badges" width="852" />
+    </Frame>
+  </Step>
+  <Step title="Read each item card">
+    Each card in the list shows:
+
+    - **Thumbnail or status placeholder** (left): shows the first segment's thumbnail when one exists. While an item with no thumbnail is **Generating**, the thumbnail box shows a dashed outline with a single spinner (an existing thumbnail stays visible without adding a spinner). When an item with no thumbnail is **Failed**, the box shows a red warning triangle; otherwise it shows the Square's format icon.
+    - **Title** (and optional **From one article** chip on LinkedIn carousels built from a single article).
+    - **Timestamps** (in `DD.MM.YYYY HH:mm` local time):
+      - **Created at:** and **Last edited:** on every item.
+      - **Published:** inline plus a green **Sent:** line underneath once the item has been sent.
+      - On WhatsApp messages that have not been sent yet: an amber **Scheduled for:** line while a schedule is active, or a red **Schedule canceled** line if a schedule was canceled. (Scheduled newsletters and social posts show the **Scheduled** badge without a **Scheduled for:** line on the card.)
+    - **Status badge** (right) and optional **status note** directly underneath: **Draft in Brevo** or **Sent to Podigee** under **Ready**, or **Trying again** under **Scheduled** on a WhatsApp message waiting for a retry.
+    - **Failure line** (on **Failed** items, in red below the timestamps): explains whether AI generation failed or delivery failed. On WhatsApp cards whose generation failed, a **Try again** button appears directly below the card body so you can restart generation without opening the item.
+    - **Performance strip** (on **Published** items when analytics is enabled and measurements are available): headline channel figures plus **TTP** and **Edited**.
+    - **Actions menu** (`...`, top right corner of the card): opens **Delete**. When an item cannot be deleted (for example, once it has been sent, is currently sending, or has an episode on Podigee), **Delete** is greyed out and the reason is printed directly beneath it.
+
+    <Frame>
+      <img src="/images/square-items/whatsapp-schedule-and-retry.png" alt="Four WhatsApp message cards in Local Alerts showing Published with Sent timestamp, Scheduled with Trying again note and Scheduled for timestamp, Verified with Schedule canceled, and Failed with Generation failed and an inline Try again button" width="852" />
+    </Frame>
+  </Step>
+  <Step title="Click a card to open the item">
+    Click anywhere on a card (outside the `...` menu or an inline action button) to open the item in a slide-over panel while keeping your place in the Square's list.
+
+    Use **Minimize panel** or **Close panel** at the top of the panel to return to the full list.
+  </Step>
+</Steps>
+
+## Ready vs Published
+
+BeatSquares separates **building** an item from **delivering** it to an audience:
+
+- **Ready** means BeatSquares has finished building the item (or the thread is finished in the app), **and it has not reached its audience yet**.
+- **Published** means **BeatSquares knows the item reached its audience**.
+
+When a **Ready** item has already been handed over to an external service that has not reported it live yet, a note appears directly under the **Ready** badge:
+
+- **Draft in Brevo** on a newsletter pushed to Brevo as a draft.
+- **Sent to Podigee** on a podcast episode whose upload to Podigee completed.
+
+<Frame>
+  <img src="/images/square-items/podcast-ready-podigee.png" alt="City Desk Podcast showing Episode 42 marked Ready with Sent to Podigee under TODAY and Episode 41 marked Ready under YESTERDAY" width="852" />
+</Frame>
+
+### How Ready and Published work for each format
+
+| Format | Shows **Ready** when… | Shows **Published** when… |
+| --- | --- | --- |
+| **Newsletter** | You build the finished HTML (**Publish** in the editor) and it has not been sent yet. Shows **Draft in Brevo** underneath after you click **Push to Brevo**. | Brevo reports the campaign sent (whether sent from BeatSquares via **Post now** / **Schedule** or sent manually from Brevo). |
+| **Podcast** | BeatSquares finishes building the episode audio (**Publish** in the editor). Shows **Sent to Podigee** underneath once an upload to Podigee finishes. | **Never** — no external service reports when a podcast episode goes live to listeners, so built episodes stay **Ready**. |
+| **LinkedIn** | Slides or post assets are built (**Generate post**) and not yet posted to LinkedIn. | LinkedIn reports the post live. Stays **Published** even if you reopen it with **Back to editing** and build it again. |
+| **Instagram** | Tiles are built (**Generate post**) and not yet posted to Instagram. | Instagram reports the post live. Stays **Published** even if you reopen it with **Back to editing** and build it again. |
+| **X** and **Bluesky** | The thread is finished in the app and has not been posted yet. | The thread is posted to X or Bluesky. |
+| **WhatsApp** | **Never** — WhatsApp messages have no separate build step. | The message is sent to the WhatsApp channel or published to the Square's RSS feed. |
+
+## All item statuses
+
+Every item card displays one of nine status badges:
+
+| Badge | What it means |
+| --- | --- |
+| **New** | Created, with no generated or authored content yet. |
+| **Draft** | Has content to review or edit, and not every active segment is verified yet. |
+| **Generating** | AI is writing the item or one of its segments, or BeatSquares is building the finished output. The badge shows the word alone (no icon inside the badge); if the item has no thumbnail yet, the thumbnail box shows a dashed spinner. |
+| **Verified** | Every active segment is verified, and the item has not been built or scheduled yet. |
+| **Ready** | Built (or finished in the app) and waiting to be sent or distributed. May show **Draft in Brevo** or **Sent to Podigee** underneath. |
+| **Scheduled** | Queued to go out at a planned time. On WhatsApp, a **Trying again** note underneath means a temporary send failure occurred and BeatSquares is retrying automatically for up to an hour. |
+| **Sending** | Currently being handed to the delivery service or waiting for the platform to confirm publication. |
+| **Published** | Confirmed as delivered to its audience. |
+| **Failed** | Either AI generation/building failed, or delivery to the channel failed. Read the red line under the timestamps to see which happened. |
+
+<Frame>
+  <img src="/images/square-items/linkedin-generating-and-failed.png" alt="City Desk LinkedIn showing River Road cycle lanes as Generating with a dashed thumbnail spinner and From one article chip, Central library evening hours as Ready with From one article, Maritime museum centenary exhibition as Published with Sent timestamp, and Bus line 14 ridership grows by a third as Failed with LinkedIn didn't confirm this post" width="852" />
+</Frame>
+
+### Which status takes priority
+
+When more than one condition applies to an item, the badge follows this priority:
+
+1. **Delivery takes precedence over building and editing.** An item that is **Scheduled**, **Sending**, **Published**, or whose send **Failed** always shows its delivery badge — even if it is already built.
+2. **Generating takes precedence over Verified and Failed segments.** While you regenerate a verified or previously failed segment, the card reads **Generating**.
+3. **A built item keeps Ready or Published even if a segment failed**, except when a built LinkedIn, Instagram, X, or Bluesky item is actively regenerating (which shows **Generating**).
+4. **Canceling a schedule is not a failure.** On WhatsApp, canceling a schedule returns a verified message to **Verified** and shows **Schedule canceled** below the timestamps. On newsletters, X, and Bluesky, canceling a scheduled send returns the item to its pre-schedule state (**Ready** or **Verified**/**Draft**).
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Square not found** — *This square may have been deleted or you don't have access to it.* | The URL points to a Square that was removed or is not available to your account. | Click **Go to Squares** to return to the Dashboard and open an active Square. |
+| **You don't have access to this square** — *Your account is not permitted to open it. Ask an admin in your organization for access.* | Your role or Square ownership does not allow viewing this Square. | Click **Go to Squares**, or ask an Admin in your organization (or the Square's owner) to add you as an owner. |
+| **Your session has expired** — *Sign in again to open this square.* | Your login session is no longer valid. | Click **Sign in** to authenticate again. |
+| **Something went wrong loading this square** — *The problem is on our side, not with the square itself. Try again in a moment.* | A temporary backend error prevented the Square from loading. | Click **Retry**. If it continues failing, copy the **Request ID** shown on the screen and contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| **Could not reach the server** — *The request did not reach the server. Check your connection and try again.* | Your browser could not connect to BeatSquares. | Check your internet connection and click **Retry**. |
+| **Error** — *Oops, something went wrong loading media items.* | The Square opened, but its list of items could not be fetched. | Reload the page to fetch the list again. If it persists, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| A newsletter still reads **Ready** with **Draft in Brevo** after you sent it from Brevo | BeatSquares polls Brevo every 5 minutes for active sends and rotates through open drafts, so a campaign sent manually from Brevo can take up to about 30 minutes to switch to **Published**. Drafts sent more than 30 days after pushing, or while your Brevo account is disconnected, are no longer checked. | Wait up to 30 minutes and reload the Square. Confirm your organization's Brevo connection is active in Dashboard → **Settings** → **Brevo**. |
+| A podcast episode stays **Ready** (or **Ready** with **Sent to Podigee**) and never shows **Published** | Expected behavior — podcast hosting platforms do not send a live-publication signal back to BeatSquares. | Confirm the episode's release status directly in Podigee or your podcast host. |
+| A WhatsApp message shows **Scheduled** with **Trying again** underneath | WhatsApp could not be reached at the scheduled time, so BeatSquares is retrying automatically for up to 1 hour without displaying the temporary error on the card. | Check that the WhatsApp phone is online and connected. If delivery still cannot succeed after 1 hour, the badge switches to **Failed** with the reason so you can resend or reschedule. |
+| An item shows **Failed** with *Generation failed. Open it to try again.* (or *Generation failed.* on WhatsApp) | AI generation or building did not finish for at least one segment or the item build. | On WhatsApp, click **Try again** directly on the card. On all other formats, click the card to open the item and retry or edit the failed segment. |
+| A LinkedIn or Instagram card shows **Failed** with a message such as *LinkedIn didn't confirm this post* or *Instagram didn't accept this post* | Publishing to the social platform failed or could not be confirmed. | Click the card to open the post and follow the guidance in its failure banner (for example, check the platform first before reposting or marking it as posted). On a Personal LinkedIn Square whose connection broke, the Square's holder sees a **Reconnect** button on the card; colleagues see *Only [Name] can reconnect LinkedIn.* |
+| An item stays **Generating** for a long time | The list polls every 10 seconds while generating. If a run stops responding, BeatSquares marks it **Failed** automatically after 15 minutes for a segment, 20 minutes for a build, or 35 minutes for a full auto-generated newsletter. | Wait for the run to finish or time out, then open the item to retry if it turns **Failed**. |
+| **Delete** is greyed out in a card's `...` menu | Items that have already been sent, are currently sending or scheduled for a social platform, are being built, or have a Podigee episode cannot be deleted. | Read the explanation printed directly under **Delete** in the menu. For scheduled social posts, open the item and cancel or withdraw the schedule first (for example with **Back to editing**) before deleting. |
+| No **Settings** button appears in the Square header | Client accounts see **Settings** on newsletter and podcast Squares, on Personal LinkedIn Squares they hold or co-own, and (for Admins) on LinkedIn, X, and Bluesky Squares. | For settings on WhatsApp or Instagram Squares, or format settings not available to your role, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+
+## What's next
+
+- [Creating Squares](/core-features/creating-squares)
+- [Read a Square's numbers](/core-features/read-square-analytics)
+- [Edit and publish a newsletter Issue](/core-features/edit-and-publish-a-newsletter-issue)
+- [Schedule a WhatsApp message](/core-features/schedule-a-whatsapp-message)
+- [Post to LinkedIn](/core-features/post-to-linkedin)
+- [Post to Instagram](/core-features/post-to-instagram)
+- [Create and post on X](/core-features/create-and-post-on-x)
+- [Create and post on Bluesky](/core-features/create-and-post-on-bluesky)
