@@ -59,7 +59,8 @@
               {
                 "group": "Generating and editing",
                 "pages": [
-                  "core-features/regenerate-a-segment-or-change-its-article"
+                  "core-features/regenerate-a-segment-or-change-its-article",
+                  "core-features/choose-crop-and-credit-a-picture"
                 ]
               },
               {

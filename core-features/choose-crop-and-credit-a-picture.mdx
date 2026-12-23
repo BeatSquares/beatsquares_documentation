@@ -1,0 +1,236 @@
+---
+title: "Choose, crop, and credit a picture"
+description: "Choose or replace pictures from source articles, web links, or AI-generated images, crop and reframe pictures on newsletter and slide canvases, and manage picture credits across formats."
+rows: [G6]
+---
+
+You can choose, replace, crop, and credit pictures directly inside the editor for newsletters, LinkedIn slides, Instagram tiles, WhatsApp messages, and X or Bluesky posts. Every picture change, crop, and credit belongs to the single Media Item you are editing — it never modifies your Square's shared template or any other item built from the same template.
+
+### What happens when you change or crop a picture
+
+- **Replacing a picture** updates only that slot in the current Media Item (and across variants of a newsletter segment that share the same template). Any previous crop or automatic platform credit on that image is cleared automatically so a new picture never inherits the old one's framing or attribution.
+- **Cropping a picture** stores a zoom level and focal point for that frame without altering the original image file. Newsletter emails render the crop through CDN crop parameters on the image URL, while canvases, LinkedIn carousel PDFs, and Instagram tiles render it directly in layout. Clicking **Reset** restores the template's default framing.
+- **AI-generated pictures** carry the automatic credit `Bild mit KI unterstützt`. BeatSquares displays this credit automatically wherever your format shows picture credits, keeps the image provider's original bytes on WhatsApp, re-encodes the image for newsletter emails, and renders it into LinkedIn slides and Instagram tiles.
+- **Source image rights:** Whether a source article's photos can be inserted depends on that source's **Use this source's images** setting (switched off by default for new sources). An Admin manages this setting under **Settings** → **Sources**; changes apply to new generations only.
+
+<Note>
+  Any **Editor** or **Admin** who can edit a Square's items can choose, replace, crop, and credit pictures, as long as the item is not locked by sending, scheduling, or live publication.
+</Note>
+
+## Choose or replace a picture on a newsletter canvas
+
+On canvas-enabled newsletters, you can replace an existing template image, delete it, or insert a new image block between sections.
+
+<Steps>
+  <Step title="Open the segment for editing and click the image">
+    Open your newsletter Issue from the Square's list, hover over the segment you want to edit, and click **Edit**.
+
+    Click the picture on the canvas to select it. A blue dashed border appears around the image along with a floating toolbar offering **Replace image**, **Crop image**, and **Delete image** (and a link control if the image is wrapped in a link).
+
+    <Frame>
+      <img src="/images/pictures/newsletter-image-bar.png" alt="A newsletter canvas segment in edit mode with the photo selected, showing the floating toolbar with Replace image, Crop image, and Delete image buttons and the linked caption and credit below the photo" width="598" />
+    </Frame>
+  </Step>
+  <Step title="Click Replace image and pick a source tab">
+    Click **Replace image** to open the **Image library** dialog (*Choose the image for this segment*).
+
+    - **Segment:** Shown when the segment's source content carries photos, and selected automatically whenever at least one photo is available to use. Click any photo tile to insert it immediately.
+    - **AI Generate:** Shown when opened from a segment. Displays the segment's AI-generated images marked `Bild mit KI unterstützt` (see [Use an AI picture](#use-an-ai-picture)).
+    - **URL:** Paste an `http://` or `https://` web link in **Image URL** (*Add an image by link*). Wait a moment for the live preview to confirm the image loads, then click **Add image**.
+
+    <Frame>
+      <img src="/images/pictures/image-library-segment.png" alt="The Image library dialog open on the Segment tab showing two selectable photos from the source article with captions and plus badges" width="960" />
+    </Frame>
+
+    If a source's **Use this source's images** setting is turned off, its photos still appear on the **Segment** tab — greyed out and disabled with *Image rights not cleared for this source* — so you can see why they are unavailable and choose another source instead. When all source photos are withheld, the dialog opens on **AI Generate** automatically.
+
+    <Frame>
+      <img src="/images/pictures/image-library-withheld.png" alt="The Segment tab in the Image library dialog displaying a greyed-out disabled photo with the label Image rights not cleared for this source" width="960" />
+    </Frame>
+  </Step>
+  <Step title="Check linked captions and credits, then save">
+    When your template links caption and credit blocks to the image:
+
+    - Picking a photo from **Segment** fills both the caption and the credit from the source article automatically.
+    - Picking an image from **AI Generate** fills the credit with `Bild mit KI unterstützt` (without adding an extra `© ` prefix, even on templates that put `© ` before editorial credits) and clears the caption so an old caption is not left behind.
+    - Picking a link from **URL** clears both fields into editable `Caption` and `Credit` placeholders so you can click either line on the canvas and type your own text.
+
+    Click **Save segment** at the top right of the segment to keep your changes, or **Discard changes** to revert.
+  </Step>
+</Steps>
+
+### Insert or delete an image on a newsletter canvas
+
+- **Insert a new image block:** In edit mode, hover between two blocks until **Add a block here** (`+`) appears, click it, and choose **Image**. Click **Choose image** to pick a picture in the **Image library**, optionally type or edit **Credit** (*Optional*; pre-filled when the picked picture carries a credit), and click **Insert**.
+- **Delete an image:** Click the image on the canvas, click **Delete image** (the trash icon), and confirm **Delete**. On templates with linked captions or credits, BeatSquares confirms what goes with the picture — for example, *Remove this image and its caption and credit? Discard undoes it until you save.* — and removes the linked lines together with the image so no stray credit is left behind.
+
+## Choose or replace a picture on LinkedIn slides and Instagram tiles
+
+In the guided editor for LinkedIn and Instagram, selecting an image opens the compact **Image** toolbar with **Change image**, **Crop image**, and (when supported by your slide template) **Text legibility**.
+
+<Steps>
+  <Step title="Select the image on the slide or tile">
+    Open your LinkedIn or Instagram item on the **Edit** tab and select the slide or tile you want to update.
+
+    Click the photo on the canvas to raise the **Image** toolbar. If a background photo sits behind text and clicking selects the text instead, open **More slide actions** (`…`) on LinkedIn — or **More tile actions** (`…`) on Instagram — in the footer and choose **Select background image**.
+  </Step>
+  <Step title="Open Change image and pick a picture">
+    Click **Change image** to open the **Change image** popover (*Images from the source article*).
+
+    <Frame>
+      <img src="/images/pictures/linkedin-change-image.png" alt="The Change image popover on a LinkedIn slide showing source article photo thumbnails alongside Generate with AI, Search Pexels, and More options buttons" width="320" />
+    </Frame>
+
+    - Click any source article thumbnail to apply it immediately (photos from sources whose rights are not cleared appear greyed out as *Image rights not cleared for this source*).
+    - Click **Generate with AI** to open the **Image library** directly on the **AI Generate** tab.
+    - Click **More options** to open the full **Image library** dialog (for example, to paste an image link on the **URL** tab).
+  </Step>
+  <Step title="Adjust text legibility behind overlaid text (optional)">
+    When your template allows an image overlay, click **Text legibility** on the **Image** toolbar and drag the **Darken photo behind the text** slider between `0 %` and `60 %` (in `5 %` steps) so white or light headlines remain easy to read over bright photos. Setting it to `0 %` removes the darkening veil.
+  </Step>
+  <Step title="Save and verify">
+    Click **Save and verify** in the slide footer to save your image, framing, and legibility changes (or **Undo all changes** to revert unsaved edits).
+  </Step>
+</Steps>
+
+## Choose or remove a picture on WhatsApp, X, and Bluesky
+
+### WhatsApp messages
+
+<Steps>
+  <Step title="Open the message for editing and click Manage image">
+    Open your drafted WhatsApp message and click **Edit**. Click the **Image** button (**Manage image**) in the toolbar above the message bubble to open the **Message image** dialog (*Choose the image sent with this message*).
+  </Step>
+  <Step title="Choose a replacement picture or remove the current one">
+    - Click a tile on the **AI Generate** tab, or open the **URL** tab, paste an image address in **Image URL**, and click **Add image**. The dialog closes and the preview updates immediately.
+    - To send the message as text only, click **Remove image** at the bottom left of the **Message image** dialog.
+  </Step>
+  <Step title="Check the character count and click Save">
+    If the chosen picture carries an automatic credit (such as `Bild mit KI unterstützt`), BeatSquares shows it beneath your text inside the bubble and includes it in the character count against WhatsApp's 4,096-character limit. Click **Save** when finished.
+  </Step>
+</Steps>
+
+### X and Bluesky posts
+
+On X and Bluesky threads, click **Add image** beneath the open post card to open **Images · post N/M**. Unlike single-slot pickers, the dialog stays open between picks, numbers each selected image in order, and closes when you click **Done**. Click a numbered tile again to take it off the post.
+
+- **X:** Up to **4 images** (`JPEG`, `PNG`, or `WEBP`) or **1 GIF** (up to 1280 × 1080 px and 5 MB) per post, never both on the same post. See [Create and post an X post or thread](/core-features/create-and-post-on-x).
+- **Bluesky:** Up to **4 static images** (`JPEG`, `PNG`, or `WEBP`, no GIFs) on **post 1** only, with optional alt text up to 2,000 characters per image (pre-filled from source article captions when picked from **Segment**). See [Create and post a Bluesky post or thread](/core-features/create-and-post-on-bluesky).
+
+## Crop a picture
+
+You can zoom and reposition any editable picture inside its fixed frame on a newsletter canvas, LinkedIn slide, or Instagram tile.
+
+<Steps>
+  <Step title="Open crop mode">
+    Click the image on the canvas and click **Crop image** on its floating toolbar — or double-click the image directly on the canvas.
+
+    Everything outside the image frame dims, the segment or slide save buttons pause with *Finish cropping first*, and the floating **Crop** toolbar opens with **Zoom**, **Reset**, **Cancel**, and **Done**.
+
+    <Frame>
+      <img src="/images/pictures/newsletter-crop-mode.png" alt="A newsletter canvas image in crop mode showing the dimmed area outside the frame, the floating Crop toolbar with Zoom slider, disabled Reset, Cancel, and Done buttons, and Finish cropping first beside the paused segment buttons" width="598" />
+    </Frame>
+
+    On LinkedIn slides and Instagram tiles, crop mode also overlays a rule-of-thirds grid and a *Drag to reposition* guide over the frame.
+
+    <Frame>
+      <img src="/images/pictures/slide-crop-mode.png" alt="A LinkedIn slide in crop mode showing the rule-of-thirds grid and Drag to reposition badge over the photo" width="646" />
+    </Frame>
+  </Step>
+  <Step title="Zoom and reposition the image">
+    - **Zoom:** Drag the **Zoom** slider (between `1×` and `3×`), or pinch-zoom on a trackpad (`Ctrl` + scroll wheel). If you zoom far enough that the visible crop has fewer source pixels than the frame outputs, the toolbar warns *Low resolution: this crop will look soft*.
+    - **Reposition:** Drag the picture inside the frame to move it, or use the arrow keys to nudge it (`Shift` + arrow key moves in larger steps). The crop never leaves any part of the frame empty.
+  </Step>
+  <Step title="Apply, cancel, or reset the crop">
+    - Click **Done** (press `Enter`, or click outside the frame) to apply the crop to your draft.
+    - Click **Cancel** (or press `Escape`) to discard changes from this crop session without changing the previous framing.
+    - Click **Reset** (enabled whenever a crop is already stored on that picture) to remove the crop and return to the template's default framing.
+  </Step>
+  <Step title="Save your segment or slide">
+    Click **Save segment** on a newsletter — or **Save and verify** on a LinkedIn slide or Instagram tile — to store the crop. Replacing the image later resets its crop automatically.
+  </Step>
+</Steps>
+
+## Use an AI picture
+
+Whenever you open the **Image library** (or **Message image**) from a segment, the **AI Generate** tab lists the AI-generated images available for that segment.
+
+<Steps>
+  <Step title="Open the AI Generate tab">
+    Open the picker from your newsletter image (**Replace image**), LinkedIn/Instagram image (**Change image** → **Generate with AI**), or WhatsApp message (**Edit** → **Manage image**), and select the **AI Generate** tab.
+
+    A note beneath **New image subject** tells you which visual style applies automatically: either your organization's configured Square style (*The visual style is set per client and applied automatically — you only choose the subject.*) or BeatSquares' default style (*A neutral editorial default style is applied automatically — you only choose the subject.*).
+
+    <Frame>
+      <img src="/images/pictures/image-library-ai.png" alt="The AI Generate tab in the Image library dialog showing the New image subject field, Generate button, automatic style note, and AI-generated image tiles with Bild mit KI unterstützt badges, Edit feedback fields, and Show full prompt links" width="960" />
+    </Frame>
+  </Step>
+  <Step title="Inspect the generation prompt (optional)">
+    Each AI image card displays the `Bild mit KI unterstützt` badge in its top-left corner and a **Show full prompt** link underneath. Click **Show full prompt** to read the full prompt used to render that image; press `Escape` or click outside the popover to close it without closing the **Image library**.
+  </Step>
+  <Step title="Click an AI image tile to use it">
+    Click the image tile (or its `+` badge) to place it into your segment, slide, tile, or message. The picker closes and BeatSquares applies the picture together with its `Bild mit KI unterstützt` credit automatically.
+
+    Save the segment, slide, or message to persist the picture and its credit.
+  </Step>
+</Steps>
+
+## How picture credits work across formats
+
+BeatSquares applies automatic credits to AI-generated images (`Bild mit KI unterstützt`) and stock photos (`Foto: <photographer> / Pexels`, or `Foto: Pexels` when no photographer is named). Uploaded files, pasted web links, and an article's own photos do not add an automatic platform credit.
+
+- **Newsletter canvas:**
+  - Templates with a linked credit block fill it automatically when you pick a photo from **Segment** or **AI Generate**, and clear it when you swap to a picture with no credit or delete the image.
+  - On templates that put a prefix such as `© ` before editorial credits, complete credit labels (`Bild mit KI unterstützt` or `Foto: … / Pexels`) appear without an extra `© ` prefix, and empty credit fields leave no stray `©`.
+  - Click directly on any linked caption or credit line on the canvas to edit its wording by hand.
+  - When inserting a new image block (`+` → **Image**), the **Credit** field is optional and pre-filled whenever the chosen image carries a credit.
+- **LinkedIn slides and Instagram tiles:**
+  - Choosing an AI picture automatically draws `Bild mit KI unterstützt` in white on a dark backdrop in the bottom-right corner of the slide or tile across the canvas preview, exported carousel PDF, and rendered tiles.
+  - Replacing the image with an article photo or web link drops that automatic credit immediately.
+
+  <Frame>
+    <img src="/images/pictures/slide-ai-credit.png" alt="A LinkedIn cover slide displaying an AI-generated photo behind white headline text with the automatic Bild mit KI unterstützt credit on a dark pill in the bottom-right corner" width="646" />
+  </Frame>
+
+- **WhatsApp messages:**
+  - Choosing an AI picture displays `Bild mit KI unterstützt` beneath your message inside the preview bubble and sends it as the caption's last line after a blank line.
+  - Because the credit goes out in the caption, it counts toward WhatsApp's 4,096-character limit (checked when you **Save**, **Verify**, **Schedule**, or **Publish**). Removing or replacing the picture drops the credit line and frees those characters.
+
+  <Frame>
+    <img src="/images/pictures/whatsapp-ai-credit.png" alt="A WhatsApp message preview bubble showing the attached AI photo, message text, Bild mit KI unterstützt credit line underneath, and the character count 186/4096" width="480" />
+  </Frame>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| A photo on the **Segment** tab (or in **Change image**) is greyed out and reads *Image rights not cleared for this source* | The Data Source's **Use this source's images** switch is off, so its pictures cannot be inserted. | Choose a picture from another tab (such as **AI Generate** or **URL**), or ask an Admin to verify rights and switch on **Use this source's images** under **Settings** → **Sources** (applies to new generations). |
+| **Segment** tab does not appear in the **Image library** | The segment has no source content carrying images (for example, an overview, static, or manual segment). | Pick a picture from **AI Generate** or **URL** instead. |
+| **Crop image** is greyed out: *This template shows the whole image, so it can't be cropped.* | The slide or tile template uses full-image fit (`Contain`) so nothing is clipped to crop. | Leave the framing as authored, or choose a picture whose natural aspect ratio matches the slot. |
+| **Crop image** is greyed out: *Change the image first.* or *Replace the image first.* | The image slot is currently empty (for example, after deleting the picture). | Choose a picture with **Change image** or **Replace image** before cropping. |
+| **Crop image** is greyed out: *Images repeated in a list can't be cropped.* | The image sits inside a repeating template loop, which does not support per-instance crops. | Replace the image or edit its source item rather than cropping it on the canvas. |
+| **Crop image** is greyed out: *This image could not be loaded, so it can't be cropped.* or *This image is too small to crop.* | The image URL failed to load in your browser, or the image is smaller than 16 × 16 px. | Check that the image address loads in your browser or replace it with a larger picture. |
+| **Save segment**, **Discard changes**, **Exit**, **Save and verify**, or **Undo all changes** is disabled with *Finish cropping first* | Crop mode is still open on an image. | Click **Done** (or **Cancel**) in the **Crop** toolbar, then save or exit. |
+| Amber notice in the **Crop** toolbar: *Low resolution: this crop will look soft* | The zoomed crop covers fewer source pixels than the output frame's width, so the rendered image will upscale. | Zoom out slightly on the **Zoom** slider or replace the image with a higher-resolution picture. |
+| **Reset** is greyed out in the **Crop** toolbar | No saved crop exists on this picture yet. | Click **Cancel** to discard unsaved framing adjustments from the current session. |
+| **URL** tab says *That link didn’t load an image. Check the address.* or **Add image** stays disabled | The pasted address is not a valid `http://` or `https://` URL, or the server did not return a loadable image. | Check that the URL starts with `https://` and points directly to an image file rather than a web page. |
+| **Text legibility** does not appear on a slide or tile's **Image** toolbar | The slide template locks overlay controls for that image block. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) if your template needs an adjustable photo overlay. |
+| **AI Generate** shows *No AI images yet. Enter a subject and generate one.* | No AI images have been generated for this segment yet. | Pick a picture from **Segment** or **URL**, or enter a subject when AI image generation is available. |
+| WhatsApp **Save**, **Verify**, **Schedule**, or **Publish** blocks because the message is over the character limit | The message text plus the blank line and automatic picture credit exceeds WhatsApp's 4,096-character limit. | Shorten the message text slightly or replace/remove the credited picture, then click **Save**. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Edit and publish a newsletter Issue" icon="newspaper" href="/core-features/edit-and-publish-a-newsletter-issue">
+    Compare variants, edit text and images on the canvas, proofread, verify, and publish newsletters.
+  </Card>
+  <Card title="Create a LinkedIn post" icon="linkedin" href="/core-features/creating-linkedin-carousels">
+    Edit carousel slides and post text, tag people or companies, verify, and build LinkedIn posts.
+  </Card>
+  <Card title="Schedule a WhatsApp message" icon="clock" href="/core-features/schedule-a-whatsapp-message">
+    Verify, schedule, reschedule, or publish WhatsApp messages to your connected channel.
+  </Card>
+  <Card title="Add a source" icon="rss" href="/core-features/add-a-source">
+    Configure Data Sources and control the Use this source's images rights setting.
+  </Card>
+</CardGroup>
