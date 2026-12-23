@@ -11,6 +11,20 @@ rss: true
 ## Recent Updates
 
 <Update label="December 23, 2026" description="Released December 23, 2026">
+{/* release:1f91fda08dbb */}
+
+**Bug Fixes & Stability**
+
+- **Clearer Brevo connection checks**: Saving or testing a Brevo key during a Brevo outage now says Brevo is not reachable, and a good key is no longer marked as broken.
+- **No double newsletter sends on unclear answers**: When Brevo's answer to Send now or Schedule cannot be read, the send is treated as unconfirmed so the newsletter is not sent a second time.
+- **Late-confirmed social posts drop their old schedule**: A LinkedIn or Instagram post sent with Send now after being scheduled no longer keeps the cancelled schedule when the send is confirmed late.
+- **Blank social posts are caught**: A LinkedIn or Instagram post whose text is only spaces or line breaks is now refused.
+- **One podcast build per Publish**: Clicking Publish or Try again twice at the same moment on a podcast starts only one build.
+- **New podcast audio is always announced**: The webhook notice for new audio is sent even when the notice about the previous audio failed or was still being delivered.
+
+</Update>
+
+<Update label="December 23, 2026" description="Released December 23, 2026">
 {/* release:b944803ae712 */}
 
 **Improvements**
