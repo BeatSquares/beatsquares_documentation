@@ -57,6 +57,12 @@
                 ]
               },
               {
+                "group": "Generating and editing",
+                "pages": [
+                  "core-features/regenerate-a-segment-or-change-its-article"
+                ]
+              },
+              {
                 "group": "Podcast",
                 "pages": [
                   "core-features/creating-podcasts",
