@@ -11,6 +11,19 @@ rss: true
 ## Recent Updates
 
 <Update label="December 23, 2026" description="Released December 23, 2026">
+{/* release:53f988c370db */}
+
+**Bug Fixes & Stability**
+
+- **Failed CleverPush sends are reported**: Posting a newsletter whose last CleverPush send failed now says so and sends nothing, the newsletter shows Failed right away, and posting it again sends it.
+- **Working keys stay connected**: Test connection no longer marks a working CleverPush or Brevo key as broken when the service is down, over its rate limit or behind a firewall page.
+- **Clear messages when Brevo is unreachable**: The sender check and the contact lists say Brevo can't be reached instead of failing, and a test email whose answer was lost asks you to check the inbox before sending it again.
+- **One build per Publish**: Two Publish clicks at the same moment no longer start two builds of a newsletter, a LinkedIn post or an Instagram post.
+- **Approval names the right person**: When two people publish at the same moment, the approval names the person whose publish went through.
+
+</Update>
+
+<Update label="December 23, 2026" description="Released December 23, 2026">
 {/* release:1f91fda08dbb */}
 
 **Bug Fixes & Stability**
