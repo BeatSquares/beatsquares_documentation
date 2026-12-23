@@ -1,0 +1,105 @@
+---
+title: "Set manual styles for a newsletter"
+description: "Configure custom CSS rules and reusable HTML custom buttons for content editors add or format by hand in a newsletter Square."
+rows: [N11]
+---
+
+Manual styles control how content that an editor adds or formats by hand looks in a newsletter Square. In the Square's **Manual Styles** settings tab, you can set per-element CSS rules (inline CSS and CSS classes) for headings, paragraphs, quotes, lists, links, images, code, and tables, and create reusable **Custom Buttons** that insert pre-styled HTML blocks into newsletter segments.
+
+These settings apply across the Square as soon as you save them. They govern what editors add or format by hand, while the overall layout and structure of your newsletter continue to come from the Square's template.
+
+<Note>
+  Any Editor or Admin can configure **Manual Styles** on a newsletter Square. Only newsletter Squares include the **Manual Styles** tab.
+</Note>
+
+## How manual styles and custom buttons apply
+
+- **Canvas newsletters**:
+  - Newly added blocks (inserted through **+** / **Add a block here**) use your Square's matching **Manual Styles** rule when there is no neighbouring block of the same type to inherit styling from.
+  - Inline links added in canvas text pick up the **Link** rule (both CSS classes and inline CSS) right away and in the rendered email.
+  - Inline CSS properties are filtered to email-safe CSS when rendered on the canvas and in email; properties outside that vocabulary are ignored on render.
+  - Usable **Custom Buttons** appear below the built-in block types under **Custom** in the **+** (**Add a block here**) insert menu.
+- **Rich-text newsletter segments**:
+  - Formatted elements (such as paragraphs, headings, quotes, lists, links, images, code, and tables) carry the configured CSS classes and inline CSS styles when rendered.
+  - **Custom Buttons** appear in the **Custom** dropdown on the editor toolbar.
+
+## Configure manual styles and custom buttons
+
+<Steps>
+  <Step title="Open the Square's Manual Styles tab">
+    On the Dashboard, open your newsletter Square and click **Settings** in the top bar.
+
+    In the **Settings** dialog, click the **Manual Styles** tab (the **T** icon in the top tab bar).
+
+    <Frame>
+      <img src="/images/newsletter-manual-styles/manual-styles-tab.png" alt="The Settings dialog open on the Manual Styles tab showing empty Manual Styles and Custom Buttons sections and a disabled Save Changes button" width="864" />
+    </Frame>
+  </Step>
+  <Step title="Add or edit style rules">
+    Under **Manual Styles**, click **Add Style** to add a rule row.
+
+    1. Choose the element type from the dropdown on the left. You can configure up to 20 element types, each once: **Heading 1** through **Heading 6**, **Normal / Paragraph**, **Quote / Blockquote**, **Bullet List**, **Ordered List**, **List Item**, **Code Block**, **Inline Code**, **Link**, **Horizontal Rule**, **Image**, **Table**, **Table Row**, **Table Cell**, and **Table Header**.
+    2. Enter an inline CSS string in the top text box (for example `border-left: 3px solid #16325b; padding-left: 14px;`), space-separated CSS class names defined in your newsletter template's stylesheet in the bottom text box (for example `editorial-quote`), or both.
+    3. Repeat with **Add Style** for each element type you want to style. To delete a rule, click the trash icon on the right of its row.
+
+    <Frame>
+      <img src="/images/newsletter-manual-styles/configured-styles.png" alt="The Manual Styles section with configured Quote / Blockquote and Link rows showing inline CSS styles, CSS classes, remove buttons, and Add Style" width="814" />
+    </Frame>
+
+    A style row needs at least an inline CSS value or a CSS class name to be saved; rows left completely empty are not saved.
+  </Step>
+  <Step title="Add custom buttons (optional)">
+    Under **Custom Buttons**, you can define reusable HTML blocks such as call-to-action buttons, dividers, or callout boxes.
+
+    - **Custom Button Icon (optional)**: Click **Upload Icon** and choose an image file. A small preview appears beside the button with an **×** button to remove it. Without an uploaded icon, the rich-text editor toolbar shows **C** (*No icon (will show "C")*) and the canvas insert menu shows the **Custom** heading without an icon.
+    - **Add a button**: Click **Add Button**. Enter a name in **Button label** and paste the HTML snippet into the HTML box below it. Both a label and HTML content are required for a button to be saved. Click the trash icon next to a button's label to remove it.
+
+    <Frame>
+      <img src="/images/newsletter-manual-styles/custom-buttons.png" alt="The Custom Buttons section showing Custom Button Icon with Upload Icon, a Support local reporting custom button with an Editable block badge and its HTML snippet, and Add Button" width="814" />
+    </Frame>
+
+    As soon as you type or paste HTML — before you save — BeatSquares checks how the button will behave on the newsletter canvas and displays a status badge next to the label. Hover over a warning or error badge to read the full explanation:
+
+    | Status badge | What it means on the canvas | Shown in the canvas **+** menu? |
+    | --- | --- | --- |
+    | **Editable block** | Converts into structured blocks whose text editors can edit after inserting. | Yes, under **Custom** |
+    | **Renders as-is** | Renders verbatim as designed, but editors cannot edit the text inside it after inserting. | Yes, under **Custom** |
+    | **Some styles dropped** | Inserts on the canvas, but drops CSS properties outside the email-safe vocabulary. Hover over the badge to see which properties were dropped. | Yes, under **Custom** |
+    | **Not usable on canvas** | The HTML contains only inline elements (such as a bare `<span>`), which cannot be inserted as a standalone canvas block. Wrap the markup in a block-level element (such as `<div>`, `<p>`, or `<table>`) to use it on the canvas. | No |
+    | **Refused on insert** | The HTML contains markup the canvas rejects (for example executable code, disallowed links, or unclosed template syntax). Hover over the badge to see the exact reason and fix the HTML. | No |
+  </Step>
+  <Step title="Save your changes">
+    Click **Save Changes** in the bottom right of the dialog.
+
+    A confirmation message reads *Editor styles saved successfully*, and **Save Changes** returns to greyed out.
+  </Step>
+</Steps>
+
+<Note>
+  If you switch to another settings tab or close **Settings** while you have unsaved edits, BeatSquares asks **Discard unsaved changes?** — click **Cancel** to stay and click **Save Changes**, or **Discard** to drop your edits.
+</Note>
+
+## Use your saved styles and custom buttons
+
+Once saved, open any draft newsletter Issue in the Square and click a segment to edit it:
+
+- On a canvas newsletter segment, hover between two blocks and click **+** (**Add a block here**). Your usable custom buttons appear below the built-in block types under **Custom**, and newly inserted built-in blocks and inline links use the rules you configured under **Manual Styles**.
+- On a rich-text newsletter segment, format text with the editor toolbar to apply your configured styles, or open the **Custom** toolbar dropdown to insert one of your custom buttons.
+
+<Frame>
+  <img src="/images/newsletter-manual-styles/canvas-insert-custom.png" alt="The canvas Add a block here menu listing built-in block types above a separator and the Custom group containing Support local reporting" width="192" />
+</Frame>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Save Changes** is greyed out | Nothing on the **Manual Styles** tab has changed since you opened it or last saved, or a newly added style row has both its inline CSS and CSS classes fields left empty. | Enter inline CSS or CSS classes in a style row, edit an existing rule, or update your custom buttons before saving. |
+| **Add Style** is greyed out | All 20 available element types have already been added, or the form is currently saving. | Edit an existing style row instead of adding a new one, or remove a row you no longer need. |
+| A custom button shows **Not usable on canvas** and does not appear in the canvas **+** menu | Its HTML consists only of inline elements (such as `<span>` or `<b>`), which cannot stand alone as a canvas block. | Wrap the HTML in a block-level element such as `<div>`, `<p>`, or `<table>` until the badge changes to **Editable block** or **Renders as-is**, then click **Save Changes**. |
+| A custom button shows **Refused on insert** and does not appear in the canvas **+** menu | Its HTML contains markup that cannot be inserted into a segment (such as executable markup or disallowed link protocols). | Hover over **Refused on insert** to read the reason, clean up the HTML, and click **Save Changes**. |
+| A custom button shows **Some styles dropped** | One or more CSS properties or units in the button's HTML are outside the email-safe CSS vocabulary (for example `rem` font sizes instead of `px`). | Hover over **Some styles dropped** to see which properties were dropped, replace them with email-safe CSS if needed, and click **Save Changes**. |
+| An element you styled does not look changed in a canvas segment | Newly added blocks inherit styling from a neighbouring block of the same type first, and **Manual Styles** applies when no same-type neighbour sets a style. Inline CSS properties outside the email-safe vocabulary are also dropped on render. | Check that your inline CSS uses email-safe properties and units (such as `px` and hex colors), and verify that any CSS classes you entered exist in your newsletter template's stylesheet. |
+| *Square was modified by someone else. Reload the square and reapply your changes.* | A colleague saved changes to this Square while your **Settings** dialog was open. | Reload the page, reopen **Settings** → **Manual Styles**, and reapply your changes so your colleague's update is not overwritten. |
+| *Failed to save editor styles* | The save request failed on the server or could not reach BeatSquares. | Check your connection and click **Save Changes** again. If the error continues, contact support at [support@beatsquares.com](mailto:support@beatsquares.com). |
+| No **Manual Styles** tab appears in **Settings** | The Square is not a newsletter Square. | Open a Square whose format is Newsletter; manual styles are only available for newsletters. |
