@@ -67,7 +67,8 @@
                   "core-features/manage-team-members",
                   "core-features/choose-organization-quotation-marks",
                   "core-features/add-or-remove-cdn-skip-hosts",
-                  "core-features/view-organization-ai-processing-policy"
+                  "core-features/view-organization-ai-processing-policy",
+                  "core-features/read-organization-audit-log"
                 ]
               },
               {
