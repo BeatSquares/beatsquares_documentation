@@ -11,6 +11,18 @@ rss: true
 ## Recent Updates
 
 <Update label="December 24, 2026" description="Released December 24, 2026">
+{/* release:063522845e96 */}
+
+**Bug Fixes & Stability**
+
+- **No queued post without its profile**: When a scheduled LinkedIn post cannot be cancelled, disconnecting the LinkedIn profile is refused with a reason instead of leaving the post queued.
+- **A missing post no longer locks its item**: A scheduled LinkedIn or Instagram post that the posting service no longer has counts as cancelled when it is gone well before its time, and reads "not confirmed" with a prompt to check the account once its time has come.
+- **No double posts from Back to editing**: Back to editing and a post going out at the same moment can no longer both go through, so an item is not posted twice or sent in its old version.
+- **No double posts from Publish now**: A Publish now that only partly went out no longer asks you to re-schedule, which would have posted it twice.
+
+</Update>
+
+<Update label="December 24, 2026" description="Released December 24, 2026">
 {/* release:cb61ec730c1e */}
 
 **Improvements**
