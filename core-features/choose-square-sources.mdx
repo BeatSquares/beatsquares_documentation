@@ -1,0 +1,102 @@
+---
+title: "Choose which sources a Square reads"
+description: "Attach or remove your organization's content sources on a newsletter or podcast Square, and filter any source by facet values from the Sources tab."
+rows: [D9a]
+---
+
+You can choose which of your organization's content sources feed a newsletter or podcast Square — and optionally narrow any source to specific facet values — on the **Sources** tab in Square **Settings**.
+
+### What happens after you save
+
+- **Content pickers and future curation update immediately**: When editors open the content picker (**Add item to ...** or **Regenerate**) or when BeatSquares curates a new issue or episode, the Square draws only from its selected sources and matching facet values. If a Blueprint or one of its segments narrows further to a subset of those sources, both filters apply together.
+- **Existing drafts stay unchanged**: Already-created drafts and generated segments keep the source items they were built from until an editor replaces or regenerates them.
+- **Sub-squares keep their own sources**: Each newsletter or podcast Sub-Square has its own **Sources** tab, independent of its parent Square.
+- **Leaving no sources checked (`0 sources selected`)**: Saving with no sources selected lets the Square's content picker and curation runs read across all of your organization's sources (while automatic pushed triggers do not run on a Square with no bound sources).
+
+<Note>
+  Only **Admin** accounts see the **Sources** tab in Square **Settings**. **Editors** do not see the **Sources** tab — ask an **Admin** in your organization to update a Square's sources. (If a Square has owners assigned, Editors who are not owners cannot open the Square; see [Choose who owns a Square](/core-features/choose-square-owners).)
+
+  To change which sources a **LinkedIn**, **WhatsApp**, **Instagram Tiles**, **X**, or **Bluesky** Square reads, contact [support@beatsquares.com](mailto:support@beatsquares.com).
+</Note>
+
+## Before you start
+
+- Sign in with an **Admin** account.
+- Make sure the sources you want to attach exist under Dashboard → **Settings** → **Sources** (see [Add a source](/core-features/add-a-source)). If you want to filter a source by custom attributes (such as a district, desk, or author), add those **Facet filters** on the source there first.
+
+## Choose and filter a Square's sources
+
+<Steps>
+  <Step title="Open the Square's Sources tab">
+    On the Dashboard, open your newsletter or podcast Square and click **Settings** in the top bar.
+
+    In the **Settings** dialog, click the **Sources** tab (the third tab, with the RSS icon).
+
+    Under **Sources** (*Choose which of your organization's sources feed this Square. Filter a source if you only want part of it.*), BeatSquares lists every active and deactivated content source in your organization alphabetically, each with its source type badge (such as **RSS feed**, **Sitemap**, or **Listing page**). Deactivated sources appear with greyed-out names and a **Deactivated** badge, and their checkboxes stay clickable so you can unbind them if needed.
+  </Step>
+  <Step title="Check or uncheck sources">
+    Tick the checkbox beside each source that should feed this Square, or untick a checked source to detach it.
+
+    As you change selections, the footer count updates (for example, `2 sources selected, 1 filtered` or `0 sources selected`) and **Save** becomes active. If you untick a filtered source by mistake, ticking it again before leaving the tab restores its facet selections.
+
+    <Frame>
+      <img src="/images/square-sources/sources-tab-list.png" alt="The Settings dialog open on the Sources tab showing Archived Bulletin marked Deactivated, City Wire checked, Events Calendar unchecked, Harbor Chronicle checked with collapsed filter summary District: North Pier, Old Town +1 · Desk: Housing and Filter button, Regional Reporters unchecked, 2 sources selected, 1 filtered, and the enabled Save button" width="738" />
+    </Frame>
+  </Step>
+  <Step title="Filter a source by facet values (optional)">
+    Any checked source that defines at least one facet with values displays a one-line summary (starting at **Everything**) and a **Filter** button on the right. Sources without facets — or whose facets have no values yet — show no **Filter** button and feed all of their items when checked.
+
+    Click **Filter** on a checked source to expand its facet panel. The one-line summary hides and an explanation box states what the Square will receive:
+
+    - With no values ticked: *You get everything from this source, including values added later.*
+    - With values ticked: *You get items where [Facet 1] is [Value A], [Value B] or [Value C] and [Facet 2] is [Value D]. Items without a value there are left out.*
+
+    Tick the values you want under each facet (values are listed alphabetically):
+
+    - **Within one facet (OR)**: Items matching *any* ticked value are included.
+    - **Across multiple facets (AND)**: Items must match at least one ticked value in *every* facet where you ticked values.
+    - **Items without a value**: Items that carry no answer for a ticked facet are excluded.
+    - **Unticked facets**: Leaving every value unticked constrains nothing, including new values added to that facet later.
+
+    <Frame>
+      <img src="/images/square-sources/sources-filter-expanded.png" alt="The expanded Harbor Chronicle source row showing the sentence You get items where District is North Pier, Old Town or Waterfront and Desk is Housing. Items without a value there are left out., District with Clear and North Pier, Old Town, and Waterfront checked, and Desk with Clear and Housing checked" width="688" />
+    </Frame>
+
+    - **Clear a facet**: Click **Clear** beside a facet's heading to untick all of its values at once.
+    - **Search a long facet**: When a facet has more than 30 values, a **Search \<Facet\>** field appears above its checkboxes. Type any part of a value name — search ignores case and accents (for example, typing `muller` finds `Maren Müller`). Any values you already ticked remain ticked while hidden by the search and still appear in the summary sentence above.
+
+    <Frame>
+      <img src="/images/square-sources/sources-facet-search.png" alt="The expanded Regional Reporters source row with Amina Patel already selected in the sentence above, muller entered in Search Author, and Maren Müller shown as the matching checkbox below" width="688" />
+    </Frame>
+
+    Click **Filter** again to collapse the panel and check the one-line summary (the first two ticked values per facet plus `+N` for any additional values, joined by `·` across facets, or **Everything** when nothing is ticked).
+  </Step>
+  <Step title="Click Save">
+    Nothing is stored until you save. Click **Save** in the bottom right of the **Sources** tab before switching tabs or closing **Settings**.
+
+    A confirmation message reads *Sources updated.* and **Save** turns greyed out again. Click **Close** (**X**) in the top right to leave **Settings**.
+  </Step>
+</Steps>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Sources** tab appears inside Square **Settings** | You are signed in as an **Editor**; only **Admin** accounts can manage a Square's sources. | Ask an **Admin** in your organization to update the Square's sources, or to update your role under Dashboard → **Settings** → **Users**. |
+| No **Settings** button appears on your Square | Only newsletter and podcast Squares open **Settings** for your team to manage sources. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to change sources on other Square formats. |
+| *No sources available. Add one in organization Settings → Sources first.* | Your organization has no content sources yet. | Close Square **Settings**, add at least one source under Dashboard → **Settings** → **Sources** (see [Add a source](/core-features/add-a-source)), then reopen the Square's **Sources** tab. |
+| **Save** is greyed out | Your selections and facet filters match what is currently saved, or a save is already in progress. | Check or uncheck a source, or change at least one facet value, before clicking **Save**. |
+| No **Filter** button appears beside a source | The source is unchecked, has no facet filters configured, or its facet filters have no values yet. | Check the source's checkbox first. If no **Filter** button appears, add facet filters with values under Dashboard → **Settings** → **Sources** (see [Add a source](/core-features/add-a-source)). |
+| *No value matches “\<text\>”.* inside an expanded facet | No value in that facet contains the search text you entered. | Check the spelling or clear the **Search \<Facet\>** field to view all values again. |
+| Warning banner **This square receives no content** (*Every source bound to this square is deactivated, so none of them import anything. Bind an active source, or reactivate these in organization Settings → Sources.*) | Every source checked on this Square is marked **Deactivated**, so none of them are importing new items. | Check at least one active source on this tab and click **Save**, or reactivate the source(s) under Dashboard → **Settings** → **Sources**. |
+| *"[Blueprint]" names source "[Source]", which the Square does not bind. Bind it on the Sources tab or remove it from the Blueprint.* (or *"[Segment]" of "[Blueprint]" names source "[Source]", which the Square does not bind. Bind it on the Sources tab or remove it from the slot.*) | You unchecked a source that one of this Square's Blueprints or segments specifically relies on. Nothing was saved. | Re-check that source to keep it bound and save your other changes — or contact [support@beatsquares.com](mailto:support@beatsquares.com) naming the Square, Blueprint, and source so our team can remove it from the Blueprint or segment first. |
+| *Square was modified concurrently; reload and try again* | Someone else saved changes to this Square while your **Sources** tab was open. | Reload the page, reopen **Settings** → **Sources**, and reapply your changes. |
+| *Failed to load sources* (*Please close and reopen settings to retry.*) or *Failed to update sources.* | Loading or saving the Square's sources failed temporarily. | Close and reopen **Settings** → **Sources**, or click **Save** again. |
+
+## What's next
+
+- [Add a source](/core-features/add-a-source)
+- [Pick content for a segment](/core-features/pick-content-for-a-segment)
+- [Rename a Square and change general settings](/core-features/rename-a-square-and-change-general-settings)
+- [Choose who owns a Square](/core-features/choose-square-owners)
+- [Creating Squares](/core-features/creating-squares)
