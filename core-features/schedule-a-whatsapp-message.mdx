@@ -9,7 +9,7 @@ You can send a WhatsApp message to your Square's audience right away with **Publ
 - When you **Publish** a message, BeatSquares sends it to your Square's WhatsApp channel immediately. In the Square's list it reads **Sending** while BeatSquares waits for WhatsApp to confirm delivery, then **Published** with the send time. On a Square set up as an RSS feed, it publishes to the feed immediately and reads **Published**.
 - When you **Schedule** a message, it waits in the Square's list marked **Scheduled**, with the send time under its title. BeatSquares checks for due messages every 5 minutes, so a scheduled message normally goes out within 5 minutes of its scheduled time. While a message is scheduled, it is locked against edits so its text stays as scheduled until sending starts or you cancel the schedule — you can still change the time, cancel the schedule, publish it early, verify it as-is, or delete it.
 
-Both **Publish** and **Schedule** verify the message automatically: a published or scheduled message counts as signed off, so you do not need to click **Verify** first. If **Schedule** is refused (for example, because no connected WhatsApp phone can post to the channel), the message is not saved or verified. Once a message has been sent, it opens read-only and cannot be published or scheduled a second time.
+Both **Publish** and **Schedule** verify the message shown on the card automatically — including on a variant showing marked facts — so a published or scheduled message counts as signed off without clicking **Verify** first. **Schedule** stores the text, its verification, and the send time together in one step: if scheduling is refused (for example, because a colleague saved newer text or no connected WhatsApp phone can post to the channel), nothing is saved or verified, and any earlier schedule stays as it was. Once a message has been sent, it opens read-only and cannot be published or scheduled a second time.
 
 <Note>
   A WhatsApp channel Square needs a connected WhatsApp account (a phone that is an owner or admin of the channel) and a channel, which our team connects for you. The **Schedule Message** dialog shows which **Channel** and **Account** the message goes to. A Square set up to publish as an RSS feed does not need a WhatsApp connection. If a Square has owners, only its owners can publish or schedule its messages, though any Editor can cancel a scheduled message.
@@ -23,7 +23,9 @@ Both **Publish** and **Schedule** verify the message automatically: a published 
 
     To start a new one, click **Create Message**, pick an article in **Select content** and click **Create post**. To write it yourself, click the arrow next to **Create Message** and choose **Write from scratch**.
   </Step>
-  <Step title="Finish editing">
+  <Step title="Choose your variant and finish editing">
+    Select the variant you want to send — including an unedited variant showing marked facts. **Publish** sends the text shown on the card.
+
     If you are still editing the text, click **Save** (the disk icon) or **Exit** (the **X** icon). While you edit, **Publish** and **Schedule** stay greyed out.
   </Step>
   <Step title="Click Publish">
@@ -31,6 +33,7 @@ Both **Publish** and **Schedule** verify the message automatically: a published 
 
     - If the message is not scheduled, BeatSquares sends it immediately.
     - If the message is already scheduled, BeatSquares asks *Publish now?* to confirm that you want to cancel the existing schedule. Click **Publish now** (or **Publish to RSS feed** on an RSS feed Square) to send immediately, or **Cancel** to keep the schedule.
+    - If a colleague saved newer text on the same message or variant after you opened the page — or saved and verified another text right as you clicked **Publish** — BeatSquares refuses to send and reloads the newer text so you can check it first (see [When a colleague saves newer text while your page is open](#when-a-colleague-saves-newer-text-while-your-page-is-open)).
 
     <Frame>
       ![The Publish now? confirmation dialog shown when publishing an already scheduled WhatsApp message](/images/whatsapp-schedule/publish-now-confirm.png)
@@ -52,8 +55,8 @@ Both **Publish** and **Schedule** verify the message automatically: a published 
 ## Schedule a message
 
 <Steps>
-  <Step title="Open the message and finish editing">
-    Open your WhatsApp Square and click the message in the list. If you are still editing the text, click **Save** (the disk icon) first. While you edit, **Schedule** stays greyed out.
+  <Step title="Open the message, choose your variant, and finish editing">
+    Open your WhatsApp Square and click the message in the list. Select the variant you want to send (including an unedited variant showing marked facts) — **Schedule** uses the text shown on the card. If you are still editing the text, click **Save** (the disk icon) first. While you edit, **Schedule** stays greyed out.
   </Step>
   <Step title="Open the Schedule dialog">
     Click **Schedule** in the bar at the bottom. The **Schedule Message** dialog opens. On a WhatsApp channel Square, **WhatsApp Settings** shows the **Channel** and **Account** the message goes to.
@@ -68,7 +71,7 @@ Both **Publish** and **Schedule** verify the message automatically: a published 
   <Step title="Schedule it">
     Click **Schedule Message**. A message confirms *Message scheduled successfully*. In the Square's list the message is marked **Scheduled** and shows *Scheduled for:* with the date and time; BeatSquares checks for due messages every 5 minutes, so it normally goes out within 5 minutes after the time you picked. In the editor, the message is now locked against edits until sending finishes or you cancel the schedule, with a notice showing its scheduled time and a **Cancel schedule** button in the bottom bar.
 
-    If scheduling is refused (for example, because the WhatsApp phone disconnected while the dialog was open), BeatSquares shows the reason and leaves the message as it was — nothing is saved or verified.
+    **Schedule Message** stores the text, its verification, and the schedule together in a single step. If scheduling is refused (for example, because a colleague saved newer text or the WhatsApp phone disconnected while the dialog was open), BeatSquares shows the reason and stores nothing — the message's text, verification, and any earlier schedule stay as they were.
 
     <Frame>
       ![The Square's list with two messages marked Scheduled](/images/whatsapp-schedule/list-scheduled.png)
@@ -79,6 +82,18 @@ Both **Publish** and **Schedule** verify the message automatically: a published 
 <Note>
   To schedule the same message on other WhatsApp Squares in your organization at the same time, see [Cross-post a WhatsApp message](/core-features/cross-post-a-whatsapp-message).
 </Note>
+
+## When a colleague saves newer text while your page is open
+
+BeatSquares publishes and schedules only the text (or poll) you actually saw on screen:
+
+- **Out-of-date page on Publish or Schedule:** If a colleague saved newer text on the same message or variant — or updated a poll, including switching between **Single choice** and **Multiple choice** — after you opened the page, clicking **Publish**, **Schedule Message**, or **Update Schedule** is refused with a warning: *A newer text was saved after you opened this page, so yours was not saved, verified or sent. Check the new text, then try again.* Nothing is saved, verified, scheduled, or sent. BeatSquares reloads your colleague's newer text onto the card so you can review it first, then click **Publish** or **Schedule** again once you agree with it. (Edits a colleague saved on a *different* variant do not stop you from publishing or scheduling the variant shown on your card.)
+- **Newer text saved and verified right as you publish:** Even if a colleague saves and verifies another text in the brief moment between **Publish** saving your version and handing it to WhatsApp (or the RSS feed), BeatSquares refuses the send with the same warning and reloads the newer text so nothing goes out unseen.
+- **Copy your text after a failed Save:** If an earlier **Save** failed (for example, because your connection dropped) so your typed text stayed on the card unsaved, and **Publish** or **Schedule** is then refused because a colleague saved newer text, your unsaved text leaves the card so your colleague's newer text can load. The warning stays open until you close it or copy your text, and includes a **Copy your text** button. Click **Copy your text** to copy your unsaved wording to your clipboard (*Your text was copied.*) so you can combine it with your colleague's version. (On a WhatsApp poll, the card always displays the stored poll rather than unsaved text, so **Copy your text** does not appear. If **Publish** or **Schedule** is refused for another reason, such as a disconnected WhatsApp phone, your unsaved typed text stays on the card.)
+
+<Frame>
+  <img src="/images/whatsapp-schedule/newer-text-refusal-copy.png" alt="Orange warning notification reading A newer text was saved after you opened this page, so yours was not saved, verified or sent. Check the new text, then try again. with a Copy your text button and close icon" width="356" />
+</Frame>
 
 ## Change the time, edit, or cancel a schedule
 
@@ -100,7 +115,7 @@ On a Square with owners, **Cancel schedule** in the bottom bar stays available t
 
 ### Change the send time
 
-Open the scheduled message and click **Schedule** in the bottom bar. The dialog opens as **Update Schedule**. Pick a new date and time (at least 5 minutes from now), click **Submit**, and click **Update Schedule**.
+Open the scheduled message and click **Schedule** in the bottom bar. The dialog opens as **Update Schedule**. Pick a new date and time (at least 5 minutes from now), click **Submit**, and click **Update Schedule**. If updating the schedule is refused (for example, because the WhatsApp phone disconnected while the dialog was open), nothing changes and the earlier schedule stays in place.
 
 If you move or cancel a schedule right before its scheduled time (before sending starts), your change holds and the message waits for its new time — going out at the next 5-minute check after that time.
 
@@ -173,7 +188,9 @@ If the message did not go out, open it and click **Publish** to send it now (con
 | The bottom bar shows *Waits until generating is done* | BeatSquares is still generating the message text. | Wait for generation to finish, or click **Keep current** if you are regenerating and want to keep the previous text. |
 | **Publish** and **Schedule** are greyed out, *Only the owners of this Square can publish its media items* | This Square has owners and your account is not one of them. | Ask an Admin or an owner of the Square to add you as an owner, or ask an owner to publish or schedule it. If a message is already scheduled, you can still stop it with **Cancel schedule** in the bottom bar. |
 | *WhatsApp channel or session not found. Publishing is disabled.* or *There is an issue with the WhatsApp integration, this feature is not available for now. Please try again later.* in the bottom bar | The Square's WhatsApp connection is missing, disconnected, or temporarily unreachable, so nothing can be sent or scheduled. | Reload in a moment; if the message stays, contact us so we can reconnect the WhatsApp account or channel. |
-| Error when scheduling: *No connected WhatsApp phone is an owner or admin of this channel, so the message can't be scheduled.* or *This Square has no WhatsApp channel, so the message can't be scheduled.* | The Square has no channel configured, or no connected WhatsApp account has owner or admin rights on that channel (for example, the phone disconnected while you had the editor open). Because the schedule was refused, the message was not saved or verified. | Contact us to reconnect a WhatsApp account with owner or admin rights or configure the Square's channel, then schedule the message again. |
+| Warning when publishing or scheduling: *A newer text was saved after you opened this page, so yours was not saved, verified or sent. Check the new text, then try again.* (or *This segment changed while you were saving it. Reload the page and try again.*) | A colleague saved newer text (or poll changes) on the same message or variant after you opened the page, saved while your request was being processed, or saved and verified another text right as **Publish** was about to send. Nothing was saved, verified, scheduled, or sent, and BeatSquares reloaded the newer text onto the card. | Review the reloaded text on the card and click **Publish** or **Schedule** again when you agree with it. If your own unsaved text left the card after an earlier failed **Save**, click **Copy your text** on the warning first to copy your wording to the clipboard. |
+| Error after clicking **Copy your text**: *Nothing was copied — the clipboard was refused.* | Your browser blocked clipboard access. The warning stays open so your unsaved text is not lost. | Allow clipboard access for BeatSquares in your browser and click **Copy your text** again. |
+| Error when scheduling: *No connected WhatsApp phone is an owner or admin of this channel, so the message can't be scheduled.* or *This Square has no WhatsApp channel, so the message can't be scheduled.* | The Square has no channel configured, or no connected WhatsApp account has owner or admin rights on that channel (for example, the phone disconnected while you had the editor open). Because the schedule was refused, nothing was saved or verified and any earlier schedule stays as it was. | Contact us to reconnect a WhatsApp account with owner or admin rights or configure the Square's channel, then schedule the message again. |
 | Error when publishing: *WhatsApp did not take the message, so nothing was posted*, *WhatsApp did not accept the message, so nothing was posted*, or *WhatsApp did not confirm the message, so it may have been posted. Check the channel before you send it again.* | Clicking **Publish** could not hand the message to WhatsApp or did not receive confirmation back. The message is also marked **Failed** in the Square's list with the same reason. | If the message asks you to check the channel, verify that it did not already appear on your WhatsApp channel before sending again. Otherwise, once any connection issue is resolved, click **Publish** or **Schedule** to try again. |
 | Error when publishing or scheduling: *This segment was changed at the same moment. Check it and try again.* or *Sending this post failed just now. Read the reason before you send it again.* | Another Editor changed the message or took its verification back, or a send attempt just failed while you were publishing or scheduling it. | Review the updated message (and check the failure reason and channel if a send just failed), then click **Publish** or **Schedule** again. |
 | **Schedule Message** or **Update Schedule** stays greyed out after you picked a time | The time is less than 5 minutes from now. | Pick a date and time at least 5 minutes in the future and click **Submit**. |
