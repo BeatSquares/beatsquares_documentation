@@ -1,0 +1,107 @@
+---
+title: "Enter manual revenue and a milestone target for a newsletter Square"
+description: "Record monthly revenue for a newsletter Square without Brevo e-commerce tracking and set a custom subscriber milestone target under Square Settings → Analytics."
+rows: [AN3a]
+---
+
+When a newsletter Square does not track e-commerce revenue through Brevo, an **Admin** can enter the Square's monthly revenue by hand in the Square's **Settings** → **Analytics** tab. On the same tab, you can also replace BeatSquares' automatic subscriber milestone ladder with a custom **Milestone target** for that newsletter Square.
+
+Saving takes effect immediately — without reloading the page — on the newsletter Square's top strip (**Revenue (month)**), its milestone card (**Next milestone**), the Dashboard's organization-wide **Revenue** pillar (*This month*), and the Square card hover milestone bar on the Dashboard.
+
+<Note>
+  Only **Admin** accounts see the **Analytics** tab inside a newsletter Square's **Settings** dialog. Before using this tab, an Admin must switch analytics on for the organization and leave **Newsletter** unchecked under **Hide for specific formats** in **Organization Settings** → **Analytics** (see [Switch analytics on or off for your organization](/core-features/switch-analytics-on-or-off)).
+
+  Manual revenue and milestone targets in Square **Settings** are available to client Admins on **newsletter Squares** only. To set manual revenue or a custom milestone target for a WhatsApp Square or another format, contact [support@beatsquares.com](mailto:support@beatsquares.com).
+</Note>
+
+## Enter manual revenue and a milestone target
+
+<Steps>
+  <Step title="Open the newsletter Square's Analytics tab">
+    On the **Dashboard**, open your newsletter Square and click **Settings** in the top right to open the **Settings** dialog.
+
+    In the tab bar at the top of the dialog, click the **Analytics** tab (the bar-chart icon).
+
+    When nothing has been entered yet for the current month and no custom target is set, **Revenue (monthly)** displays the placeholder *€ / month*, **Milestone target** displays *Auto (round-number ladder)*, and **Save Changes** is disabled.
+
+    <Frame>
+      <img src="/images/newsletter-analytics-settings/analytics-tab-empty.png" alt="The Square Settings dialog open on the Analytics tab showing empty Revenue (monthly) and Milestone target fields and a disabled Save Changes button" width="864" />
+    </Frame>
+  </Step>
+  <Step title="Enter this month's manual revenue (optional)">
+    In **Revenue (monthly)**, enter the euro amount earned by this newsletter Square for the current calendar month (zero or any positive number, whole or decimal).
+
+    - Manual revenue is stored per calendar month (UTC). Changing this field updates only the current month's figure; earlier months remain stored as history.
+    - Entering `0` stores `€0` and displays `€0` on screen. Leaving the field blank clears manual revenue so BeatSquares displays an em-dash (**—**) instead of `€0`.
+    - Decimal amounts are stored as entered and displayed rounded to the nearest whole euro on the Square strip (and in compact form, such as `€1.3K`, on the Dashboard **Revenue** pillar).
+
+    If your newsletter Square already has positive attributed revenue from Brevo e-commerce in the current calendar month, **Revenue (monthly)** is greyed out with *Managed by Brevo*. BeatSquares uses Brevo's attributed revenue automatically and never adds a manual amount on top of it. You can still edit **Milestone target** on that Square.
+
+    <Frame>
+      <img src="/images/newsletter-analytics-settings/brevo-managed-revenue.png" alt="The Analytics tab on a newsletter Square whose monthly revenue is managed by Brevo, showing Revenue (monthly) greyed out with Managed by Brevo while Milestone target remains editable" width="814" />
+    </Frame>
+  </Step>
+  <Step title="Set a custom subscriber milestone target (optional)">
+    In **Milestone target**, enter a positive whole number of subscribers to replace BeatSquares' built-in round-number ladder (100, 250, 500, 1,000, 2,500, 5,000, 10,000, 25,000, 50,000, 100,000, 250,000, 500,000, 1,000,000).
+
+    - Any whole number greater than your current subscriber count replaces the next ladder rung — whether your custom target is above or below that rung.
+    - BeatSquares immediately recalculates the remaining subscriber count, the **ETA**, and the pace badge (**Within reach** under 14 days, **On track** for 14 to 59 days, **Slow** for 60 to 364 days, or **Stalled** at 365 days or more, or when growth is flat, shrinking, or has no daily baseline yet).
+    - If you enter a target that is at or below your Square's current subscriber count, the Square has already passed that goal and BeatSquares hides the milestone card until you raise or clear the target.
+    - Leave **Milestone target** blank to use the built-in ladder automatically.
+  </Step>
+  <Step title="Save your changes">
+    Once you change either field, **Save Changes** in the bottom right of the dialog becomes active.
+
+    <Frame>
+      <img src="/images/newsletter-analytics-settings/analytics-tab-filled.png" alt="The Square Settings dialog on the Analytics tab with 1250 entered in Revenue (monthly), 7500 entered in Milestone target, and Save Changes enabled" width="864" />
+    </Frame>
+
+    Click **Save Changes**. BeatSquares confirms *Analytics settings saved.*, turns **Save Changes** greyed out again, and updates your analytics immediately. Click **Close** (**X**) in the top right when you are finished.
+
+    - **Square top strip**: **Revenue (month)** displays the saved amount rounded to whole euros (or **—** when cleared).
+
+    <Frame>
+      <img src="/images/newsletter-analytics-settings/square-revenue-strip.png" alt="The newsletter Square top strip showing Posts (week), Avg. Time to Publish, Avg AI-Edit Rate, Drafts in Progress, and Revenue (month) updated to €1,250" width="1018" />
+    </Frame>
+
+    - **Milestone card**: the circular progress ring displays your custom **Next milestone**, the updated percentage, remaining subscribers, **ETA**, and pace badge.
+
+    <Frame>
+      <img src="/images/newsletter-analytics-settings/square-milestone-donut.png" alt="The newsletter Square milestone card showing 56% progress toward a custom target of 7,500 Subscribers with a Slow pace badge, 3,300 Subscribers to go, ETA ~94d, and today's new subscribers" width="812" />
+    </Frame>
+
+    - **Dashboard**: the **Revenue** pillar (*This month*) includes this Square's monthly revenue in the organization total, and hovering over the Square card shows the updated **Milestone** target and completion percentage.
+    - **Audit log**: each saved change is recorded in **Organization Settings** → **Audit log** as **Changed Square** with details naming `manual revenue`, `milestone target`, or both.
+  </Step>
+  <Step title="Update or clear your values later (optional)">
+    Reopen **Settings** → **Analytics** on the newsletter Square at any time to adjust either number:
+
+    - **Change an amount or target**: replace the number and click **Save Changes**. You can update either field without changing the other.
+    - **Remove this month's manual revenue**: delete everything in **Revenue (monthly)** so the field is empty and click **Save Changes**. **Revenue (month)** reverts to **—** (rather than `€0`) and the Square stops contributing to the Dashboard **Revenue** pillar.
+    - **Return to the built-in milestone ladder**: delete everything in **Milestone target** so the field is empty and click **Save Changes**. The milestone card reverts to the next stop on BeatSquares' round-number ladder.
+
+    If you switch to another tab or close **Settings** before clicking **Save Changes**, BeatSquares asks **Discard unsaved changes?** (*You have unsaved changes. Discarding will lose them.*) — click **Cancel** to stay and save your edits, or **Discard** to drop them.
+  </Step>
+</Steps>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Analytics** tab appears in the newsletter Square's **Settings** dialog | You are signed in as an **Editor**. Only **Admin** accounts can view and edit a Square's **Analytics** settings. | Ask an **Admin** in your organization to enter the revenue or milestone target. |
+| No **Settings** button appears on your Square | Only newsletter and podcast Squares open Square **Settings** for every member; WhatsApp and other formats do not expose Square **Analytics** settings to client accounts. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to configure manual revenue or a milestone target for a non-newsletter Square. |
+| **Revenue (monthly)** is greyed out and shows *Managed by Brevo* | Brevo e-commerce has already attributed positive revenue to this newsletter Square in the current calendar month. Brevo revenue always takes precedence and is never combined with a manual figure. | Leave **Revenue (monthly)** managed by Brevo. You can still enter or clear **Milestone target** and click **Save Changes**. |
+| **Save Changes** is greyed out | Neither field has changed since you opened the **Analytics** tab or last saved, or a save is currently in progress. | Edit **Revenue (monthly)** or **Milestone target** before clicking **Save Changes**. |
+| *milestone_target: Input should be greater than 0* | You entered `0` or a negative number in **Milestone target**. | Enter a whole number greater than `0`, or clear the field to revert to the built-in ladder, then click **Save Changes**. |
+| *milestone_target: Input should be a valid integer, got a number with a fractional part* | You entered a decimal number in **Milestone target**. | Enter a whole number (with no decimal point) and click **Save Changes**. |
+| *revenue_amount: Input should be greater than or equal to 0* | You entered a negative number in **Revenue (monthly)**. | Enter `0` or a positive amount, or clear the field so it is empty, then click **Save Changes**. |
+| The milestone card disappears after saving a **Milestone target** | Your custom target is less than or equal to the Square's current subscriber count, or the Square has no current subscriber measurement within the last 8 days. | Reopen **Settings** → **Analytics** and enter a target higher than your current subscriber count, or clear **Milestone target** to return to the built-in ladder. |
+| **Revenue (month)** shows `€0` instead of **—** | `0` is saved in **Revenue (monthly)** (which BeatSquares treats as a real `€0` entry). | Reopen **Settings** → **Analytics**, delete `0` so **Revenue (monthly)** is completely blank, and click **Save Changes**. |
+| **Discard unsaved changes?** (*You have unsaved changes. Discarding will lose them.*) | You clicked another settings tab or **Close** (**X**) before saving your edits. | Click **Cancel** to return to the **Analytics** tab and click **Save Changes**, or **Discard** to drop your edits. |
+| **Failed to load analytics settings** (*Try refreshing the page.*) | BeatSquares could not load the Square's analytics settings. | Refresh the page and reopen **Settings** → **Analytics**. If the alert persists, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| *Failed to save analytics settings.* | The save request failed temporarily. Your edits stay in the fields unsaved. | Click **Save Changes** again. If saving keeps failing, refresh the page or contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+
+## What's next
+
+- [Read a Square's numbers](/core-features/read-square-analytics)
+- [Switch analytics on or off for your organization](/core-features/switch-analytics-on-or-off)
