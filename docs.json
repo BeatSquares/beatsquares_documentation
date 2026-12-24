@@ -53,7 +53,8 @@
                 "group": "Sources",
                 "pages": [
                   "core-features/add-a-source",
-                  "core-features/change-a-source"
+                  "core-features/change-a-source",
+                  "core-features/allow-or-withhold-a-sources-images"
                 ]
               },
               {

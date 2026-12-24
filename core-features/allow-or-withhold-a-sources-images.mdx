@@ -1,0 +1,146 @@
+---
+title: "Allow or withhold a source's images"
+description: "Control whether BeatSquares may use pictures that arrive with a content source's articles, events, press releases, web pages, or social posts."
+rows: [SR4]
+---
+
+Every content source under **Organization Settings** → **Sources** has a **Use this source's images** switch. It controls whether pictures that arrive with that source's items may be used in generated content and inserted from the image picker's **Segment** tab.
+
+Every new source starts with **Use this source's images** switched **off**. Switch it **on** only when your organization has cleared the rights to use pictures from that source.
+
+### What happens when you change this setting
+
+- **Changes apply to new generations only.** Existing drafts keep whatever pictures they already hold — switching **Use this source's images** **off** does not remove photos from drafts you already created, and switching it **on** does not add photos to drafts already generated. Creating a new Media Item or regenerating a segment reads the source's current setting. (An **Overview** segment copies its sibling slides' stored snapshots, so regenerate or edit a sibling segment before regenerating its Overview if you want a previously generated picture removed.)
+- **Every attached picture is covered across all formats.** The switch governs all pictures attached to items from that source — across articles, events, press releases, web pages, and social media posts, including articles added by hand under that source — in newsletters, LinkedIn, Instagram, WhatsApp, X, Bluesky, and automated curation. While it is **off**, neither the pictures nor their captions or credits reach new generations. While it is **on**, any picture that arrives without a photographer credit automatically takes the source's default publisher credit if our team configured one (an existing photographer credit is never overwritten).
+- **Image pickers reflect your change immediately.** Opening **Image library** (or **Change image** on slides and tiles) on a segment immediately shows whether that source's photos on the **Segment** tab are withheld or available to insert.
+- **Changes are recorded in the Audit log.** Saving an update to **Use this source's images** adds an entry under **Organization Settings** → **Audit log**.
+
+### What this setting does not cover
+
+Pictures that did not arrive with a source's content are unaffected by **Use this source's images**:
+
+- Pictures an editor inserts manually from **AI Generate**, **Pexels**, **Upload**, **URL**, or **Library**.
+- A source's own static event picture (configured by our team) and pictures suggested for a Poll.
+- Automatic Pexels photo suggestions on LinkedIn slides and WhatsApp messages (when enabled on a Square by our team; an article's own photo still takes priority whenever its source allows it).
+
+Items with **no source**, or whose **source was deleted**, always have their pictures withheld because nobody can clear or change their rights anymore (a deleted source's static event picture still shows on its events).
+
+<Note>
+  Only **Admin** accounts see **Settings** on the Dashboard and can change **Use this source's images** on a content source.
+</Note>
+
+## Change image permission on an existing source
+
+You can turn **Use this source's images** on or off for any existing source in your organization, whether its status is **Active** or **Deactivated**.
+
+<Steps>
+  <Step title="Open Organization Settings → Sources">
+    On the Dashboard, click **Settings** in the top bar, then click the **Sources** tab.
+  </Step>
+  <Step title="Expand the source you want to update">
+    Under **Content Sources**, click the source row to expand its settings form. Only one source stays open at a time.
+  </Step>
+  <Step title="Toggle Use this source's images">
+    Scroll to **Use this source's images** directly below **Schedule** and read its note: *Switch this on only when the rights to this source's images are cleared. A change applies to new generations only: drafts keep the images they already have.*
+
+    - Switch **Use this source's images** **on** to let new generations and editors use pictures from this source.
+    - Switch **Use this source's images** **off** to withhold this source's pictures from future generations and prevent editors from inserting them from the **Segment** tab.
+
+    <Frame>
+      <img src="/images/source-image-permission/sources-switch-off.png" alt="Organization Settings open on the Sources tab with an expanded RSS feed source showing Use this source's images switched off below Schedule, its rights and new-generations helper text, and the Save button" width="1296" />
+    </Frame>
+  </Step>
+  <Step title="Save the source">
+    Click **Save** at the bottom right of the expanded source form.
+
+    A confirmation message reads *Source updated successfully.* and the updated setting takes effect for future generations and the image picker.
+
+    If you switch to another tab or close **Organization Settings** before clicking **Save**, BeatSquares prompts *Discard unsaved changes?* (*You have unsaved changes. Discarding will lose them.*) — click **Cancel** to return and click **Save**, or **Discard** to drop your change.
+  </Step>
+</Steps>
+
+### Read-only sources
+
+Sources managed in code by our team — such as **Web scraping**, **Email**, or **Chrome plugin** sources — carry a **Read-only** badge next to **Active** or **Deactivated**. Although **Name \*** and connection settings are locked on these sources, **Use this source's images** stays editable: expand the row, toggle **Use this source's images**, and click **Save**.
+
+<Frame>
+  <img src="/images/source-image-permission/readonly-source-switch.png" alt="An expanded Read-only Web scraping source under Organization Settings showing locked Name alongside the editable Use this source's images switch, its helper text, and the Save button" width="1244" />
+</Frame>
+
+## Set image permission when adding a new source
+
+Every new source you add under **Organization Settings** → **Sources** starts with **Use this source's images** switched **off**.
+
+<Steps>
+  <Step title="Open Add Source and fill in the source details">
+    On the Dashboard, click **Settings** → **Sources**, click **Add Source**, choose a **Source type**, and fill in its name and connection details (see [Add a source](/core-features/add-a-source)).
+  </Step>
+  <Step title="Choose whether to enable Use this source's images">
+    Scroll below **Schedule** to **Use this source's images**:
+
+    - Leave it **off** if image rights for this source are not cleared yet.
+    - Switch it **on** if your organization already has the rights to publish pictures from this source.
+  </Step>
+  <Step title="Click Add Source">
+    Click **Add Source** at the bottom right of the form. BeatSquares confirms *Source created successfully.* and stores your image permission choice with the new source.
+  </Step>
+</Steps>
+
+<Note>
+  On **RSS feed** sources, **Advanced settings** includes a separate **Images from the article page** switch (for teaser feeds with **Feed has the full text** off). That switch controls whether BeatSquares scrapes a photo from the linked article page when a feed entry carries none; any scraped photos still follow **Use this source's images** when generating content or opening the image picker.
+</Note>
+
+## How this setting appears to editors
+
+### In the content picker
+
+When an editor picks content for a segment (for any content type and format), the content picker shows whether an item's source allows its pictures:
+
+- Items from active sources whose **Use this source's images** switch is **off** — or items with no source — show a dimmed greyscale thumbnail and **Image rights not cleared for this source** on the card (and on the picked-item summary row). Editors can still select the item to generate from its text; BeatSquares simply leaves its pictures out of the generated segment.
+- Items from active sources whose **Use this source's images** switch is **on** show full-color thumbnails without that notice.
+
+<Frame>
+  <img src="/images/source-image-permission/content-picker-withheld.png" alt="The Add content dialog showing two articles from a source with image rights not cleared, displaying greyscale thumbnails and Image rights not cleared for this source alongside an article from a cleared source with a full-color thumbnail" width="1280" />
+</Frame>
+
+### In the Image library and Change image pickers
+
+- **While Use this source's images is off:** Photos attached to the segment's source items still appear on the **Segment** tab of **Image library** (and in the **Change image** popover on LinkedIn slides and Instagram tiles), greyed out and disabled with **Image rights not cleared for this source**, so editors can see why those pictures are unavailable. Clicking a withheld tile does nothing. When every photo on a segment is withheld, **Image library** opens automatically on **AI Generate** (or **Upload** outside a segment) instead of **Segment**, while keeping the **Segment** tab visible. On multi-image posts (X and Bluesky), a withheld picture can never be added, though one already attached to a post before the source was switched off stays clickable to remove it.
+
+  <Frame>
+    <img src="/images/source-image-permission/image-library-withheld.png" alt="The Image library dialog open on the Segment tab displaying a disabled greyscale photo overlaid with Image rights not cleared for this source" width="960" />
+  </Frame>
+
+- **Once Use this source's images is on:** Reopening **Image library** on that segment opens directly on the **Segment** tab with the source's photos in full color, showing their captions and the **+** selection button so editors can insert them immediately.
+
+  <Frame>
+    <img src="/images/source-image-permission/image-library-cleared.png" alt="The Image library dialog open on the Segment tab after enabling Use this source's images, showing the source article photo in full color with its caption and plus selection badge" width="960" />
+  </Frame>
+
+### On existing drafts
+
+Changing **Use this source's images** never modifies existing drafts automatically:
+
+- **After turning it on:** Existing draft segments keep whatever picture (or lack of picture) they already hold. Open the image picker to insert a photo from the **Segment** tab, or regenerate the segment to build it with the source's pictures.
+- **After turning it off:** Any picture already placed in an existing draft stays there until an editor replaces or deletes it in the editor, or regenerates the segment. If an **Overview** segment copied a picture from a sibling slide, regenerate or update that sibling slide first, then regenerate the Overview.
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | Only **Admin** accounts can open **Organization Settings** and change source image permissions. | Ask an Admin in your organization to update the source, or to upgrade your role under **Settings** → **Users**. |
+| An existing draft still shows a source's photo after you switched **Use this source's images** **off** (or still has no photo after you switched it **on**) | Changes apply to new generations only; existing drafts keep the images they already have. | Replace or delete the picture in the editor, or regenerate the segment. On an **Overview** segment, regenerate or update its sibling slide first, then regenerate the Overview. |
+| A photo on the **Segment** tab (or in **Change image**) is greyed out and reads *Image rights not cleared for this source* | That item's source has **Use this source's images** switched **off**, the item has no source, or its source was deleted. | Verify rights and switch **Use this source's images** **on** under **Organization Settings** → **Sources** (then reopen the picker), or pick a picture from **AI Generate**, **Pexels**, **Upload**, **URL**, or **Library**. |
+| A card in the content picker has a greyscale thumbnail and reads *Image rights not cleared for this source* | The item belongs to an active source whose **Use this source's images** switch is **off** (or has no source). | You can still select the item for its text and choose a picture from another tab later, or ask an Admin to switch **Use this source's images** **on** if rights are cleared. |
+| A newly generated segment still has no photo after you switched **Use this source's images** **on** | The source item itself carries no attached images, or the segment's template does not display a source image. | Check whether the source item has photos. For teaser **RSS feed** sources with **Feed has the full text** off, you can switch on **Images from the article page** under **Advanced settings** so future imports scrape the article page's photo. |
+| *Discard unsaved changes?* (*You have unsaved changes. Discarding will lose them.*) | You toggled **Use this source's images** and tried to switch tabs or close **Organization Settings** without saving. | Click **Cancel**, then click **Save** at the bottom right of the expanded source form. |
+| *This source no longer exists.* | Another Admin deleted the source while your **Sources** tab was open; pictures from a deleted source are always withheld. | The list refreshes automatically; no further action is needed. |
+| *You do not have permission to perform this action.* | Your account does not have Admin permissions for this organization. | Ask an Admin in your organization to change the setting. |
+| *Failed to load sources* (*Please close and reopen settings to retry.*) | The **Sources** tab failed to load your organization's sources. | Close **Organization Settings** and click **Settings** → **Sources** again. |
+
+## What's next
+
+- [Add a source](/core-features/add-a-source)
+- [Change a source](/core-features/change-a-source)
+- [Choose, crop, and credit a picture](/core-features/choose-crop-and-credit-a-picture)
+- [Pick content for a segment](/core-features/pick-content-for-a-segment)
