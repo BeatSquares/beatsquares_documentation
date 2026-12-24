@@ -11,6 +11,27 @@ rss: true
 ## Recent Updates
 
 <Update label="December 24, 2026" description="Released December 24, 2026">
+{/* release:cb61ec730c1e */}
+
+**Improvements**
+
+- **Clear reasons for failed WhatsApp sends**: A failed WhatsApp send or Publish now shows a plain sentence saying what went wrong, and asks you to check the channel when the message may already be out.
+- **Keep your typed WhatsApp text**: When a text you typed could not be saved because a colleague saved another one, the message offers to copy your text.
+
+**Bug Fixes & Stability**
+
+- **Verify keeps a colleague's newer text**: A Verify from a podcast, WhatsApp or older newsletter page that is out of date is refused, and the newer text is shown, unverified, instead of being overwritten.
+- **Changed WhatsApp messages wait for their send**: A scheduled message that is moved, scheduled again or unverified just before its send waits for the next check instead of going out as it was.
+- **Sent WhatsApp messages no longer read Failed**: A message WhatsApp has already taken is no longer marked Failed and is not sent a second time by Publish now.
+- **Refused Schedules change nothing**: A WhatsApp Schedule that is refused no longer saves or verifies the message.
+- **Sends are not overwritten**: Cancelling or renaming a WhatsApp message no longer writes over a send that just finished, and a sent message's schedule can no longer be cancelled.
+- **No duplicate copies**: Two people sending one message to another Square at the same moment no longer create two copies there.
+- **Manual message names stay**: A name you give a Manual message by hand stays after a Save or a Verify that does not change its text.
+- **Interrupted feed posts are retried**: A WhatsApp feed post whose publish was cut off is tried again instead of failing.
+
+</Update>
+
+<Update label="December 24, 2026" description="Released December 24, 2026">
 {/* release:2c3b6440f100 */}
 
 **Bug Fixes & Stability**
