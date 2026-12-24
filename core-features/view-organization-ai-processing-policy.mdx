@@ -1,0 +1,88 @@
+---
+title: "See your organization's AI processing policy"
+description: "Check whether your organization uses EU-only AI processing or the default policy under Organization Settings → AI processing, and learn what the setting covers."
+rows: [T5]
+---
+
+Your organization's **AI processing** policy controls where AI models may process your content across BeatSquares. An **Admin** can view the current setting at any time under **Organization Settings** → **AI processing**.
+
+The setting is read-only for everyone in your organization — only a BeatSquares **Super Admin** can turn **EU-only AI processing** on or off. Keeping the switch locked prevents an organization member from accidentally turning EU-only processing off and sending your organization's content to AI models outside the EU.
+
+<Note>
+  Only **Admin** accounts see the **Settings** button on the Dashboard and can open **Organization Settings** → **AI processing**. **Editor** accounts do not see **Organization Settings**.
+</Note>
+
+## What the two states mean
+
+Your organization's policy applies across every Square in your organization and is independent of every other BeatSquares organization.
+
+| Switch state | Policy | What it means |
+| --- | --- | --- |
+| **Off** (default) | Any region | Standard BeatSquares AI routing. AI models may process your organization's content outside the EU. New organizations start with this switch off. |
+| **On** | EU-only | Every AI model call that processes your organization's content runs only in the EU. If a step has no EU route, it fails with an error instead of falling back to a model outside the EU. |
+
+## Check your organization's AI processing policy
+
+<Steps>
+  <Step title="Open Organization Settings">
+    On the Dashboard, click **Settings** in the top right to open **Organization Settings**.
+  </Step>
+  <Step title="Select the AI processing tab">
+    In the tab bar across the top of **Organization Settings**, click the **AI processing** tab (the processor chip icon between **Brand** and **Audit log**). Hovering over any icon reveals its label, and the active tab always displays its name.
+  </Step>
+  <Step title="Read the EU-only AI processing switch">
+    Under **AI processing** (*Choose where AI models may process this organization's content.*), check the **EU-only AI processing** card and its greyed-out toggle switch on the right:
+
+    - **Switch off (thumb on the left, light grey)**: Your organization uses the default policy — AI models may process content outside the EU.
+
+    <Frame>
+      <img src="/images/ai-processing/ai-processing-tab-off.png" alt="Organization Settings open on the AI processing tab showing the AI processing heading, subtitle, and the EU-only AI processing card with the helper text, the note that only a BeatSquares Super Admin can change this setting, and the disabled switch turned off" width="864" />
+    </Frame>
+
+    - **Switch on (thumb on the right, shaded)**: Your organization uses **EU-only AI processing** — content is processed by AI models in the EU only.
+
+    <Frame>
+      <img src="/images/ai-processing/ai-processing-tab-on.png" alt="Organization Settings open on the AI processing tab showing the EU-only AI processing card with the disabled switch turned on" width="864" />
+    </Frame>
+
+    Below the description (*While on, this organization's content is processed by AI models in the EU only. A step that cannot run in the EU fails with an error instead of running elsewhere.*), the card confirms *Only a BeatSquares Super Admin can change this setting.* Clicking the switch or its label does nothing.
+  </Step>
+  <Step title="Close Organization Settings">
+    Click **Close** (**X**) in the top right — or press **Escape** — when you are done. There is no **Save** button on this tab.
+  </Step>
+</Steps>
+
+## Requesting a policy change
+
+To turn **EU-only AI processing** on or off for your organization, contact [support@beatsquares.com](mailto:support@beatsquares.com).
+
+- **Before switching to EU-only**: BeatSquares cannot turn **EU-only AI processing** on while any active (non-archived) Square still uses a generation strategy that is not EU-only in its Blueprints or in an enabled newsletter or podcast overview. Our team updates any affected Squares with you first before enabling the switch. Archived Squares do not block the switch.
+- **Switching back to off**: Turning **EU-only AI processing** off is never blocked and takes effect as soon as BeatSquares support saves it.
+
+## What happens when EU-only AI processing is on
+
+When **EU-only AI processing** is turned on for your organization, BeatSquares enforces it automatically on every AI call that handles your content:
+
+- **Fails closed — never falls back outside the EU**: Any AI step whose model has no EU route stops and reports an error rather than processing your content outside the EU.
+- **Square generation strategies**: Only EU-only strategies are permitted for your organization's Squares. If an item still holds a non-EU strategy from before, starting generation manually leaves the existing text untouched and stops with an error naming that strategy. Scheduled or automatic runs show the standard generation error instead.
+- **Podcast text-to-speech (TTS)**: On podcast Squares (**Settings** → **General** → **TTS Configuration**), only **Google** with `gemini-3.8-flash-tts` is offered, and audio is generated on BeatSquares' own EU account without a custom **API Key**. Any previously saved non-EU provider (such as **ElevenLabs**) or model shows greyed out as *(not EU-only)*, and a previously stored custom **API Key** must be cleared and saved before generating audio (see [Rename a Square and change its general settings](/core-features/rename-a-square-and-change-general-settings)).
+- **Audit log**: Every change BeatSquares support makes to your policy is recorded under **Organization Settings** → **Audit log** as **Changed Organization settings** with details *AI processing policy*, attributed to **BeatSquares support**.
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | You are signed in as an **Editor**. Only **Admin** accounts can open **Organization Settings** and view the **AI processing** tab. | Ask an **Admin** in your organization to check **Settings** → **AI processing** for you. |
+| The **EU-only AI processing** switch is greyed out and *Only a BeatSquares Super Admin can change this setting.* appears | This setting is read-only for organization **Admins** so EU-only processing cannot be turned off by mistake. | Email [support@beatsquares.com](mailto:support@beatsquares.com) to request turning **EU-only AI processing** on or off. |
+| *Loading AI processing setting...* stays on screen | BeatSquares is still fetching your organization's policy, or the request stalled. | Wait a moment; if it does not finish, refresh the page and reopen **Settings** → **AI processing**. |
+| **Failed to load the AI processing setting** (*Try refreshing the page.*) | BeatSquares could not load your organization's current AI processing policy temporarily. | Refresh the page and reopen **Settings** → **AI processing**. If the alert keeps appearing, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| The switch still shows the old state right after BeatSquares support changed it | Your browser caches the policy for 30 seconds and does not refetch it automatically when switching windows. | Refresh the page and reopen **Settings** → **AI processing** to load the updated state immediately. |
+| Error during manual generation: *Strategy [strategy] is not EU-only. This organization's AI processing policy is EU-only, so its content is processed only by EU-only strategies.* | Your organization is EU-only, and that segment's Blueprint still references a strategy that is not EU-only. Generation was blocked before running, so your existing text is unchanged. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) with the Square and strategy name so our team can switch the Blueprint to an EU-only strategy. |
+| On a podcast Square, **TTS Configuration** shows *(not EU-only)* on **Provider** or **Model**, or *This key is not used for an EU-only organization: speech is made on our own account. Remove it to generate audio.* | Your organization is EU-only, and the podcast Square still stores a non-EU speech provider, model, or custom API key. | Open the podcast Square's **Settings** → **General** → **TTS Configuration**, click **Edit**, pick **Google** (with `gemini-3.8-flash-tts`), clear **API Key** if shown, and click **Save**. |
+
+## What's next
+
+- [Add, change the role of, or remove a colleague](/core-features/manage-team-members)
+- [Choose your organization's quotation marks](/core-features/choose-organization-quotation-marks)
+- [Add or remove CDN skip hosts](/core-features/add-or-remove-cdn-skip-hosts)
+- [Rename a Square and change its general settings](/core-features/rename-a-square-and-change-general-settings)
