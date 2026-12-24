@@ -11,7 +11,7 @@ Once you have written and verified your slides and post text and built the post 
 - If LinkedIn refuses a post or cannot confirm delivery, the post is marked **Failed** in the Square's list and opens with a banner explaining what happened and what to do next.
 
 <Note>
-  Posting on an organization LinkedIn Square requires a connected organization LinkedIn account (one per organization, connected by an Admin under **Settings** → **Social accounts** → **LinkedIn**) and a target account chosen for the Square by our team ([support@beatsquares.com](mailto:support@beatsquares.com)). On a Personal LinkedIn Square, posts go out only to the personal LinkedIn profile connected by the person the Square belongs to (while they remain one of its owners); until their LinkedIn profile is connected, a Personal LinkedIn Square also stops receiving automatic drafts (manual drafts still work, and automatic drafts resume going forward once connected). If any Square has owners, only its owners can post, schedule, send a scheduled post now, or mark an unconfirmed post as posted.
+  Posting on an organization LinkedIn Square requires a connected organization LinkedIn account (one per organization, connected by an Admin under **Settings** → **Social accounts** → **LinkedIn**) and a target account chosen for the Square by our team ([support@beatsquares.com](mailto:support@beatsquares.com)). On a Personal LinkedIn Square, posts go out only to the personal LinkedIn profile connected by the person the Square belongs to (while they remain one of its owners); until their LinkedIn profile is connected, a Personal LinkedIn Square also stops receiving automatic drafts (manual drafts still work, and automatic drafts resume going forward once connected). To check or disconnect a personal LinkedIn profile, see [Check or disconnect your personal LinkedIn profile](/core-features/connect-your-personal-linkedin-profile). If any Square has owners, only its owners can post, schedule, send a scheduled post now, or mark an unconfirmed post as posted.
 </Note>
 
 ## Post to LinkedIn now
@@ -80,7 +80,8 @@ Once you have written and verified your slides and post text and built the post 
 
 Open the **Scheduled** post and click **Send now** in the bottom bar. BeatSquares cancels the scheduled slot on LinkedIn first and then sends the post immediately, confirming *Schedule canceled — sending now.* The post moves to **Pending** (**Sending** in the list) until LinkedIn confirms it is live.
 
-If the immediate send fails after the scheduled slot was already canceled, the post moves to **Failed** and its failure banner adds *Its schedule was canceled first, so nothing goes out at the scheduled time.* so you know to retry or reschedule it.
+- If the scheduled post can no longer be found at least one minute before its scheduled time, BeatSquares treats the slot as canceled and sends the post immediately. Once its scheduled time is within a minute or has passed, BeatSquares does not send a duplicate — it marks the post **Failed** (**LinkedIn didn't confirm this post**) so you can check LinkedIn before posting again or marking it as posted.
+- If the immediate send fails after the scheduled slot was already canceled, the post moves to **Failed** and its failure banner adds *Its schedule was canceled first, so nothing goes out at the scheduled time.* so you know to retry or reschedule it. If the post went out in part (**Partial**), it is already live (*Partly posted to LinkedIn* in the bottom bar) and BeatSquares does not ask you to reschedule it.
 
 ### Cancel a schedule or edit a built post
 
@@ -89,7 +90,7 @@ To cancel a scheduled post or change a built post, reopen the editor:
 - On a carousel or single-image post, click the **Edit** tab at the top of the panel.
 - On a text-only post, click **Back to editing** in the bottom bar.
 
-Reopening moves the post back to editing (the list badge changes back to **Verified**) and clears its previous delivery. After making your changes, verify any edited slides and click **Generate post** again before posting or scheduling.
+Reopening moves the post back to editing (the list badge changes back to **Verified**) and clears its previous delivery. After making your changes, verify any edited slides and click **Generate post** again before posting or scheduling. You also reopen a **Scheduled** post first if you want to delete it — **Delete** in the post's **⋯** menu stays disabled while a post is **Scheduled** or **Sending** (or once **Published**), and unlocks once the schedule is canceled.
 
 When you click the **Edit** tab on a post that is already scheduled, sending, or live, BeatSquares asks you to confirm before reopening:
 
@@ -103,8 +104,13 @@ When you click the **Edit** tab on a post that is already scheduled, sending, or
 - **Published post** (*This post is already live*): *Posting an edited version will create a second post on LinkedIn.* The original post remains live on LinkedIn, and the list badge stays **Published** even after you rebuild the edited copy.
 - **Post marked as posted after an unconfirmed send** (*The last post may already be live*): *We couldn't confirm whether it went out. If it did, posting an edited version will create a second post. Check the LinkedIn account first.* (This confirmation also appears when clicking **Back to editing** on an unconfirmed or manually marked text-only post.)
 
+What happens in edge cases when reopening:
+
+- **Scheduled or sending post no longer found**: If a **Scheduled** post is already gone at least one minute before its scheduled time, BeatSquares treats it as canceled and reopens it cleanly (so you can edit, post, or delete it). Once its scheduled time is within a minute or has passed — or if a post submitted immediately (**Pending**) can no longer be found — BeatSquares refuses the reopen (*We couldn't confirm whether this post went out. Check the account first: if the post isn't there, you can go back to editing or post it again.*) and marks the post **Failed** (**LinkedIn didn't confirm this post**) with no safe retry window.
+- **Reopening and posting at the same moment**: If someone starts posting or scheduling at the same moment you reopen for editing, BeatSquares lets only one of the two actions succeed and refuses the other. Whenever reopening is refused, BeatSquares reloads the post automatically so the status and confirmation warning on your next click match where the post stands.
+
 <Note>
-  While a carousel or single-image post is in the **LinkedIn didn't confirm this post** state, the **Edit** tab is disabled and the bottom bar reads *Slides and post text are locked* so your post stays unchanged while you retry or check LinkedIn. On a text-only post, **Back to editing** stays available and warns before reopening.
+  While a carousel or single-image post is in the **LinkedIn didn't confirm this post** state, the **Edit** tab is disabled and the bottom bar reads *Slides and post text are locked* so your post stays unchanged while you retry or check LinkedIn (though **Delete** unlocks in the **⋯** menu). On a text-only post, **Back to editing** stays available and warns **The last post may already be live** before reopening.
 </Note>
 
 ## Read the delivery status
@@ -125,8 +131,8 @@ You can track every post in two places:
 | **Scheduled** | **Scheduled · [time]** | LinkedIn accepted the post for the future date and time shown in the tooltip. |
 | **Published** | **Published · [time]** | LinkedIn confirmed the post is live. The list card also shows **Published:** and **Sent:** timestamps. |
 | **Failed** | **Failed · [time] · [summary]** | Delivery failed. Open the post to read the failure banner and take action. |
-| **Failed** | **Canceled** | A scheduled post was canceled (for example, when a personal LinkedIn profile was disconnected). |
-| **Failed** | **Partial** | Only part of a delivery succeeded; the bottom bar reads *Partly posted to LinkedIn*. |
+| **Failed** | **Canceled** | A scheduled post was canceled before its scheduled time (for example, when a personal LinkedIn profile was disconnected; if the post was already missing once its time had come, it reads **LinkedIn didn't confirm this post** instead). |
+| **Failed** | **Partial** | Only part of a delivery succeeded. The post is recorded as sent (**Published:** and **Sent:** timestamps appear in the list), the bottom bar reads *Partly posted to LinkedIn*, and it does not ask you to reschedule even after **Send now**. |
 
 ## Handle a failure or refusal
 
@@ -161,10 +167,10 @@ The banner's advice and button order change automatically as the safe retry wind
 - **Within about 23 hours of the first attempt** (*Posting again is safe: it won't go out twice.*):
   - Click **Post again** to safely retry unchanged — BeatSquares reuses the same delivery key so LinkedIn will not publish a duplicate.
   - Or, if you already see the post live on LinkedIn, click **Mark as posted**.
-- **After about 23 hours** (*Check LinkedIn first, so it doesn't go out twice. If the post is there, mark it as posted. If it isn't, post again.*):
+- **After about 23 hours — or immediately if a scheduled or sending post could no longer be found once its time had come** (*Check LinkedIn first, so it doesn't go out twice. If the post is there, mark it as posted. If it isn't, post again.*):
   - Check your LinkedIn page or profile first.
   - If the post is live on LinkedIn, click **Mark as posted** (shown first). BeatSquares marks it **Published** without sending a new post (note that posts marked as posted manually do not receive LinkedIn analytics metrics).
-  - If the post is not on LinkedIn, click **Post again**.
+  - If the post is not on LinkedIn, click **Post again** — BeatSquares sends it with a new delivery key as a fresh post.
 
 ### LinkedIn couldn't be reached
 
@@ -179,6 +185,17 @@ The LinkedIn account hit LinkedIn's posting limit (*LinkedIn takes no more posts
 - Click **Schedule** in the banner to schedule the post for a later time.
 - Once 24 hours have passed, the banner updates automatically to *A day has passed. Nothing was posted. You can post it again now.* and offers both **Post again** and **Schedule**.
 
+### Disconnecting a personal LinkedIn profile
+
+If you hold a Personal LinkedIn Square and want to disconnect your personal LinkedIn profile — including when the connection stopped working and the Square displays the **Reconnect LinkedIn** card — **Disconnect** is offered directly beside **Reconnect** on the card (as well as under **⋯** when connected) and on your **Account** page (click your name in the top-right corner → **Account** → **Your LinkedIn profile** → **Disconnect**).
+
+Before disconnecting, BeatSquares cancels every post currently scheduled to your profile and lists the count in the **Disconnect LinkedIn?** confirmation dialog:
+
+- Any scheduled post canceled before its time moves to **Failed** (**Canceled**), while any scheduled post already missing once its time had come moves to **Failed** (**LinkedIn didn't confirm this post**).
+- If any scheduled post cannot be cancelled, BeatSquares refuses the disconnect and keeps your profile connected so nothing goes out after you disconnect — wait a few minutes and try **Disconnect** again.
+
+For full disconnect steps, see [Check or disconnect your personal LinkedIn profile](/core-features/connect-your-personal-linkedin-profile).
+
 ## If it did not work
 
 | What you see | What it means | What to do |
@@ -189,7 +206,7 @@ The LinkedIn account hit LinkedIn's posting limit (*LinkedIn takes no more posts
 | **Post to LinkedIn** and **Schedule** are greyed out, *Publishing unlocks once LinkedIn is connected.* or *This Square doesn't post to [Name]'s LinkedIn profile because [Name] isn't one of its owners.* | On a Personal LinkedIn Square, the holder has not connected their personal LinkedIn profile yet, or is no longer one of the Square's owners. Automatic drafts also pause until the holder connects their profile. | The holder connects their personal LinkedIn profile from the connection card on the Square page (and must be listed in the Square's **Owners**). |
 | **Post to LinkedIn** and **Schedule** are greyed out, *Only the owners of this Square can publish its media items* | This Square has owners and your account is not one of them. | Ask an Admin or an owner of the Square to add you as an owner, or ask an owner to post, schedule, or mark an unconfirmed post as posted. |
 | **Pending…** and **Schedule** are greyed out, *A post is already in progress.* | The post was already submitted to LinkedIn and is awaiting confirmation. | Wait for LinkedIn to confirm delivery; the status updates to **Published** or **Failed**. |
-| **Edit** tab is disabled and the bottom bar reads *Slides and post text are locked* | The post is in the **LinkedIn didn't confirm this post** state, so edits are locked while you retry or check LinkedIn. | Use **Post again** or **Mark as posted** in the banner above the preview. Once marked as posted (or confirmed live), the **Edit** tab unlocks. |
+| **Edit** tab is disabled and the bottom bar reads *Slides and post text are locked* | The post is in the **LinkedIn didn't confirm this post** state, so edits are locked while you retry or check LinkedIn. | Use **Post again** or **Mark as posted** in the banner above the preview (or delete the post from the **⋯** menu if you no longer need it). Once marked as posted (or confirmed live), the **Edit** tab unlocks. |
 | **Post to LinkedIn** and **Schedule** are greyed out, *The carousel hasn't been generated yet. Use the Edit tab to generate it first.* (or **Carousel PDF** shows *Generate the post to see the PDF here.*) | The carousel PDF (or single-image JPEG) has not been rendered yet. | Open the **Edit** tab (or click **Back to editing**), verify every slide, and click **Generate post** first. |
 | **Schedule Post** stays greyed out (or error: *Pick a time at least 5 minutes from now.*) | The chosen date and time is less than 5 minutes in the future. | Pick a date and time at least 5 minutes from now. |
 | Error: *All segments must be verified before posting* | At least one slide or post-text segment is not verified. | Open the **Edit** tab, verify every segment, and click **Generate post** again. |
@@ -198,4 +215,8 @@ The LinkedIn account hit LinkedIn's posting limit (*LinkedIn takes no more posts
 | Error: *A LinkedIn post can tag at most 10 people or companies…* or *LinkedIn can't tag “…” … Remove the tag or replace it with the plain name, then try again.* | LinkedIn allows at most 10 tags per post, or refused one of the tagged people or companies. | Open the **Edit** tab, remove the extra or refused tags (or replace a refused tag with plain text), and click **Generate post**. |
 | Error: *A LinkedIn carousel needs at least one slide.*, *A single-image LinkedIn post takes exactly 1 slide…*, or *A text-only LinkedIn post carries no slides…* | The number of slides does not match the post's shape. | Open the **Edit** tab, add or remove slides to match the post shape, verify them, and click **Generate post**. |
 | Error when clicking **Edit**: *This post is still being sent. Try again once it has finished.* or *This post is still being published. Reopen it for editing once it is live.* | BeatSquares is still finishing the send to LinkedIn, so it cannot be canceled or reopened yet. | Wait a moment until the post settles as **Published** or **Failed**, then try again. |
+| Error when clicking **Edit** or **Back to editing** (or **Send now**): *We couldn't confirm whether this post went out. Check the account first: if the post isn't there, you can go back to editing or post it again.* | A scheduled post whose time is within a minute or has passed — or a post submitted immediately — could no longer be found, so BeatSquares moved it to **Failed** (**LinkedIn didn't confirm this post**) rather than risking a duplicate post. | Check your LinkedIn page or profile first. Click **Mark as posted** if it is live, or **Post again** if it is not (on a text-only post, clicking **Back to editing** again opens the **The last post may already be live** warning; **Delete** is also available in the **⋯** menu). |
+| Error when clicking **Edit** or **Back to editing**: *This post changed in the meantime. Reload it to see where it stands.* (or error when posting: *This media item already has a social post in progress.*) | Reopening for editing and starting a post happened at the same moment, so BeatSquares allowed only one action to go through. BeatSquares reloads the post automatically after a refused reopen. | Check the updated status on the post and repeat your action if still needed. |
+| **Delete** is greyed out in the **⋯** menu (*This post is queued for publishing. Withdraw it first, then delete it.*, *This post is still being sent. Try again once it has finished.*, *This post has already been sent, so it can't be deleted.*, or *This post has already been published, so it can't be deleted.*) | A LinkedIn post cannot be deleted while it is **Scheduled** or **Sending**, or once it has been **Published** (including **Partial**). | For a **Scheduled** post, reopen it for editing (**Edit** → **Edit anyway**, or **Back to editing** on a text-only post) to cancel its schedule first, then delete it from the **⋯** menu. Wait for a **Sending** post to settle. |
+| Error when disconnecting a personal LinkedIn profile: *Your LinkedIn profile stays connected, because a post scheduled on it couldn't be cancelled and still goes out. Try again in a few minutes.* (or *…This is a problem on our side. We've been alerted — please try again later.*) | BeatSquares cancels scheduled posts before removing a personal LinkedIn profile, and cancelling one of them was refused, so your profile was kept connected. | Wait a few minutes and click **Disconnect** again on your Personal LinkedIn Square or on your **Account** page under **Your LinkedIn profile**. If the message names a problem on our side, try again later or contact [support@beatsquares.com](mailto:support@beatsquares.com). |
 | Error: *Too many requests to LinkedIn right now — wait a moment and retry.*, *LinkedIn isn't reachable right now. Please try again.*, or *LinkedIn isn't available right now because of a problem on our side. We've been alerted — please try again later.* | A temporary rate limit, network issue, or service problem prevented delivery. | Wait a few minutes and click **Post to LinkedIn** or **Schedule** again. |
