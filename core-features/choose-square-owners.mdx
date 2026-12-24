@@ -1,0 +1,106 @@
+---
+title: "Choose who owns a Square"
+description: "Assign or remove owners on a newsletter or podcast Square so only its owners can publish from it, or clear all owners to share the Square with everyone."
+rows: [D7a]
+---
+
+You can choose which colleagues own a newsletter or podcast Square on its **Owners** tab. Square owners control who can see the Square and who can deliver its items to your audience.
+
+Both newsletter and podcast Squares are **Organization** Squares:
+
+- **Without owners (*No owners.*)**: Everyone in your organization — **Editors** and **Admins** alike — sees the Square on the Dashboard, can open and edit its items, and can publish from it.
+- **With one or more owners**:
+  - **Only owners can publish**: Delivery actions that send or distribute items to your audience stay enabled for owners only.
+  - **Access is narrowed for Editors**: **Admins** and the Square's **owners** continue to see and open the Square. **Editors** who are not owners no longer see the Square on their Dashboard or in the Square switcher, and direct links to the Square or its items show a not-found page.
+
+<Note>
+  Any **Admin** (even if not an owner of the Square) or any **existing owner** can add or remove owners on a newsletter or podcast Square. An **Editor** who is not an owner sees the **Owners** tab read-only (*Only an Admin or an owner can change the owners*) and cannot claim a shared Square by adding themselves as its first owner.
+
+  To change owners on a **WhatsApp**, **Instagram Tiles**, or other organization social Square where you do not manage owners in **Settings**, contact [support@beatsquares.com](mailto:support@beatsquares.com). On a **Personal** LinkedIn Square, only the person the Square is for can add or remove co-owners.
+</Note>
+
+## Before you start
+
+- Sign in as an **Admin**, or as an **Editor** who is already an owner of the Square.
+- Make sure anyone you want to add already has an active account in your organization under Dashboard → **Settings** → **Users**. You can also set initial owners when creating a Square (see [Creating Squares](/core-features/creating-squares)).
+
+## Change a Square's owners
+
+<Steps>
+  <Step title="Open the Square's Owners tab">
+    On the Dashboard, open your newsletter or podcast Square and click **Settings** in the top bar.
+
+    In the **Settings** dialog, click the **Owners** tab (the second tab, with the two-people icon).
+
+    Under **Owners**, **Kind** displays **Organization** (read-only; a Square's kind is set when it is created and cannot change later). Below it, BeatSquares lists either *No owners.* or each current owner in `Name (email)` format.
+  </Step>
+  <Step title="Search for colleagues and add owners">
+    Click **Search users to add** and type part of a colleague's name or email address.
+
+    BeatSquares searches active members of your organization (showing up to 25 matching colleagues, sorted alphabetically) and hides anyone already listed as an owner.
+
+    Click a matching colleague (**+ Name**) to add them to the list. BeatSquares adds them immediately and clears the search field so you can search for and add more owners if needed.
+
+    <Frame>
+      <img src="/images/square-owners/owners-search.png" alt="The Settings dialog open on the Owners tab showing Kind Organization, No owners., a name typed in Search users to add, and a matching colleague ready to click beneath it" width="738" />
+    </Frame>
+  </Step>
+  <Step title="Remove owners or return the Square to everyone (optional)">
+    To remove an owner, click the **X** button on the right side of their row.
+
+    Because newsletter and podcast Squares are **Organization** Squares, you can remove **all** owners until the list reads *No owners.* — saving an empty list returns the Square to everyone in your organization so all Editors and Admins can see, open, and publish from it again.
+
+    <Note>
+      If you are an **Editor** who owns the Square and you remove yourself while at least one other owner remains, saving immediately removes your access to the Square. If you are an **Admin**, removing yourself keeps your access to the Square and its **Owners** tab, though you will no longer be able to publish from it until you are added back or all owners are removed.
+    </Note>
+  </Step>
+  <Step title="Click Save Changes">
+    Nothing changes until you save. Click **Save Changes** in the bottom right of the dialog.
+
+    <Frame>
+      <img src="/images/square-owners/owners-list-save.png" alt="The Owners tab listing two selected colleagues with remove X buttons on the right, an empty Search users to add box, and the enabled Save Changes button at the bottom right" width="738" />
+    </Frame>
+
+    A confirmation message reads *Owners saved* and **Save Changes** turns greyed out again. Click **Close** (**X**) in the top right to leave **Settings**.
+
+    If you switch to another tab or click **Close** (**X**) while you have unsaved edits, BeatSquares asks *Discard unsaved changes?* — click **Cancel** to stay and click **Save Changes**, or **Discard** to drop your edits.
+  </Step>
+</Steps>
+
+## What owners control after you save
+
+Once a Square has at least one owner, **Admins** who are not owners can still open the Square, edit and verify items, prepare items up to the final delivery step, and update the **Owners** tab, while delivery actions remain restricted to owners:
+
+- **Newsletter Squares**:
+  - **Owners only**: **Push to Brevo** (on Squares where you send from Brevo) and **Post now / Schedule** (on Squares where BeatSquares sends through Brevo). For non-owner Admins, these buttons appear greyed out with *Only the owners of this Square can publish its media items*.
+  - **Still available to non-owner Admins**: editing and verifying segments, building the finished newsletter (**Publish** in the editor), **Copy HTML**, **Back to editing**, **Send test email** / **Send test**, and **Cancel scheduled send**.
+
+<Frame>
+  <img src="/images/square-owners/publish-restricted-tooltip.png" alt="A Ready newsletter preview showing Back to editing, Copy HTML, and the test-email dropdown enabled while Push to Brevo is greyed out with the tooltip Only the owners of this Square can publish its media items" width="780" />
+</Frame>
+
+- **Podcast Squares**:
+  - **Owners only**: **Upload to Podigee**, **Upload to CDN**, and **Notify [Webhook]** (including their **Retry** and **Re-notify** actions) in the **Distribution** section of a built episode. If the podcast Square has a webhook configured — which fires automatically when an episode is built — **Publish** in the podcast editor is also restricted to owners.
+  - **Still available to non-owner Admins**: editing and verifying segments, downloading episode audio, copying the **Embed Code**, **Back to editing**, cancelling an in-progress Podigee or CDN upload, and — when no webhook is configured — clicking **Publish** to build the episode preview.
+
+If a colleague is later deleted from your organization under Dashboard → **Settings** → **Users**, BeatSquares automatically removes them from every Square's owner list.
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Search users to add** and remove (**X**) buttons are greyed out, note *Only an Admin or an owner can change the owners* | You are signed in as an **Editor** who is not an owner of this Square. Editors cannot claim an unowned Square or edit owners without already being one. | Ask an **Admin** in your organization (or an existing owner of the Square) to update the owners. |
+| *No users found.* under **Search users to add** | No active colleague in your organization matches your search text, or the colleague you typed is already in the **Owners** list above. | Check the spelling, confirm the colleague is not already listed as an owner, or ask an Admin to invite them under Dashboard → **Settings** → **Users**. |
+| **Save Changes** is greyed out | The pending owners list matches the currently saved owners (for example, nothing changed, or you added and removed the same person), or a save is already in progress. | Add or remove at least one owner before clicking **Save Changes**. |
+| *The owners of this Square changed meanwhile. Reload them and try again.* | A colleague saved changes to this Square's owners while you had the **Owners** tab open. | Reload the page, reopen **Settings** → **Owners**, and reapply your changes so your colleague's update is not overwritten. |
+| *Failed to save the owners* | The save request failed temporarily. | Click **Save Changes** again, or reload the page and retry. |
+| **Push to Brevo**, **Post now / Schedule**, **Upload to Podigee**, **Upload to CDN**, **Notify [Webhook]**, or podcast **Publish** is greyed out with *Only the owners of this Square can publish its media items* | The Square has one or more owners and your account is not on the list. | If you are an **Admin**, open **Settings** → **Owners** to add yourself (or remove all owners to share the Square). Otherwise ask an Admin or an existing owner to add you or publish the item. |
+| An **Editor** cannot see the Square on their Dashboard or sees **Square not found** (*This square may have been deleted or you don't have access to it.*) | The Square has owners and that Editor is not one of them. | Open **Settings** → **Owners**, add the Editor, and click **Save Changes** — or remove all owners to make the Square visible to everyone again. |
+| No **Settings** button appears on your Square | Only newsletter and podcast Squares open **Settings** for every member. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to update owners on Squares that do not open **Settings** for your account. |
+
+## What's next
+
+- [Creating Squares](/core-features/creating-squares)
+- [Open a Square and read its items](/core-features/open-a-square-and-read-its-items)
+- [Edit and publish a newsletter issue](/core-features/edit-and-publish-a-newsletter-issue)
+- [Creating Podcasts](/core-features/creating-podcasts)
