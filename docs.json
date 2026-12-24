@@ -62,6 +62,12 @@
                 ]
               },
               {
+                "group": "Organization and team",
+                "pages": [
+                  "core-features/manage-team-members"
+                ]
+              },
+              {
                 "group": "Agenda",
                 "pages": [
                   "core-features/read-the-agenda"

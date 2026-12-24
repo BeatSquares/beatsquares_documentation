@@ -1,0 +1,135 @@
+---
+title: "Add, change the role of, or remove a colleague"
+description: "Invite colleagues to your organization, switch their role between Editor and Admin, or remove them under Organization Settings → Users."
+rows: [T1]
+---
+
+An **Admin** manages everyone who has access to your organization under **Organization Settings** → **Users**. From there you can invite new colleagues, switch a colleague between **Editor** and **Admin**, and remove people who no longer need access.
+
+## Editor and Admin roles
+
+Every colleague in your organization holds one of two roles:
+
+- **Editor**: Creates, edits, verifies, and publishes items on the Squares they can reach — every unowned Organization Square, plus any Square where they are listed as an owner. Editors cannot open **Organization Settings**, manage colleagues, create new Squares, or change organization-wide sources and integrations.
+- **Admin**: Everything an **Editor** can do, plus access to **Organization Settings** (team members, sources, CDN, newsletter delivery, social accounts, analytics, brand and quote style, AI processing policy, and the Audit log). Admins can also create Squares, view every Square in the organization, and manage Square owners and sources. On a Square that has owners, publishing still requires being one of its owners (see [Choose who owns a Square](/core-features/choose-square-owners)).
+
+<Note>
+  Only **Admin** accounts see the **Settings** button on the Dashboard and can manage team members. BeatSquares support staff do not appear in your organization's user list.
+
+  You cannot change your own role or remove your own account — your own row is marked **(you)** with its controls disabled. Ask another **Admin** in your organization to make changes to your account, or contact [support@beatsquares.com](mailto:support@beatsquares.com) if you are the only Admin.
+</Note>
+
+## What happens after each change
+
+- **After adding a colleague**: BeatSquares creates their account in your organization and sends them a welcome email (in German and English) with a sign-in link. BeatSquares uses passwordless login — your colleague signs in with their email address using a one-time code, or sets up a passkey (see [Account Setup & Login](/getting-started/account-setup-login)).
+- **After changing a colleague's role**: The change saves immediately with no separate Save button and takes effect on their next request or page reload. If you switch an **Admin** to **Editor**, any Square API keys they previously created stop working.
+- **After removing a colleague**:
+  - Their access ends immediately — active sessions stop working and they cannot sign back in.
+  - BeatSquares removes them from every Square's owner list in your organization.
+  - If they connected a personal LinkedIn profile, BeatSquares cancels posts scheduled to that profile and disconnects it. Any Personal LinkedIn Square they held stays a Personal Square with no owners: Admins can still view, edit, or delete it, while BeatSquares support is needed to change its owners or publish from it.
+  - Any Square API keys they created stop working.
+  - Because removal frees their email address, you can add them again later with the same email if they rejoin your team.
+- **Audit log**: Every addition (**Added user**), role change (**Changed role of**), and removal (**Removed user**) is recorded under **Organization Settings** → **Audit log**.
+
+## Open the Users tab
+
+On the Dashboard, click **Settings** in the top right. **Organization Settings** opens directly on the **Users** tab under **Team members** (*Invite, update, and remove members of your organization.*).
+
+<Frame>
+  <img src="/images/team-members/users-tab.png" alt="Organization Settings open on the Users tab showing the Team members heading, the Add user button, the Search by name or email field, two colleagues with active Editor and Admin role dropdowns and action menus, and the signed-in Admin row marked (you) with disabled controls" width="864" />
+</Frame>
+
+Active members appear newest first, 25 per page.
+
+- To narrow the list, type a colleague's first name, last name, full name, or email address into **Search by name or email…** (matching is not case-sensitive).
+- If your organization has more than 25 members, scroll to the bottom and click **Show more** to load up to 25 more rows at a time.
+
+## Add a colleague
+
+<Steps>
+  <Step title="Click Add user">
+    On the **Users** tab, click **+ Add user** in the top right to open the **Add a user** dialog.
+  </Step>
+  <Step title="Enter your colleague's details and pick a role">
+    Fill in all four fields:
+
+    - **First name** (required)
+    - **Last name** (required)
+    - **Email** (required): enter the email address your colleague will use to sign in. One email address can belong to at most one active BeatSquares account.
+    - **Role**: defaults to **Editor**. Open the dropdown to choose **Editor** or **Admin**.
+
+    <Frame>
+      <img src="/images/team-members/add-user-dialog.png" alt="The Add a user dialog with First name, Last name, and Email filled in, Role set to Editor, and Cancel and Add user buttons at the bottom right" width="512" />
+    </Frame>
+  </Step>
+  <Step title="Click Add user">
+    Click **Add user** at the bottom right of the dialog (or **Cancel** to close without adding anyone).
+
+    BeatSquares closes the dialog, shows the confirmation message *Invited [email].*, places your colleague at the top of the **Team members** list, and sends their welcome email.
+  </Step>
+</Steps>
+
+## Change a colleague's role
+
+<Steps>
+  <Step title="Find your colleague in the list">
+    Open **Settings** → **Users** and locate your colleague's row. Use **Search by name or email…** or click **Show more** at the bottom if needed.
+  </Step>
+  <Step title="Choose Editor or Admin">
+    Click the role dropdown (**Editor** or **Admin**) on the right side of your colleague's row and select the new role.
+
+    <Frame>
+      <img src="/images/team-members/change-role.png" alt="The Users tab inside Organization Settings with a colleague's role dropdown expanded showing Editor selected and Admin available below it" width="864" />
+    </Frame>
+
+    Your change saves immediately — there is no separate **Save** button. A confirmation message reads *Role updated for [email].* and the row updates to the new role.
+  </Step>
+</Steps>
+
+<Note>
+  You can only change a colleague's role or remove them on the **Users** tab — names and email addresses are not editable here. A colleague's sign-in email is managed from their own account sign-in settings.
+</Note>
+
+## Remove a colleague
+
+<Steps>
+  <Step title="Open the colleague's actions menu">
+    On the **Users** tab, find your colleague's row and click the three-dot actions button (**...**) at the far right.
+  </Step>
+  <Step title="Click Remove user">
+    In the menu, click **Remove user**.
+
+    BeatSquares opens the **Remove user?** confirmation dialog stating *[email] will lose access to the organization immediately and will not be able to sign back in.*
+
+    <Frame>
+      <img src="/images/team-members/remove-user-dialog.png" alt="The Remove user confirmation dialog warning that the colleague will lose access to the organization immediately and will not be able to sign back in, with Cancel and red Remove buttons" width="512" />
+    </Frame>
+  </Step>
+  <Step title="Click Remove">
+    Click **Remove** to confirm (or **Cancel** to keep the colleague's account active).
+
+    BeatSquares closes the confirmation dialog, displays *Removed [email].*, and removes your colleague from the **Team members** list immediately.
+  </Step>
+</Steps>
+
+When you have finished managing your team, click **Close** (**X**) in the top right of **Organization Settings**.
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | You are signed in as an **Editor**. Only **Admin** accounts can open **Organization Settings** and manage users. | Ask an **Admin** in your organization to add, update, or remove colleagues. |
+| The role dropdown and three-dot (**...**) button on a row marked **(you)** are greyed out | You cannot change your own role or remove your own account. | Ask another **Admin** in your organization to change your role or remove your account. If you are the only Admin, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| *First name is required*, *Last name is required*, *Email is required*, or *Enter a valid email address* under a field in **Add a user** | One or more required fields are blank, or the email address is not formatted as a valid email. | Fill in **First name**, **Last name**, and a valid **Email**, then click **Add user** again. |
+| *A user with email '[email]' already exists.* under **Email** in **Add a user** | An active BeatSquares account already holds that email address — either in your organization or in another BeatSquares organization (one email belongs to at most one active account). | Search your **Team members** list to confirm they are not already listed, enter a different email address, or contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| *No users match “[search]”.* | No active colleague in your organization matches the name or email fragment you typed. | Check the spelling or clear the **Search by name or email…** box to show the full list again. |
+| *Failed to load users.* | BeatSquares could not load the team list temporarily. | Close and reopen **Settings**, or reload the page. If it persists, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| Error toast: *user not found* | Another **Admin** already removed that colleague while your **Users** tab was open. | Reload the page and reopen **Settings** → **Users** to see the current list. |
+| Error toast: *Failed to invite user.*, *Failed to update user role.*, or *Failed to remove user.* | The request could not be completed temporarily. | Try again or reload the page and reopen **Settings** → **Users**. If the error repeats, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| Your new colleague did not receive the welcome email | The email may have landed in spam, or mail delivery was delayed. | Ask them to check their spam or junk folder. Once their row appears on the **Users** tab, their account is active — they can sign in directly at [app.beatsquares.com/login](https://app.beatsquares.com/login) using the exact email address you entered. |
+
+## What's next
+
+- [Choose who owns a Square](/core-features/choose-square-owners)
+- [Account Setup & Login](/getting-started/account-setup-login)
+- [Manage your account](/getting-started/manage-your-account)
