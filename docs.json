@@ -28,6 +28,7 @@
             "pages": [
               "index",
               "getting-started/account-setup-login",
+              "getting-started/manage-your-account",
               "getting-started/dashboard-overview",
               "getting-started/understanding-squares"
             ]
