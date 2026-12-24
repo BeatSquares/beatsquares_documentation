@@ -1,0 +1,132 @@
+---
+title: "Check or disconnect your personal LinkedIn profile"
+description: "Check the LinkedIn connection status on your Personal LinkedIn Square and disconnect your personal LinkedIn profile from the Square or your Account page."
+rows: [L2]
+---
+
+A **Personal** LinkedIn Square posts only to the personal LinkedIn profile of the person the Square was created for (its holder). Unlike an organization LinkedIn Square, it never posts to an organization account or company page.
+
+- **One profile across your Personal Squares**: Your personal LinkedIn connection belongs to your user account in the organization. If you hold more than one Personal LinkedIn Square, disconnecting your profile removes it from all of them.
+- **Only you can disconnect it**: Nobody else — not a co-owner and not an **Admin** — can disconnect your personal LinkedIn profile for you. You can disconnect your own profile at any time, whatever your role, even if you are no longer one of the Square's owners.
+- **Scheduled posts are cancelled; drafts are kept**: When you disconnect, BeatSquares cancels every post currently scheduled to your profile first, keeps all of your drafts untouched, disables **Post to LinkedIn** and **Schedule** (*Publishing unlocks once LinkedIn is connected.*), and pauses automatic drafts on the Square until a profile is connected again (manual drafts still work). Posts already sending or published are not affected.
+- **Leaving the organization**: If an **Admin** removes your account from the organization, BeatSquares automatically cancels your scheduled posts and disconnects your personal LinkedIn profile.
+
+<Note>
+  On a Personal LinkedIn Square, co-owners can draft, schedule, and publish posts to your connected LinkedIn profile while you remain one of the Square's owners, but only you can manage the LinkedIn connection. See [Add or remove co-owners of your Personal LinkedIn Square](/core-features/add-or-remove-personal-linkedin-co-owners).
+</Note>
+
+## Check your connection status
+
+Open your Personal LinkedIn Square from the Dashboard:
+
+- If you are an **Editor**, find it under **Your Square**.
+- If you are an **Admin**, find it under **Team Profiles** (you can also search your name in **Find a team member here** or filter by the **All**, **Connected**, **Disconnected**, and **Not connected yet** tabs).
+
+Above the Square's post list, BeatSquares shows the current state of your personal LinkedIn connection:
+
+| What you see on your Personal Square | What it means |
+| --- | --- |
+| **Connected as [LinkedIn name]** and *LinkedIn · since [date]*, with a **⋯** menu on the right | Your personal LinkedIn profile is connected and ready to publish and schedule posts. |
+| **Connected as [LinkedIn name]** with *Connected, but statistics are currently unavailable. Reconnect LinkedIn to see them again.* | Your profile is still connected and publishing and scheduling remain enabled, but analytics metrics are currently unavailable. |
+| **Reconnect LinkedIn** — *Your LinkedIn connection stopped working. Until you reconnect, no posts can be published. Your drafts are safe.* with **Reconnect** and **Disconnect** | LinkedIn stopped accepting posts from this connection. Your drafts and previous data are kept, and you can disconnect the broken profile here if you no longer want it stored. |
+| **Connected as [LinkedIn name]** with *This Square doesn't post to your profile, because you aren't one of its owners.* and a **⋯** menu on the right | Shown when you are an **Admin** who is the Square's holder but no longer listed under **Settings** → **Owners**. The Square cannot publish to your profile while you are off its owners, though your LinkedIn profile is still connected and you can disconnect it here. |
+| **Connect your LinkedIn profile** | No personal LinkedIn profile is currently connected. **Post to LinkedIn** and **Schedule** are disabled and automatic drafts are paused. |
+
+Anyone else who opens your Personal LinkedIn Square (a co-owner or another **Admin**) sees only a read-only status line — for example, *Connected as [LinkedIn name]. Only [Holder] can change this connection.* — with no buttons to change or disconnect your profile.
+
+## Disconnect from your Personal Square
+
+Use this route when you can open your Personal LinkedIn Square and want to disconnect your profile there. Both this route and [Disconnect from your Account page](#disconnect-from-your-account-page) remove the same personal LinkedIn profile, so you only need one of them.
+
+<Steps>
+  <Step title="Open your Personal LinkedIn Square">
+    On the Dashboard, open your Personal LinkedIn Square (under **Your Square** if you are an **Editor**, or under **Team Profiles** if you are an **Admin**).
+  </Step>
+  <Step title="Click Disconnect on the connection card">
+    How you open the confirmation dialog depends on your connection's current state:
+
+    - **Connected** (including when statistics are unavailable): click the **⋯** button (**LinkedIn connection options**) on the right side of the card, then click **Disconnect**.
+
+      <Frame>
+        <img src="/images/personal-linkedin/connected-card.png" alt="The Personal LinkedIn connection card on a Square showing Connected as Harbor Editor, LinkedIn · since 19 Dec 2026, and the three-dot LinkedIn connection options button on the right" width="772" />
+      </Frame>
+
+    - **Connection stopped working (Reconnect LinkedIn)**: click **Disconnect** beside **Reconnect**.
+
+      <Frame>
+        <img src="/images/personal-linkedin/reconnect-needed-card.png" alt="The Reconnect LinkedIn warning card on a Personal LinkedIn Square explaining that the connection stopped working and offering Reconnect and Disconnect buttons side by side" width="772" />
+      </Frame>
+
+    - **Admin removed from the Square's owners**: click the **⋯** button (**LinkedIn connection options**) on the right side of the card, then click **Disconnect**.
+
+      <Frame>
+        <img src="/images/personal-linkedin/holder-not-owner-card.png" alt="The Personal LinkedIn connection card seen by an Admin holder removed from owners showing Connected as Harbor Editor, the three-dot LinkedIn connection options button, and the note This Square doesn't post to your profile, because you aren't one of its owners." width="772" />
+      </Frame>
+  </Step>
+  <Step title="Review scheduled posts and confirm Disconnect">
+    BeatSquares opens the **Disconnect LinkedIn?** confirmation dialog:
+
+    - It confirms *Posts can no longer be published to your profile. Your drafts are kept.*
+    - If you have posts currently scheduled to this profile, it also shows the exact count that will be cancelled (for example, *1 scheduled post will be cancelled.* or *2 scheduled posts will be cancelled.*). Posts already sending or published are not counted or cancelled.
+
+    <Frame>
+      <img src="/images/personal-linkedin/disconnect-dialog.png" alt="The Disconnect LinkedIn confirmation dialog stating Posts can no longer be published to your profile. Your drafts are kept. 1 scheduled post will be cancelled. with Cancel and Disconnect buttons" width="512" />
+    </Frame>
+
+    Click **Cancel** to keep your connection as it is, or click **Disconnect** to remove your LinkedIn profile and cancel any scheduled posts.
+  </Step>
+  <Step title="Verify the profile is disconnected">
+    A confirmation message reads *LinkedIn disconnected.*
+
+    - The card updates to **Connect your LinkedIn profile** (or, if you are an **Admin** who is no longer one of the Square's owners, to the read-only note *This Square doesn't post to [Your Name]'s LinkedIn profile because [Your Name] isn't one of its owners.*).
+    - Every scheduled post that was cancelled moves to **Failed** in the Square's list (and displays a **Canceled** icon beside its title when opened).
+    - Your existing drafts remain untouched.
+  </Step>
+</Steps>
+
+## Disconnect from your Account page
+
+You can disconnect your personal LinkedIn profile from your **Account** page regardless of your role (**Editor** or **Admin**). Use this route whenever you prefer — or whenever you cannot open the Personal Square (for example, if you are an **Editor** who was removed from the Square's owners), or if an older LinkedIn profile remained connected because a scheduled post on it could not be cancelled.
+
+<Steps>
+  <Step title="Open your Account page">
+    Click your name in the top-right corner of the header, then click **Account**.
+  </Step>
+  <Step title="Click Disconnect under Your LinkedIn profile">
+    Scroll below your sign-in settings to the **Your LinkedIn profile** card (*You connected it to publish posts from BeatSquares. Only you can disconnect it.*).
+
+    BeatSquares lists every personal LinkedIn profile currently stored for your account, showing each profile's LinkedIn name and connection date (*LinkedIn · since [date]*). Click **Disconnect** beside the profile you want to remove.
+
+    <Frame>
+      <img src="/images/personal-linkedin/account-your-linkedin-profile.png" alt="The Your LinkedIn profile card on the Account page showing Harbor Editor, LinkedIn · since 19 Dec 2026, and a Disconnect button on the right" width="624" />
+    </Frame>
+
+    If you have no personal LinkedIn profile connected in this organization, the **Your LinkedIn profile** card does not appear on the **Account** page.
+  </Step>
+  <Step title="Confirm Disconnect">
+    In the **Disconnect LinkedIn?** dialog, check the count of scheduled posts that will be cancelled (if any), then click **Disconnect** (or click **Cancel** to leave the profile connected).
+
+    A confirmation message reads *LinkedIn disconnected.*, any posts scheduled to that profile are cancelled while your drafts are kept, and the profile disappears from the **Account** page (when no profiles remain, the **Your LinkedIn profile** card hides automatically).
+  </Step>
+</Steps>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| Error: *Your LinkedIn profile stays connected, because a post scheduled on it couldn't be cancelled and still goes out. Try again in a few minutes.* | BeatSquares cancels scheduled posts before disconnecting so a queued post does not publish after you disconnect. Cancelling one of your scheduled posts was refused, so the dialog stays open and your profile stays connected (any other scheduled posts that already cancelled are deducted from the count). | Wait a few minutes and click **Disconnect** again on your Personal Square or on your **Account** page under **Your LinkedIn profile**. |
+| Error: *Your LinkedIn profile stays connected, because a post scheduled on it couldn't be cancelled and still goes out. This is a problem on our side. We've been alerted — please try again later.* | Cancelling a scheduled post failed because of a service issue on our side, so your profile was kept connected. | Wait and try **Disconnect** again later, or contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| Error: *LinkedIn isn't reachable right now. Please try again.*, *Too many requests to LinkedIn right now — wait a moment and retry.*, or *Couldn't disconnect LinkedIn. Please try again.* | A temporary network or rate-limit issue prevented the disconnect from completing. Nothing was removed. | Wait a moment and click **Disconnect** again. |
+| Alert on the **Account** page: *We couldn't check whether you connected a LinkedIn profile. Reload the page to try again.* | BeatSquares could not load your connected LinkedIn profiles. | Reload the **Account** page and try again. |
+| **Your LinkedIn profile** does not appear on the **Account** page | You do not currently have a personal LinkedIn profile connected in this organization (for example, it was never connected or has already been disconnected). | No disconnect is needed. |
+| Only a one-line status appears on the Personal Square (for example, *Connected as [Name]. Only [Name] can change this connection.*) with no **⋯** menu or **Disconnect** button | You are signed in as a co-owner or an **Admin** who is not the Square's holder. Only the holder can disconnect their own personal LinkedIn profile. | Ask the Square's holder to disconnect their profile from their Square or their **Account** page. If they are leaving your organization, removing them under Dashboard → **Settings** → **Users** cancels their scheduled posts and disconnects their profile automatically. |
+| The Square card shows *Connected as [Your Name]* with *This Square doesn't post to your profile, because you aren't one of its owners.* | You are an **Admin** who is the Square's holder, but you were removed from its **Owners** list. The Square cannot publish to your profile until you are added back, though your LinkedIn profile is still stored and any posts scheduled earlier still go out unless you disconnect. | Click **⋯** → **Disconnect** here (or disconnect on your **Account** page) to remove your profile and cancel scheduled posts, or open **Settings** → **Owners** and add yourself back if you want the Square to publish again. |
+| You are an **Editor** who was removed from your Personal Square's owners and now see **Square not found** | Editors lose access to a Personal Square once they are removed from its owners, while their connected LinkedIn profile and any previously scheduled posts stay active. | Click your name in the top-right header → **Account**, then click **Disconnect** under **Your LinkedIn profile**. To be added back to the Square, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| **Disconnect LinkedIn?** closed on its own on the Square | A newer personal LinkedIn profile replaced the one you opened the dialog for, so BeatSquares closed the dialog to prevent disconnecting the newer profile by mistake. | Check the updated connection card and open **⋯** → **Disconnect** again if you still want to disconnect it. |
+| **Post to LinkedIn** and **Schedule** are greyed out (*Publishing unlocks once LinkedIn is connected.*) | No personal LinkedIn profile is currently connected (for example, after disconnecting). Automatic drafts also pause until your profile is connected again. | Reconnect or connect your personal LinkedIn profile when you are ready to resume publishing. |
+
+## What's next
+
+- [Add or remove co-owners of your Personal LinkedIn Square](/core-features/add-or-remove-personal-linkedin-co-owners)
+- [Post to LinkedIn or schedule a post](/core-features/post-to-linkedin)
+- [Create a LinkedIn post](/core-features/creating-linkedin-carousels)
