@@ -1,0 +1,106 @@
+---
+title: "Delete a source"
+description: "Permanently remove a content source from your organization, understand how deletion updates Squares, Blueprints, and existing content, and see when deletion is refused."
+rows: [SR5]
+---
+
+Deleting a content source permanently removes it from **Organization Settings** → **Sources** and stops all future imports from that source. If you only want to pause imports temporarily while keeping the source's settings and Square bindings intact, use **Deactivate** instead (see [Change a source](/core-features/change-a-source)).
+
+### What happens after you delete a source
+
+- **Removal is permanent:** The source disappears from **Content Sources** immediately and cannot be restored from the interface.
+- **Imports stop immediately:** Scheduled imports stop, any queued import run that starts afterwards exits without importing, and external pushes or scrapers targeting the source are no longer accepted.
+- **Existing items stay available, with pictures withheld:** Articles, events, press releases, polls, web pages, and social posts already imported from the source remain in BeatSquares and can still be picked in the content picker (their cards no longer show a source name, and the deleted source disappears from the **Source** filter). Pictures attached to items from a deleted source are always withheld from new generations and greyed out as *Image rights not cleared for this source* in the image picker, even if **Use this source's images** was switched on before deletion. Existing drafts keep any pictures they already hold, and a deleted source's static event picture still applies to its events.
+- **Squares and multi-source Blueprints update automatically:** You do not need to unbind a source from your Squares before deleting it. BeatSquares automatically removes the source from every Square bound to it, and drops it from any Blueprint or segment that read it alongside at least one other source (keeping the remaining source or sources without widening to all Square sources).
+- **If it was a Square's only bound source:** When a Square had no other bound source — and no Blueprint or segment narrowed specifically to this source — detaching it leaves that Square at `0 sources selected`. Its content picker and scheduled curation then read across all of your organization's sources, while automatic pushed triggers (such as WhatsApp new-article suggestions, press-release suggestions, and anchor dispatch) stop running until you bind at least one source on that Square's **Sources** tab again.
+- **When deletion is refused:** BeatSquares refuses to delete a source while it is the **only** source read by any Blueprint or content-fed segment of an active Square. Nothing is deleted or modified until that Blueprint or segment points elsewhere. Archived Squares do not block deletion.
+- **URLs are freed for reuse:** Deleting a **Sitemap** (or **WordPress**) source frees its URL so you can add a new source with the same URL later.
+- **Recorded in the Audit log:** Every successful deletion adds a *Removed source* entry under **Organization Settings** → **Audit log**.
+
+<Note>
+  Only **Admin** accounts see **Settings** on the Dashboard and can delete content sources.
+</Note>
+
+## Delete a source in Organization Settings
+
+You can delete both **Active** and **Deactivated** sources from the **Sources** tab.
+
+<Steps>
+  <Step title="Open Organization Settings → Sources">
+    On the Dashboard, click **Settings** in the top bar, then click the **Sources** tab.
+
+    Under **Content Sources**, BeatSquares lists **Active** sources above **Deactivated** sources.
+
+    <Frame>
+      <img src="/images/delete-source/sources-list.png" alt="Organization Settings open on the Sources tab showing Content Sources with active RSS feed, Sitemap, and Read-only Web scraping sources listed above a Deactivated RSS feed source" width="1296" />
+    </Frame>
+  </Step>
+  <Step title="Expand the source you want to delete">
+    Click the source row to expand its settings form. Scroll to the bottom of the form where **Delete**, **Deactivate** (or **Activate** on a deactivated source), and **Save** appear.
+  </Step>
+  <Step title="Click Delete and check the confirmation banner">
+    Click **Delete** at the bottom left of the form.
+
+    **Delete** turns greyed out and an inline confirmation banner appears directly above the action buttons reading:
+
+    *Delete "\<source name\>"? Existing articles will remain.*
+
+    The banner quotes the source's **Name \*** field (rather than **Display name** when the two differ) and shows the same message regardless of whether the source imports articles, events, press releases, web pages, or social posts — existing items of every content type remain stored.
+
+    <Frame>
+      <img src="/images/delete-source/delete-confirm-banner.png" alt="The bottom of an expanded RSS feed source showing the confirmation banner Delete harbor-wire? Existing articles will remain. with Confirm and Cancel buttons above the disabled Delete button, Deactivate, and Save" width="1296" />
+    </Frame>
+  </Step>
+  <Step title="Click Confirm (or Cancel to keep the source)">
+    - Click **Confirm** to delete the source permanently. A confirmation message reads *Source deleted successfully.*, the row disappears from **Content Sources**, and BeatSquares updates every Square bound to it.
+    - Click **Cancel** to dismiss the banner without deleting the source. **Delete** becomes clickable again.
+  </Step>
+</Steps>
+
+## When deletion is refused by a Blueprint or segment
+
+If a source is the **only** source read by a Blueprint or a content-fed segment of an active Square, clicking **Confirm** does not delete the source or change any Square. Instead, BeatSquares shows an error message listing every affected Square and Blueprint (and segment, when narrowed at segment level):
+
+- Blueprint refusal: *This source is the only one these Blueprints read: \<Square\> / \<Blueprint\>. Point them at another source or let them read all Square sources first.*
+- Segment refusal: *This source is the only one these Blueprints read: \<Square\> / \<Blueprint\> / "\<Segment\>". Point them at another source or let them read all Square sources first.*
+
+If more than one Blueprint or segment relies only on this source, all of them are listed, separated by semicolons.
+
+Because Blueprints are configured by our team (Admins do not see a **Blueprints** tab in Square **Settings**):
+
+1. Contact [support@beatsquares.com](mailto:support@beatsquares.com) and include the Square, Blueprint, and segment names shown in the error message, along with whether you want them pointed at another source or set to read all of the Square's sources.
+2. Once our team updates the Blueprint or segment, return to **Organization Settings** → **Sources** and delete the source again.
+3. If you want to stop new imports right away while waiting, click **Deactivate** instead — deactivating a source is never blocked by Blueprint narrowings.
+
+## Deleting Read-only sources
+
+Sources configured in code by our team — such as **Web scraping**, **Email**, or **Chrome plugin** sources — carry a **Read-only** badge. Even though their **Name \*** and connection settings are locked, their expanded form still includes **Delete**.
+
+<Frame>
+  <img src="/images/delete-source/readonly-source-delete.png" alt="An expanded Read-only Web scraping source under Organization Settings showing Civic Calendar with Read-only and Active badges, locked Name civic-calendar-spider, the managed-in-code note, and the Delete, Deactivate, and Save buttons" width="1244" />
+</Frame>
+
+<Note>
+  **Read-only** source types cannot be re-added through **Add Source**. If you only want to pause imports from a **Read-only** source, click **Deactivate** instead of **Delete**. If you delete a **Read-only** source and later need it back, contact [support@beatsquares.com](mailto:support@beatsquares.com).
+</Note>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | Only **Admin** accounts can open **Organization Settings** and delete content sources. | Ask an **Admin** in your organization to delete the source, or to upgrade your role under **Settings** → **Users**. |
+| *This source is the only one these Blueprints read: \<Square\> / \<Blueprint\>. Point them at another source or let them read all Square sources first.* (or *... \<Square\> / \<Blueprint\> / "\<Segment\>"...*) | At least one Blueprint or segment on an active Square narrows exclusively to this source, so deletion was refused and nothing changed. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) naming the Square, Blueprint, and segment (if listed) from the message so our team can update it first, then try deleting the source again. Click **Deactivate** if you need imports paused immediately. |
+| **Delete** is greyed out inside the expanded source | The inline confirmation banner is already open directly above the action buttons, or a deletion request is already running. | Click **Confirm** in the banner to finish deleting, or click **Cancel** to dismiss the banner and re-enable **Delete**. |
+| *This source no longer exists.* | Another Admin already deleted this source while your **Sources** tab was open. | The **Content Sources** list refreshes automatically; no further action is needed. |
+| *You do not have permission to perform this action.* | Your account does not have Admin permissions for this organization. | Ask an **Admin** in your organization to delete the source. |
+| *Failed to delete source.* | Deleting the source failed temporarily. | Wait a moment and try clicking **Delete** → **Confirm** again. |
+| *Failed to load sources* (*Please close and reopen settings to retry.*) | The **Sources** tab failed to load your organization's sources. | Close **Organization Settings** and click **Settings** → **Sources** again. |
+| A Square now shows `0 sources selected`, pulls items from across the organization, or stopped receiving automatic suggestions after deletion | The deleted source was that Square's only bound source. | Open the Square's **Settings** → **Sources** tab and bind at least one active source (or contact [support@beatsquares.com](mailto:support@beatsquares.com) for LinkedIn, WhatsApp, Instagram Tiles, X, or Bluesky Squares). |
+| Pictures on previously imported items appear greyed out with *Image rights not cleared for this source* | Pictures attached to items from a deleted source are always withheld from new generations because image permission can no longer be changed for that source. | Pick a picture from another tab in the image picker (**AI Generate**, **Pexels**, **Upload**, **URL**, or **Library**). See [Allow or withhold a source's images](/core-features/allow-or-withhold-a-sources-images). |
+
+## What's next
+
+- [Change a source](/core-features/change-a-source)
+- [Add a source](/core-features/add-a-source)
+- [Choose which sources a Square reads](/core-features/choose-square-sources)
+- [Allow or withhold a source's images](/core-features/allow-or-withhold-a-sources-images)
