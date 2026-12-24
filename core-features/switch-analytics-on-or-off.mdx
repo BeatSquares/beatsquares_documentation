@@ -1,0 +1,92 @@
+---
+title: "Switch analytics on or off for your organization"
+description: "Turn organization-wide analytics on or off and hide analytics for individual Square formats under Organization Settings → Analytics."
+rows: [AN2]
+---
+
+BeatSquares starts with analytics switched off for every organization. An **Admin** can switch analytics on for the whole organization in **Organization Settings** → **Analytics**, hide analytics for specific Square formats where your team already uses its own reporting, restore hidden formats later, or switch analytics off again at any time.
+
+Switching analytics on or hiding a format controls only what your team **sees** in BeatSquares — it never stops BeatSquares from collecting metrics. Channel metrics keep being gathered in the background over their 8-day freshness window and editorial production history stays recorded, so turning analytics (or a previously hidden format) on displays recently collected figures immediately rather than starting blank.
+
+<Note>
+  Only **Admin** accounts see the **Settings** button on the Dashboard and can change organization analytics settings. Once an Admin switches analytics on, every **Editor** and **Admin** in the organization can read analytics for the Squares they have access to (see [Read a Square's numbers](/core-features/read-square-analytics)).
+</Note>
+
+## Switch analytics on or hide specific formats
+
+<Steps>
+  <Step title="Open Organization Settings → Analytics">
+    On the Dashboard, click **Settings** in the top right to open **Organization Settings**.
+
+    In the tab bar at the top of the dialog, click the **Analytics** tab (the bar-chart icon).
+
+    By default, **Enable analytics** is switched off, the checkboxes under **Hide for specific formats** are greyed out, and **Save Changes** is disabled.
+
+    <Frame>
+      <img src="/images/analytics-switch/analytics-tab-off.png" alt="Organization Settings open on the Analytics tab in its default off state, showing Enable analytics switched off, the five checkboxes under Hide for specific formats greyed out, and Save Changes disabled" width="864" />
+    </Frame>
+  </Step>
+  <Step title="Turn analytics on for the organization">
+    Click the **Enable analytics** switch to turn it on. The checkboxes under **Hide for specific formats** and the **Save Changes** button become active.
+
+    If you want analytics shown for all formats, click **Save Changes** in the bottom right of the dialog right away. BeatSquares confirms *Analytics settings saved.*, turns **Save Changes** greyed out again, and displays your organization's analytics immediately on the Dashboard, on each Square, and inside media items.
+  </Step>
+  <Step title="Hide or restore specific formats (optional)">
+    With **Enable analytics** switched on, you can hide analytics for individual formats under **Hide for specific formats**:
+
+    - **Newsletter**
+    - **Podcast**
+    - **WhatsApp**
+    - **LinkedIn**
+    - **Instagram**
+
+    Check each format you want to hide (or uncheck a format to show its analytics again), then click **Save Changes**.
+
+    <Frame>
+      <img src="/images/analytics-switch/analytics-tab-hide-format.png" alt="Organization Settings open on the Analytics tab with Enable analytics switched on, Newsletter checked under Hide for specific formats, and Save Changes enabled" width="864" />
+    </Frame>
+
+    BeatSquares confirms *Analytics settings saved.* and updates every analytics surface immediately. Checked formats disappear from the Dashboard totals, card hover previews, Square headers, item strips, and item panels while unchecked formats remain visible.
+  </Step>
+  <Step title="Switch analytics off for the whole organization (optional)">
+    To hide every analytics surface across your organization, reopen **Settings** → **Analytics**, click the **Enable analytics** switch to turn it off, and click **Save Changes**.
+
+    While **Enable analytics** is off, **Hide for specific formats** turns greyed out again. Any formats you previously checked remain checked in the background — if you switch **Enable analytics** back on later, uncheck any format you now want to see and click **Save Changes**.
+
+    Click **Close** (**X**) in the top right when you are finished. If you switch tabs or close **Organization Settings** before clicking **Save Changes**, BeatSquares asks **Discard unsaved changes?** (*You have unsaved changes. Discarding will lose them.*) — click **Cancel** to stay and click **Save Changes**, or **Discard** to drop your edits.
+  </Step>
+</Steps>
+
+## What changes when you save
+
+Saving on the **Analytics** tab takes effect immediately in your browser and refreshes automatically for colleagues across your organization:
+
+- **When Enable analytics is off**:
+  - The Dashboard hides the production bar (**Posts (week)**, **Avg. Time to Publish**, **Avg AI-Edit Rate**, **Drafts in Progress**), the **Reach** / **Engagement** / **Revenue** pillars, and all Square card hover KPI overlays.
+  - Opening any Square hides its top metrics strip, milestone card, and per-item performance strips.
+  - Opening any media item hides both its **Production** card and its channel performance card.
+- **When Enable analytics is on and a format is checked under Hide for specific formats**:
+  - Items in that format are excluded from the Dashboard production bar counts and averages.
+  - Squares in that format are excluded from the Dashboard **Reach**, **Engagement**, and **Revenue** pillars and show no card hover KPI overlay.
+  - Inside Squares of that format, the top metrics strip, milestone card, per-item performance strips, **Production** card, and channel performance card are all hidden.
+  - Because **Podcast** Squares have no channel metrics or Dashboard pillars, checking **Podcast** removes podcast episodes from the Dashboard production bar and hides the **Production** card inside published podcast episodes.
+  - If every format your organization uses is checked while **Enable analytics** stays on, the Dashboard production bar stays visible with `0` counts and em-dashes (**—**) for averages, and the pillars show **—**. To remove those empty bars completely, switch **Enable analytics** off.
+- **Audit log**: Each saved change to **Enable analytics** or **Hide for specific formats** is recorded in **Organization Settings** → **Audit log** as **Changed Organization settings** (`analytics`).
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | You are signed in as an **Editor**. Only **Admin** accounts can open **Organization Settings** and change analytics settings. | Ask an **Admin** in your organization to update **Settings** → **Analytics**. |
+| All checkboxes under **Hide for specific formats** are greyed out | **Enable analytics** is currently switched off (or a save is in progress). | Switch **Enable analytics** on first to check or uncheck individual formats, then click **Save Changes**. |
+| **Save Changes** is greyed out | Nothing on the **Analytics** tab has changed since you opened it or last saved, or a save is currently running. | Toggle **Enable analytics** or a format checkbox before clicking **Save Changes**. |
+| **Discard unsaved changes?** (*You have unsaved changes. Discarding will lose them.*) | You clicked another tab or **Close** (**X**) before saving your changes. | Click **Cancel** to stay on the **Analytics** tab and click **Save Changes**, or click **Discard** to drop your edits. |
+| **Failed to load analytics settings** (*Try refreshing the page.*) | BeatSquares could not load your organization's current analytics settings. | Refresh the page and reopen **Settings** → **Analytics**. If the alert persists, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| *Failed to save analytics settings.* | The save request failed temporarily. Your toggles remain in place and unsaved. | Click **Save Changes** again. If saving keeps failing, reload the page or contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| Switching **Enable analytics** back on still leaves one or more formats hidden | Formats you checked under **Hide for specific formats** before turning analytics off stay remembered when you turn analytics back on. | Uncheck those formats under **Hide for specific formats** and click **Save Changes**. |
+| Analytics is on for a format, but a Square shows **—** instead of numbers | No channel measurement has arrived within the last 8 days, the channel is not yet connected, or no published items have metrics yet. | See [Read a Square's numbers](/core-features/read-square-analytics) for freshness windows and per-format metric details. |
+
+## What's next
+
+- [Read a Square's numbers](/core-features/read-square-analytics)
+- [Open a Square and read its items](/core-features/open-a-square-and-read-its-items)
