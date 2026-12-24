@@ -1,0 +1,127 @@
+---
+title: "Start a draft in a Sub-Square from a published item"
+description: "Create a draft in a Sub-Square directly from a published item in its main Square or from the Sub-Square's parent-item picker, and follow the link back to the parent item."
+rows: [D6]
+---
+
+A Sub-Square produces its own items from the finished items of its main Square — either as another edition in the same format (for example, a weekend newsletter edition) or in a different format (for example, a podcast episode made from a published newsletter issue).
+
+You can start a Sub-Square draft in two ways: directly from the published item in the main Square, or from inside the Sub-Square using its parent-item picker. Both paths do the same thing:
+
+- The new draft is created in the Sub-Square under the parent item's name.
+- Every segment in the Sub-Square's Blueprint that is linked to segments of the main Square starts generating automatically from the parent item's finished text, using the Sub-Square's own strategy.
+- Any independent segments (not linked to the parent) and Overview segments stay ready for you to fill or generate in the draft editor as usual.
+- If a linked segment's parent segments are all empty or were deleted from the parent item, that linked segment is left out of the new draft. A lone static parent segment behind a single link is copied verbatim.
+- While linked segments are generating, the draft appears in the Sub-Square's list with a **Generating** badge, then changes to **New** once generation finishes.
+
+<Note>
+  Any **Editor** or **Admin** who has access to both the main Square and the Sub-Square can start a draft in the Sub-Square. If either Square has assigned owners, Editors who are not owners cannot access it and will not see that Sub-Square offered on the parent item.
+</Note>
+
+## Before you start
+
+- The main Square must have at least one **published or finished item** — a built newsletter, podcast, LinkedIn, or Instagram item (**Ready**, **Scheduled**, or **Published**), or a sent WhatsApp message (**Published**).
+- The Sub-Square must be active (not archived) and have its Blueprints configured by BeatSquares. If your Admin just created the Sub-Square, contact [support@beatsquares.com](mailto:support@beatsquares.com) to set up its Blueprints and parent segment links (see [Creating Squares](/core-features/creating-squares)).
+- Items built **From one article** — planned or composed LinkedIn and Instagram carousels from one article, and X or Bluesky threads — cannot be used as the parent of a Sub-Square draft.
+
+## Option 1: Start a draft from a published item in the main Square
+
+This is the fastest way to spin off a Sub-Square draft right after building or sending an item in the main Square.
+
+<Steps>
+  <Step title="Open the published item in the main Square">
+    Open your main Square from the Dashboard and click a built or sent item to open its published view in the slide-over panel.
+
+    Where the Sub-Square button appears depends on the main Square's format:
+
+    - **Newsletter**: in the bottom action bar beside **Copy HTML**.
+    - **Podcast**: in the **Podcast Preview** header bar beside **Back to editing**.
+    - **LinkedIn** and **Instagram Tiles**: in the bottom action bar on the **Preview and publish** tab (or the published view for LinkedIn text posts).
+    - **WhatsApp**: in the top-right header of the sent message card, opposite the message title.
+
+    <Frame>
+      <img src="/images/sub-square-draft/create-draft-action-bar.png" alt="Published view of Morning Briefing — Harbor Bridge Reopens showing Create draft in Morning Briefing Podcast in the bottom action bar beside Copy HTML" width="864" />
+    </Frame>
+  </Step>
+  <Step title="Click Create draft in [Sub-Square] or open Create draft in…">
+    The button adapts to how many active Sub-Squares the main Square has (among the ones you can access):
+
+    - **One Sub-Square**: click **Create draft in [Sub-Square name]**.
+    - **Two or more Sub-Squares**: click **Create draft in…** to open the dropdown menu, then click the Sub-Square you want to create a draft in.
+
+    <Frame>
+      <img src="/images/sub-square-draft/multiple-sub-squares-menu.png" alt="Published view of City Desk Digest — Thursday Edition with the Create draft in… menu open, offering City Desk Audio to start a new draft and Open in Weekend Edition for a draft that already exists" width="864" />
+    </Frame>
+  </Step>
+  <Step title="Open the new draft in the Sub-Square">
+    A confirmation notification appears (**Draft created in [Sub-Square name]**) with an **Open** button. Click **Open** to jump straight into the new draft.
+
+    At the same time, the control on the published item switches immediately to **Open in [Sub-Square name]** (either directly in the action bar, or inside the **Create draft in…** menu). Clicking **Open in [Sub-Square name]** opens the newest draft created from this item in that Sub-Square.
+
+    <Frame>
+      <img src="/images/sub-square-draft/draft-created-open-in.png" alt="Bottom action bar after creating a draft, where Create draft in Morning Briefing Podcast has switched to Open in Morning Briefing Podcast" width="816" />
+    </Frame>
+
+    <Note>
+      Once a Sub-Square already has a draft made from this published item (among the Sub-Square's newest 100 items, in any status), the parent item shows **Open in [Sub-Square name]** instead of creating a duplicate. To make a **second** draft from the same published item, use [Option 2](#option-2-start-a-draft-from-inside-the-sub-square) below.
+    </Note>
+  </Step>
+</Steps>
+
+## Option 2: Start a draft from inside the Sub-Square
+
+Use this path when you are already working inside the Sub-Square, when you want to pick from older published items in the main Square, or when you want to create an additional draft from a parent item that already has one.
+
+<Steps>
+  <Step title="Open the Sub-Square and click its Create button">
+    Open the Sub-Square from the Dashboard or the Square switcher. (On newsletter and podcast Sub-Squares, **Settings** → **General** also shows **Sub-square of** with a link to the main Square.)
+
+    Click the **Create** button in the top-right header (or in the center of the page if the Sub-Square has no items yet) — for example **Create Podcast**, **Create Newsletter**, **Create Message**, **Create Linkedin post**, or **Create Instagram post**.
+
+    The **Select Media Item from Main Square** dialog opens, listing the published and finished items from the main Square's newest 100 items.
+  </Step>
+  <Step title="Find and select a published item from the main Square">
+    Use *Search media items...* at the top of the dialog to filter the list by name, then check the box next to the published item you want to use (only one item can be selected at a time; checking another replaces your selection).
+
+    Each row shows the item's title, creation date, and segment count. If the Sub-Square already holds a draft made from that item (among the Sub-Square's newest 100 items), the row shows a link such as **Podcast already created** or **Newsletter already created**:
+
+    - Click that link to open the existing draft directly without creating a new one.
+    - Or check the row anyway if you want to create another draft from the same parent item.
+
+    <Frame>
+      <img src="/images/sub-square-draft/sub-square-picker-dialog.png" alt="The Select Media Item from Main Square dialog in Morning Briefing Podcast showing Morning Briefing — Harbor Bridge Reopens marked Podcast already created and Morning Briefing — Summer Ferry Timetable checked with 1 item selected and Create Podcast enabled" width="768" />
+    </Frame>
+  </Step>
+  <Step title="Click Create to start the draft">
+    Click the confirm button at the bottom right (**Create Podcast**, **Create Newsletter**, **Create Linkedin post**, or **Create Post** on WhatsApp Sub-Squares).
+
+    The dialog closes immediately and your new draft appears at the top of the Sub-Square's item list under the parent item's name with a **Generating** badge while its linked segments are written. Once generation finishes, click the card to review, edit, verify, and publish it.
+  </Step>
+</Steps>
+
+## Follow the link back to the parent item
+
+When you open a Sub-Square draft in the **Newsletter** or **Podcast** editor, a breadcrumb at the top of the editor traces where the draft came from:
+
+`Main Square name › Parent item name › Current draft name`
+
+- Click the first breadcrumb link to open the main Square.
+- Click the second breadcrumb link to jump straight back to the parent item this draft was created from.
+
+<Frame>
+  <img src="/images/sub-square-draft/draft-breadcrumb-editor.png" alt="The opened draft in Morning Briefing Podcast showing the Morning Briefing › Morning Briefing — Harbor Bridge Reopens › Morning Briefing — Harbor Bridge Reopens breadcrumb above the generated podcast script" width="864" />
+</Frame>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Create draft in** button appears on a published item | One of four things applies: the Square has no active Sub-Squares you have access to; the item is still a draft and has not been built (or sent, on WhatsApp) yet; the item was built **From one article** (a one-article carousel or an X/Bluesky thread); or the Sub-Square is archived. | Build or send the item first (for drafts), check that an active Sub-Square exists and that you have access to it, or use a standard multi-article item if the item is marked **From one article**. |
+| **Create draft in [Sub-Square]** is greyed out with tooltip *Checking [Sub-Square] for a draft made from this issue…* | BeatSquares is still checking whether a draft from this item already exists in that Sub-Square. | Wait a moment for the check to finish; the button switches to **Create draft in** or **Open in** automatically. |
+| **Create draft in [Sub-Square]** is greyed out with tooltip *Couldn't check [Sub-Square] for a draft made from this issue. Reload the page to try again.* (or menu item reads *[Sub-Square] — couldn't check*) | The request that checks the Sub-Square's items failed, so BeatSquares holds back creation to avoid duplicates. | Reload the page and try again, or open the Sub-Square directly and use its picker. |
+| Error toast: *Sub-square has no blueprints — cannot create segments* (or the **Create** button inside the Sub-Square is greyed out) | The Sub-Square does not have any Blueprints configured yet. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) with the Sub-Square's name so our team can configure its Blueprints and link its segments to the main Square. |
+| Warning toast: *The draft in [Sub-Square] was created, but one of its segments could not start generating. Open it to try again.* (or *N of its segments*) | The draft was saved and any other linked segments went ahead, but one or more linked segments failed to start generating. | Click **Open** on the toast (or open the draft from the Sub-Square's list) and click **Try again** on the segment that did not start. |
+| Picker shows *No media items available* | The main Square has no published or finished items yet (none of its newest 100 items have been built or sent). | Open the main Square and build (or send, on WhatsApp) an item first, then reopen the picker. |
+| Picker shows *No media items match your search* | No published item title in the main Square matches the text in *Search media items...*. | Clear or shorten your search query. |
+| After picking an item in the Sub-Square, the card stays in the list as **Failed** with a red reason (such as *A carousel from one article cannot be created in a sub-square.*) | The server refused to create the draft, so nothing was saved. | Read the red reason under the timestamps. Click **Try again** if it was a temporary error, or click **Discard** to remove the card from the list and pick a different parent item. |
+| Breadcrumb shows a greyed-out parent crumb with tooltip *Parent square unavailable* or *Parent unavailable* | The main Square or parent item could not be loaded (for example, because you do not have access to it or it was removed). | The draft itself still works normally; ask an Admin if you need access to the parent Square. |
