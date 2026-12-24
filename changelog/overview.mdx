@@ -10,6 +10,24 @@ rss: true
 
 ## Recent Updates
 
+<Update label="December 24, 2026" description="Released December 24, 2026">
+{/* release:a51259dcd4c1 */}
+
+**Improvements**
+
+- **LinkedIn statistics fill missed days**: A LinkedIn post's statistics now fill in days that were missed during its first 30 days, so its numbers no longer stall after a gap.
+- **Steadier LinkedIn engagement rate**: A LinkedIn Square's engagement rate averages its five most recent posts that have a rate, so a post whose days were filled in later does not pull it down.
+- **Clearer Brevo test email message**: When Brevo does not confirm a test email, you are asked to check the inbox before sending it again.
+
+**Bug Fixes & Stability**
+
+- **No newsletter sent twice**: When a maintenance page or firewall answers in place of CleverPush or Brevo, it is no longer taken for their answer, so a newsletter is not sent twice and a working key is not marked as broken.
+- **Correct status with several sends**: With several CleverPush sends under one label, a newsletter that went out no longer shows as Failed.
+- **No second build from a late Publish click**: A Publish click that arrives after the post was generated asks you to reload the page instead of starting a second build.
+- **Right name on a segment's sign-off**: When two people publish at the same moment, the sign-off names the person whose publish went through.
+
+</Update>
+
 <Update label="December 23, 2026" description="Released December 23, 2026">
 {/* release:53f988c370db */}
 
