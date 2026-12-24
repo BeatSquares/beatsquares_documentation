@@ -1,0 +1,106 @@
+---
+title: "Choose your organization's quotation marks"
+description: "Set one Quote Style for your organization under Organization Settings → Brand so newsletters, LinkedIn, Instagram, X, and Bluesky items use consistent quotation marks."
+rows: [T3]
+---
+
+An **Admin** chooses the quotation marks your organization publishes with under **Organization Settings** → **Brand**. **Quote Style** is one organization-wide setting — it applies across your organization's Squares rather than being configured per Square.
+
+New organizations start with **Quote Style** set to **Off**, which keeps every quotation mark as written. BeatSquares never guesses quotation marks from the language of your content, because publishers writing in the same language often follow different conventions.
+
+<Note>
+  Only **Admin** accounts see the **Settings** button on the Dashboard and can change **Quote Style**. Once an Admin saves a style, every **Editor** and **Admin** in the organization gets it automatically when generating, editing, or saving supported items.
+</Note>
+
+## Available styles
+
+You can choose from five fixed styles. Each active style defines both a primary pair for standard quotations and a secondary pair for a quotation inside a quotation:
+
+| Style | Quotation | Inside a quotation |
+| --- | --- | --- |
+| **Off** | Keeps every mark as written (`"Zitat"`) | Keeps every mark as written |
+| **German** | `„…“` | `‚…‘` |
+| **German guillemets** | `»…«` | `›…‹` |
+| **Swiss** | `«…»` | `‹…›` |
+| **English** | `“…”` | `‘…’` |
+
+In every active style, apostrophes (`'` between letters or digits, or an unpaired `'`) become `’`.
+
+## Which formats use Quote Style
+
+- **Applies to**: Newsletters, LinkedIn posts and carousels, Instagram tiles, captions, and first comments, X posts and threads, and Bluesky posts and threads. (The **Quotation marks** description in Settings names newsletters, LinkedIn, and Instagram, and the same setting applies to X and Bluesky posts as well.)
+- **Never applies to**: Podcast episodes and WhatsApp messages. Those formats always keep quotation marks as written.
+
+## Choose or change your Quote Style
+
+<Steps>
+  <Step title="Open Organization Settings → Brand">
+    On the Dashboard, click **Settings** in the top right to open **Organization Settings**.
+
+    In the tab bar at the top of the dialog, click the **Brand** tab (the palette icon).
+
+    The **Quotation marks** section opens directly, showing five preview cards. If your organization has not chosen a style yet, **Off** is selected and **Save Changes** in the bottom right is disabled.
+
+    <Frame>
+      <img src="/images/quotation-marks/brand-tab-default.png" alt="Organization Settings open on the Brand tab showing the Quotation marks heading, the five Quote Style cards with Off selected by default, the non-retroactive helper note, and Save Changes disabled" width="936" />
+    </Frame>
+  </Step>
+  <Step title="Select a quotation-mark style">
+    Compare the primary and nested quotation previews on each card, then click the card for the style you want: **Off**, **German**, **German guillemets**, **Swiss**, or **English**.
+
+    The chosen card highlights with a dark border and **Save Changes** becomes active.
+
+    <Frame>
+      <img src="/images/quotation-marks/brand-tab-selected.png" alt="Organization Settings open on the Brand tab with the German Quote Style card selected showing „Zitat“ and ‚Zitat im Zitat‘ and Save Changes enabled at the bottom right" width="936" />
+    </Frame>
+  </Step>
+  <Step title="Click Save Changes">
+    Click **Save Changes** in the bottom right of the dialog.
+
+    BeatSquares displays *Brand settings saved.*, disables **Save Changes** again, and applies your chosen style immediately for new text across your organization.
+
+    Click **Close** (**X**) in the top right when you are finished. If you switch to another tab or close **Organization Settings** before clicking **Save Changes**, BeatSquares asks **Discard unsaved changes?** (*You have unsaved changes. Discarding will lose them.*) — click **Cancel** to stay and save, or **Discard** to drop your selection.
+  </Step>
+</Steps>
+
+You can switch to another style — or return to **Off** — at any time by reopening **Settings** → **Brand**, clicking another card, and clicking **Save Changes**.
+
+## What happens after you save
+
+- **Applies only to text generated, saved, inserted, or typed from now on**: Changing **Quote Style** never rewrites text that is already stored.
+  - **Sent or published items** keep the exact marks they went out with.
+  - **In-progress drafts** keep their stored marks until a segment is saved or regenerated again. If you change **Quote Style** mid-draft, re-save or regenerate any already-drafted segments so the whole item uses the same style.
+- **How text is restyled on generation and save**:
+  - Generating any supported segment (including intros, outros, slides, tiles, post copy, and headlines copied from source articles), inserting a block on a canvas newsletter, saving a segment, or verifying post copy converts straight `"` and `'` as well as paired quotation marks from other styles into your chosen style.
+  - Nested quotations automatically use your style's secondary pair.
+  - Saving a segment restyles all shown text in that segment, even fields you did not edit.
+- **What you see while typing**:
+  - In canvas newsletters, LinkedIn slides and post text, Instagram tiles, captions, and first comments, and X and Bluesky posts, typing `"` immediately inserts your style's opening or closing mark and typing `'` after a letter or digit immediately inserts `’`.
+  - Pasted or autocorrected text, nested quotations, and single quotes not preceded by a letter or digit keep their typed characters until you save, when BeatSquares settles every pair.
+- **What stays unchanged**:
+  - Web addresses, email addresses, HTML tags, complete email personalization code, and LinkedIn tags are never modified (typing inside personalization code also keeps straight quotes).
+  - Unpaired typographic marks used as decoration (such as `››` arrows or `»` bullets) stay as written.
+  - Individual fields cannot opt out of an active style — for example, straight inch marks such as `27"` are also converted when a style is set. Only **Off** leaves every mark untouched.
+- **Older (non-canvas) newsletter editor**:
+  - Saved HTML in the older newsletter editor is not restyled on Save, so generated or pasted text keeps its marks there.
+  - While typing with an active style, double quotes follow your chosen style (nested double quotes stay in the primary pair, standalone `'` turns into English `‘…’`, and `<<` / `>>` convert to `«` / `»`). When **Quote Style** is **Off**, the older editor still types English curly quotes (`“…”`).
+- **Audit log**: Every saved change to **Quote Style** is recorded under **Organization Settings** → **Audit log** as **Changed Organization settings** (`quote style`).
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | You are signed in as an **Editor**. Only **Admin** accounts can open **Organization Settings** and change **Quote Style**. | Ask an **Admin** in your organization to update **Settings** → **Brand**. |
+| **Save Changes** is greyed out | Your selection matches the style already saved, or a save is currently running. | Click a different style card before clicking **Save Changes**. |
+| **Discard unsaved changes?** (*You have unsaved changes. Discarding will lose them.*) | You clicked another tab, pressed Escape, or clicked **Close** (**X**) before saving your new choice. | Click **Cancel** to stay on the **Brand** tab and click **Save Changes**, or click **Discard** to drop your change. |
+| **Failed to load brand settings** (*Try refreshing the page.*) | BeatSquares could not load your organization's current **Quote Style**. | Refresh the page and reopen **Settings** → **Brand**. If the alert persists, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| Error toast: *Failed to save brand settings.* | The save request failed temporarily. Your selected card remains in place and unsaved. | Click **Save Changes** again. If saving keeps failing, reload the page or contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| An in-progress draft still shows old quotation marks after you changed **Quote Style** | Saving a new **Quote Style** never rewrites text already stored in existing drafts or sent items. | Open each draft segment you want updated and re-save or regenerate it so it picks up the new style. |
+| A podcast episode or WhatsApp message did not convert quotation marks | **Quote Style** applies only to newsletters, LinkedIn, Instagram, X, and Bluesky — never to podcasts or WhatsApp messages. | Edit quotation marks manually in podcast scripts or WhatsApp messages if you need specific characters there. |
+| Non-quotation marks such as inch marks (`27"`) are converted | When an active **Quote Style** is chosen, every straight quotation mark in shown text is restyled and individual fields cannot opt out. | Switch **Quote Style** to **Off** under **Settings** → **Brand** if you need every mark kept exactly as written. |
+
+## What's next
+
+- [Add, change the role of, or remove a colleague](/core-features/manage-team-members)
+- [Edit and publish a newsletter issue](/core-features/edit-and-publish-a-newsletter-issue)
+- [Switch analytics on or off for your organization](/core-features/switch-analytics-on-or-off)
