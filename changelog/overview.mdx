@@ -11,6 +11,33 @@ rss: true
 ## Recent Updates
 
 <Update label="December 24, 2026" description="Released December 24, 2026">
+{/* release:a6c282ff3c49 */}
+
+**Improvements**
+
+- **Edits follow their articles**: Regenerating a segment from other articles starts afresh, while regenerating from the same articles keeps your canvas edits.
+- **One quiz per quiz segment**: Whether a segment is a quiz segment now comes from its Blueprint row, it takes one quiz, and the picker says so.
+- **Keep current names what it missed**: Keep current now tells you which quiz segments the earlier quiz did not reach.
+- **Brevo senders are checked on save**: Saving a Square checks a Brevo sender that was never checked and shows the result.
+- **Clearer version limit**: The message on a slide, tile or post that has reached 20 versions now says what you can do.
+
+**Bug Fixes & Stability**
+
+- **No sends based on unreadable answers**: A newsletter is no longer sent with old content, or sent twice, when Brevo or CleverPush gives an unexpected answer, and a working Brevo key is no longer marked as broken.
+- **Cancel stops every CleverPush send**: Cancelling, going back to editing or deleting a CleverPush newsletter stops every send under its label that has not started.
+- **CleverPush send times and retries**: A CleverPush newsletter shows the time of its own scheduled send, and a failed second send no longer stays at Sending, so it can be posted again.
+- **Late Brevo sends are recognised**: A newsletter sent from Brevo more than 30 days after Send to Brevo now becomes Published with Brevo's send time.
+- **Deleted fields leave the Brevo draft**: A deleted preview text is removed from the Brevo draft, and without a reply-to address the draft gets the sender's.
+- **Webhook keys stay intact**: The placeholder shown for a stored webhook key is no longer sent on as the key itself.
+- **Divider sounds in copied Sub-squares**: A Sub-square copied from a podcast Square now finds its divider sounds.
+- **Facts no longer change by themselves**: Facts no longer read as changed or removed when nobody typed, and the note on a contradiction can be reached by keyboard.
+- **Slides keep their layout**: A slide without fields follows its template after a reorder, and a slide can no longer be added to a row whose template was removed.
+- **Post texts survive deleted articles**: A post text written from the articles no longer fails when the only article of one slide is deleted.
+- **Event templates offer events**: A template that takes events no longer offers articles.
+
+</Update>
+
+<Update label="December 24, 2026" description="Released December 24, 2026">
 {/* release:86f736214190 */}
 
 **Improvements**
