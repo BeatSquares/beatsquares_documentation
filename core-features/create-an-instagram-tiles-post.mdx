@@ -1,0 +1,262 @@
+---
+title: "Create an Instagram tiles post"
+description: "Create an Instagram carousel or single-tile post, generate and edit tiles on the canvas, write the caption and optional first comment, add hashtags and mentions, and build the post."
+rows: [I2]
+---
+
+Inside an Instagram Tiles Square, you can build single-tile posts or swipeable carousels of up to **10 tiles**, paired with a **Caption** and an optional **First comment**. Carousels can be assembled tile by tile from separate articles, or composed whole from one article when your Square has a one-article carousel Blueprint.
+
+When every tile is written and verified and your caption is saved, clicking **Generate post** renders each tile as a JPEG image at your Square's aspect ratio (`1:1` by default, or `4:5`) and marks the post **Ready**. Building a post never sends anything to Instagram — to inspect the rendered tiles and publish now or schedule for later, see [Post to Instagram or schedule a post](/core-features/post-to-instagram).
+
+<Note>
+  Instagram posts can only be created inside a Square with the **Instagram Tiles** format (see [Creating Squares](/core-features/creating-squares)). Your Square's Blueprints, tile layouts, and render ratio (`1:1` or `4:5`) are configured by our team ([support@beatsquares.com](mailto:support@beatsquares.com)). Any **Editor** or **Admin** can create, edit, verify, and build Instagram posts even before an Instagram account is connected; publishing and scheduling require a connected Instagram Business or Creator account (and Square ownership if the Square has owners).
+</Note>
+
+## 1. Create the post
+
+<Steps>
+  <Step title="Open your Instagram Square">
+    On the Dashboard, open your Instagram Square.
+  </Step>
+  <Step title="Start a new post">
+    - Click **Create Instagram post** to start a draft from your Square's default Blueprint.
+    - If your Square has more than one Blueprint (for example, a multi-article carousel, a single-tile Blueprint, or a one-article carousel), click the arrow beside the button (**More ways to create an Instagram post**) and choose the Blueprint you want.
+
+    <Frame>
+      <img src="/images/instagram-tiles/create-menu.png" alt="The More ways to create an Instagram post menu listing From one article: Story Carousel, Weekly Carousel, and Single Tile" width="265" />
+    </Frame>
+  </Step>
+  <Step title="Pick an article (one-article carousels only)">
+    If you chose a **From one article** entry (or clicked **Carousel from an article** on a Square whose Blueprints all build from one article):
+
+    1. Select one article in the **Carousel from one article** picker (or press release, if your Blueprint accepts them) and click **Build carousel**.
+    2. The picker closes and the post appears in the Square's list under the article's title, marked **From one article** and **Generating**.
+    3. Once BeatSquares finishes composing the tiles, the badge updates to **New**. Click the post in the list to open it on the **Edit** tab.
+  </Step>
+  <Step title="Rename the post (optional)">
+    Click **Edit title** beside the post name in the header, type a title, and press **Enter** (or click **Save title**). This title identifies the post inside BeatSquares and is not shown on Instagram.
+  </Step>
+</Steps>
+
+## 2. Generate, edit, and verify each tile
+
+Every post opens on the **Edit** tab with the **Caption** card at the top and the tile editor below. Every tile in the post must have content and be verified before you can build the post with **Generate post**.
+
+On a multi-tile carousel, the **Tiles** strip across the top shows each tile's thumbnail, position (`1/2`, `2/2`, …), verification state, the verified total (for example, `1 of 2 verified`), and the tile cap (`2/10 tiles`). On a post with only one tile, BeatSquares hides the strip, counters, and **Previous tile** / **Next tile** arrows automatically while keeping **More tile actions** (`…`) in the footer.
+
+<Steps>
+  <Step title="Generate each empty tile">
+    If a tile shows **No content yet**, open it and generate its content (or delete it if you do not need it — BeatSquares will not build an Instagram post while any tile is empty):
+
+    1. When no article is attached yet, click **Select source article** on the canvas placeholder or inside the **Source** panel, search or filter the **Articles** tab (or click **Add article** to add a new one), select the article for this tile, and click **Generate**.
+    2. When an article is already attached to an empty tile, click **Generate from the article** (or **Try again** if a previous run failed). If your Blueprint includes an overview tile (such as an Intro or Outro), verify your story tiles first, then generate the overview tile from its placeholder.
+    3. Repeat for any other empty tiles in the **Tiles** strip. (On a carousel built from one article, all tiles arrive generated for you.)
+  </Step>
+  <Step title="Edit text and styling directly on the canvas">
+    Click any text directly on the open tile to edit it — what you see on the canvas is what BeatSquares renders into the tile image:
+
+    - Clicking a text field opens the floating **Text** toolbar with **Bold**, **Italic**, **Text size** presets (**Aa**), a pixel size input, **Undo**, and **Redo**.
+    - Highlight specific words inside a field to apply **Bold** or **Italic** only to the selected words.
+    - Press **Enter** inside a text field to start a new line.
+    - Click **Undo all changes** in the footer at any time to discard unsaved edits to the open tile.
+    - If a tile header shows a **1 warning** (or **N warnings**) chip, hover or click it to check for template or font issues that could stop **Generate post** from rendering the tile image.
+
+    <Frame>
+      <img src="/images/instagram-tiles/edit-tile-canvas.png" alt="The Tiles editor showing Tile 1 Verified and Tile 2 To review in the strip, Tile 2 open on the canvas with the floating Text toolbar, the Source panel with the matching passage highlighted, and Save and verify" width="509" />
+    </Frame>
+  </Step>
+  <Step title="Adjust the tile image (optional)">
+    Click the background image on the tile — or open **More tile actions** (`…`) in the footer and choose **Select background image** — to open the **Image** toolbar:
+
+    - **Change image**: pick another photo under **Images from the source article** (when the source permits image use), or click **Generate with AI**, **Search Pexels**, or **More options** to upload a picture, paste a web URL, or pick from your organization's **Library**.
+    - **Crop image**: drag to reposition the photo, adjust **Zoom**, and click **Done** (or **Reset** / **Cancel**). Finish cropping before verifying the tile.
+    - **Text legibility**: drag **Darken photo behind the text** to strengthen contrast behind light text.
+
+    For full details on choosing, cropping, and crediting images, see [Choose, crop, and credit a picture](/core-features/choose-crop-and-credit-a-picture).
+  </Step>
+  <Step title="Check against the Source panel">
+    The **Source** panel beside the tile displays the full source article (*for reference, not posted*) with the passage matching the open tile highlighted:
+
+    - Click **Aa** to cycle the reading text size (Small, Medium, Large), or click **Open article** to open the source URL in a new tab.
+    - Click **Full screen** to read the full source alongside a read-only preview of the tile and **Save and verify** (press **Esc** or click **Collapse** to return).
+    - When a strategy returns checked facts, they appear above the article for reference and never block verification.
+  </Step>
+  <Step title="Reorder, regenerate, or delete tiles (optional)">
+    - **Reorder tiles**: drag thumbnails by their top-left drag handle in the **Tiles** strip, or open **More tile actions** (`…`) and choose **Move left** or **Move right**. Reordering saves automatically and keeps verified tiles verified.
+    - **Regenerate or change the article**: on a multi-article post, open **More tile actions** (`…`) and choose **Regenerate tile** or **Change article**. On a carousel built from one article, click **Regenerate** in the footer, optionally type guidance in **Instruction** (*What should change? (optional)*), and click **Rewrite tile** (each rewrite creates a **Variant**, up to 20 per tile, or click **Keep current** while running); to switch the whole carousel to another article, click **Change article** in the **Source** header. See [Regenerate a segment or change its article](/core-features/regenerate-a-segment-or-change-its-article).
+    - **Delete a tile**: hover a tile in the strip and click its trash icon (**Delete tile**), or open **More tile actions** (`…`) → **Delete tile**, and confirm **Delete**. Deleted tiles cannot be restored from the editor, and an Instagram post needs at least 1 tile (up to 10). See [Reorder, delete, and restore a segment](/core-features/reorder-delete-and-restore-a-segment).
+  </Step>
+  <Step title="Click Save and verify on every tile">
+    When the open tile looks right, click **Save and verify** in the footer. BeatSquares saves your changes, marks the tile **Verified**, updates the verified count (for example, `2 of 2 verified`), and moves to the next tile that still needs to be verified or generated.
+
+    - Click the header progress badge (for example, **To post: verify 1 more tile** or **To post: select the source article**) at any time to open **What's next** and jump straight to any remaining step.
+    - Editing a verified tile unverifies it until you click **Save and verify** again. Click **Unverify** to take back verification manually.
+  </Step>
+</Steps>
+
+## 3. Write or generate the caption and optional first comment
+
+While **Caption** is empty and any generated tile is still unverified, the **Caption** card stays locked (for example, *Verify 1 more tile to write the caption*, or *Verify the tile to write the caption* on a single-tile post). Once every tile is verified, **Caption** unlocks and expands automatically.
+
+<Steps>
+  <Step title="Generate or write the caption">
+    Click **Generate** below the **Caption** box to draft the caption from your verified tiles, or click inside **Caption** and write it yourself.
+
+    - **Autosave**: your typing saves automatically 2 seconds after you pause (shown as **Saved** below the box), when you leave the field or collapse the card, and when you click **Generate post**. On your first edit, a note reminds you *Changes save automatically while you type. Nothing goes out until you generate and post.* (click **Got it** to dismiss).
+    - **Character limit**: Instagram captions allow up to **2,200 characters**. Text past 2,200 characters turns the counter red, reads *Not saved: Longer than 2200 characters*, is never saved, and locks **Generate post** until you shorten it.
+    - **Emoji and Undo**: click **Insert emoji** to add emoji at the cursor. Once a post opens with an existing saved caption, **Undo all changes** appears beside **Regenerate** so you can revert to the caption as it stood when you opened the post.
+    - **Out-of-date warning**: if you edit and re-verify a content tile (or delete a tile) after writing the caption, BeatSquares marks **Caption** **Out of date** and names the changed tiles above the box (for example, *Tile 2 changed after this caption was written.*). Click **Regenerate** to rewrite the caption from your updated tiles, edit it yourself, or click **Dismiss** if it still matches. Reordering tiles, changing images, cropping, or styling changes never mark the caption out of date, and an out-of-date caption never locks **Generate post**.
+  </Step>
+  <Step title="Add an optional First comment">
+    Next to **Caption** (or directly beneath it on narrow screens), you can enter an optional **First comment** of up to **2,200 characters**:
+
+    - Instagram posts the first comment immediately beneath your carousel once published. Links are not clickable in Instagram captions or comments, so use it for calls to action such as pointing readers to the link in your bio.
+    - **First comment** autosaves just like **Caption** (clearing it saves no first comment).
+    - Your **First comment** does not appear in the **Preview and publish** card, and hashtags placed in **First comment** do not count toward the caption's hashtag counter.
+
+    <Frame>
+      <img src="/images/instagram-tiles/caption-and-first-comment.png" alt="The expanded Caption and First comment card showing mentions, six hashtags triggering the warning chip 6 of 5 hashtags Instagram may drop 1, Saved status, emoji picker, Mention, Suggest mentions, Regenerate, and First comment with its own 2200-character counter and Saved status" width="878" />
+    </Frame>
+  </Step>
+</Steps>
+
+<Note>
+  **Caption** has no separate Verify button — saving it or clicking **Generate post** signs it off automatically.
+</Note>
+
+## 4. Add hashtags
+
+As you type hashtags into **Caption**, the hashtag chip beneath the box counts them against Instagram's 5-hashtag limit (`0 of 5 hashtags` up to `5 of 5 hashtags`):
+
+- Every `#` followed by one or more letters, digits, or `_` (when not immediately preceded by a letter, digit, `_`, or `/`) counts as a hashtag — including repeated occurrences of the same hashtag. URL fragments (such as `https://example.com/#Top`), lone `#`, and `#` inside a word do not count.
+- Hashtags in **First comment** are not counted toward the caption's 5.
+- If you add more than 5 hashtags to **Caption**, the chip turns amber and warns how many extra hashtags you have — for example, **6 of 5 hashtags · Instagram may drop 1**.
+- This warning is advisory only: your caption still autosaves and **Generate post** stays enabled. BeatSquares sends the caption exactly as written, though Instagram itself may ignore extra hashtags.
+
+## 5. Mention Instagram accounts
+
+An Instagram mention is plain caption text (`@handle`) that Instagram links to the account once published. Handles use letters, digits, `_`, and `.` (up to 30 characters, never starting or ending with `.` or containing `..`), and count toward the 2,200-character caption limit as written.
+
+### Mention an account with Mention
+
+Use **Mention** to add one account at a time — by picking an account this Square mentioned before, searching Instagram, or typing the `@handle` directly.
+
+<Steps>
+  <Step title="Select a name in Caption (or place the cursor)">
+    Highlight the person or organization's name in **Caption** — for example, `Bayview Growers Guild` — so BeatSquares writes the mention right after it as `Bayview Growers Guild (@bayviewmarkets)`.
+
+    If you do not select any text, BeatSquares inserts `@handle` where the cursor was and adds a space before or after it if needed so it never merges with surrounding words.
+  </Step>
+  <Step title="Click Mention to open Mention an Instagram account">
+    Click **Mention** below the **Caption** box. The **Mention an Instagram account** dialog confirms where the mention will go (*The mention goes after “…” in the caption.* or *The mention goes where the cursor was in the caption.*).
+  </Step>
+  <Step title="Choose a remembered account, search Instagram, or type @handle">
+    - **Mentioned before in this Square**: click any account this Square has mentioned in previous posts (listed most recently used first).
+    - **Search Instagram**: type a name (at least 2 characters) in **Name or @handle** and click **Search** (or press **Enter**). Review the matching profiles — each shows the profile name, `@handle`, follower count (a helpful hint for spotting the official account, because web search results do not carry Instagram's verified badge), and an **Open** link to check the profile on Instagram in a new tab. Click the account you want.
+    - **Type a handle directly**: type `@handle` (starting with `@`) in **Name or @handle** and click **Use `@handle` as typed** (handles are automatically lowercased).
+
+    <Frame>
+      <img src="/images/instagram-tiles/mention-dialog.png" alt="The Mention an Instagram account dialog placing a mention after Bayview Growers Guild, showing Mentioned before in this Square, the Name or @handle input with @bayviewmarkets, Use @bayviewmarkets as typed selected, and Insert @bayviewmarkets" width="512" />
+    </Frame>
+  </Step>
+  <Step title="Click Insert @handle">
+    Click **Insert `@handle`**. The dialog closes, the mention is written into **Caption** and autosaves, and BeatSquares remembers the account for this Square's future posts.
+  </Step>
+</Steps>
+
+### Mention several names at once with Suggest mentions
+
+**Suggest mentions** reads the current **Caption** (saved or unsaved) and your post's source articles, then proposes up to **2** unmentioned people and organisations per press — balancing a **Person** and an **Organisation** when both appear. Only names written in **Caption** are suggested (a name that appears only on a tile is not suggested), and names already followed by a mention or accounts already mentioned in the caption are skipped.
+
+Nothing is inserted into your caption until you tick suggestions and click **Insert**.
+
+<Steps>
+  <Step title="Click Suggest mentions">
+    Click **Suggest mentions** beside **Mention** below **Caption**. The **Suggested mentions** list opens with each suggested name, its kind (**Person** or **Organisation**), and a short reason from the caption or source article.
+  </Step>
+  <Step title="Confirm the Instagram account for each row you want to mention">
+    Each row shows what BeatSquares found for that name:
+
+    - **Mentioned before** or **profile link from the source**: the account is already identified (`Name (@handle)`) with an **Open** link to check it on Instagram. Tick the checkbox to confirm it.
+    - **Clear search match**: BeatSquares searched Instagram and found one clear match, showing its profile name, `@handle`, follower count, and **Open** link. Tick the checkbox to confirm it.
+    - **Multiple possible accounts**: BeatSquares lists up to 3 candidate accounts. Click **Open** to check the right profile on Instagram, then click the matching account card to select and tick that row.
+    - **No account found** (or search unavailable): the checkbox stays disabled — use **Mention** to search with different words or type the `@handle` directly.
+
+    <Frame>
+      <img src="/images/instagram-tiles/suggest-mentions-popover.png" alt="The Suggested mentions popover listing Bayview Growers Guild and Bayview Parks Conservancy as Organisations with source reasons, handles, Mentioned before label, Open links, both ticked, and Insert 2 mentions enabled" width="384" />
+    </Frame>
+  </Step>
+  <Step title="Click Insert mention (or Insert 2 mentions)">
+    Click **Insert mention** (or **Insert 2 mentions**) at the bottom of the list. BeatSquares writes `Name (@handle)` after each ticked name (inserting longer names first so shorter names never nest inside longer ones), remembers each account for this Square, autosaves the caption, and closes the list.
+  </Step>
+</Steps>
+
+## 6. Preview on mobile and build with Generate post
+
+<Steps>
+  <Step title="Check Preview on mobile (optional)">
+    Before rendering, click the **Preview and publish** tab at the top of the panel to check **Preview on mobile**:
+
+    - Review the hook check above the preview card (**Hook fits**, *Hook is cut · shorten the first sentence*, or *Hook is cut · remove a line break near the top*). Instagram folds captions in the feed after roughly 125 characters or 2 lines before **… mehr** — click **Edit caption** beside a cut-hook notice to jump straight back to **Caption**.
+    - Use **Previous tile** and **Next tile** (or the dots underneath) to inspect every tile, and click **… mehr** / **weniger** to test the caption fold.
+
+    <Frame>
+      <img src="/images/instagram-tiles/preview-on-mobile.png" alt="The Preview on mobile view before building, showing Hook fits, the Bayview Daily account header, Tile 1 of 2 with carousel arrows and dots, and the caption with mention folded at mehr" width="360" />
+    </Frame>
+  </Step>
+  <Step title="Click Generate post">
+    When the header progress badge reads **Ready to post** (or **Ready to post · N out of date** if you chose to keep an out-of-date caption), click **Generate post** in the bottom bar.
+
+    If an overview tile (such as an Intro or Outro) is marked **Out of date**, BeatSquares asks you to confirm once before building — click **Generate anyway** to continue or return to regenerate it.
+
+    BeatSquares renders every tile as a JPEG image at your post's aspect ratio, confirms *Post generated, ready to post.*, marks the post **Ready** in the Square's list, and opens **Preview and publish** with **Post to Instagram** and **Schedule** in the bottom bar.
+  </Step>
+</Steps>
+
+<Note>
+  Clicking **Generate post** never sends anything to Instagram. To review the rendered tiles and publish immediately or schedule for later, see [Post to Instagram or schedule a post](/core-features/post-to-instagram). If you click the **Edit** tab on a **Ready** post later, previously verified tiles stay verified — click **Save and verify** on any tile you edit and click **Generate post** again to rebuild the tile images.
+</Note>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Generate post** is greyed out, *Select the source article first* (header badge reads **To post: select the source article**) | At least one empty tile has no source article selected yet. | Click the header badge to jump to the empty tile, click **Select source article**, pick an article, and click **Generate** (or delete the tile if you do not need it). |
+| **Generate post** is greyed out, *Generate or delete tile M/N* (header badge reads **To post: generate N more tile(s)**), *Generate the tiles first*, or *Generate the [Intro / Outro] first* | One or more tiles still have no generated content (for example, after a failed run or an ungenerated overview tile). | Click the header badge to jump to the empty tile, click **Generate from the article** / **Try again** (or generate the overview tile once story tiles are verified), or delete the tile. |
+| **Generate post** is greyed out, *Verify N more tile(s)* — or **Caption** is locked with *Verify N more tile(s) to write the caption* (*Verify the tile to write the caption* on a single-tile post) | One or more tiles have not been verified yet, or were edited after being verified. | Click the header badge (or select each tile marked **To review** / **Unsaved** in the strip), review it, and click **Save and verify**. |
+| **Generate post** is greyed out, *Write the caption first* (header badge reads **To post: write the caption**) | All tiles are verified, but **Caption** is still empty. | Open **Caption** at the top of the **Edit** tab, click **Generate** or write a caption, and wait for **Saved**. |
+| **Caption** shows *Not saved: Longer than 2200 characters*, header badge reads **To post: shorten the caption**, and **Generate post** is greyed out with *The caption is N character(s) too long* | The caption exceeds Instagram's 2,200-character limit and cannot be saved until shortened. | Shorten **Caption** until the counter is at or below `2200/2200` and **Saved** appears. |
+| **First comment** shows *Not saved: Longer than 2200 characters* | The optional first comment exceeds Instagram's 2,200-character limit and is not saved while over the cap. | Shorten **First comment** to `2200/2200` or fewer characters (or clear it completely to post without a first comment). |
+| Hashtag chip turns amber: *N of 5 hashtags · Instagram may drop M* | Your caption contains more than 5 hashtags. | Remove extra hashtags if you want to stay within Instagram's 5-hashtag cap (or move extra hashtags to **First comment**). Saving and **Generate post** stay enabled either way. |
+| **Generate post** is greyed out, *Remove N tile(s)* (or error: *An Instagram carousel takes at most 10 tiles…* / *An Instagram post needs at least one tile.*) | Instagram carousels accept between 1 and 10 tiles. | Delete extra tiles until the post has 10 or fewer tiles, or create a new post if all tiles were deleted. |
+| **Save and verify** is greyed out, *Finish cropping first* | Image crop mode is open on the selected tile. | Click **Done** (or **Cancel**) in the crop toolbar, then click **Save and verify**. |
+| **Crop image** is greyed out, *Change the image first.* or *This template shows the whole image, so it can't be cropped.* | No background image is set on the tile yet, or the tile template displays the full image without cropping. | Pick an image via **Change image** first; templates that show the whole image cannot be cropped. |
+| **Generate post** shows *Waits until generating is done* (or a tile / **Caption** switches to **Taking longer than usual…** after 3 minutes and **Generation failed** after 15 minutes) | A tile or caption generation run is still in progress, or stopped responding after 15 minutes. | Wait for generation to finish, or click the waiting message to jump to the running part. If it fails after 15 minutes, click **Try again** (or wait up to a minute if existing text was kept before editing or clicking **Save and verify**). |
+| **Generation failed** on a tile: *This article does not fit here. Pick another article.*, *This article does not have enough points to fill the list. Pick another article.*, or *No text could be written from this article. Pick another article.* — or on a one-article carousel: *This article won't carry a carousel. Pick another article.* | The selected article did not fit or did not have enough material for the tile layout or carousel. | Pick a different article via **Select source article**, **More tile actions** (`…`) → **Change article**, or **Change article** in the **Source** header. |
+| Tile save fails with *Not saved: This segment changed while you were saving it. Reload the page and try again.* | Another editor or browser tab saved this tile while you were saving. | Copy any text edits you want to keep, reload the page, reapply your edits, and click **Save and verify**. |
+| In **Mention**: *Instagram search is unavailable right now. You can still type a handle.* or *No Instagram account found. You can type the @handle instead.* | Instagram account search could not run or found no matching profiles for your query. | Type the account's `@handle` (starting with `@`) into **Name or @handle**, click **Use `@handle` as typed**, and click **Insert `@handle`**. |
+| In **Suggested mentions**: *No one to mention found in this caption.*, *Suggestions are unavailable right now. You can still search for an account.*, *No Instagram account found. Use Mention to search or type it.*, or *Instagram search is unavailable right now. Use Mention to type the @handle.* | No unmentioned names were found in **Caption**, the suggestion service could not answer, or BeatSquares could not match an account automatically for that row. | Click **Try again** if offered, or close the list and use **Mention** to search for the account or type its `@handle` directly. |
+| In **Suggested mentions**: *@handle is mentioned in the caption already.* or *@handle is ticked for “…” already.* | Each Instagram account can only be mentioned once via suggestions. | Leave the duplicate row unticked, or untick the other row first if you prefer to mention it there. |
+| Error when inserting a mention: *The text you selected changed while you were choosing, so the mention was not added. Select the name again.*, *The caption can't be changed right now, so the mention was not added.*, or *“…” no longer stands on its own in the caption, so it was not mentioned.* | The caption changed or became read-only (for example, while regenerating) before the mention was inserted, or a shorter name sat inside a longer name already mentioned. | Wait until **Caption** is editable, select the name again, and insert the mention with **Mention**. |
+| Notice after inserting a mention: *The mention is in the caption, but it could not be kept for this Square's next posts.* | The mention was written into this caption, but saving it to the Square's **Mentioned before** list failed. | No action needed for this post — your mention is saved in **Caption** and will publish normally. |
+| Tile header shows **1 warning** / **N warnings** about a missing `@font-face` or `<head>` CSS, or **Generation failed** after clicking **Generate post** naming an aspect-ratio or font mismatch | The tile template or shared theme has a font, stylesheet, or render-ratio mismatch that stops tile image rendering. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to update the tile template, theme, or Square render ratio, then create or regenerate the post. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Post to Instagram or schedule a post" icon="paper-plane" href="/core-features/post-to-instagram">
+    Preview your rendered tiles, publish immediately or schedule for later, and handle delivery errors.
+  </Card>
+
+  <Card title="Choose, crop, and credit a picture" icon="image" href="/core-features/choose-crop-and-credit-a-picture">
+    Swap, generate, crop, darken, and credit pictures on Instagram tiles and across other editors.
+  </Card>
+
+  <Card title="Regenerate a segment or change its article" icon="sparkles" href="/core-features/regenerate-a-segment-or-change-its-article">
+    Rewrite a tile or caption, compare Variants on one-article carousels, or switch source articles.
+  </Card>
+
+  <Card title="Reorder, delete, and restore a segment" icon="arrows-up-down" href="/core-features/reorder-delete-and-restore-a-segment">
+    Reorder or remove tiles in an Instagram carousel and check out-of-date captions afterwards.
+  </Card>
+</CardGroup>
