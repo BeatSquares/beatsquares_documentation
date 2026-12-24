@@ -1,0 +1,114 @@
+---
+title: "Set link-tracking parameters for LinkedIn posts"
+description: "Configure query parameters and the article-ID placeholder on a LinkedIn Square so links to your post's articles, events, and press releases are tagged automatically."
+rows: [L8]
+---
+
+Link tracking lets you define query parameters (such as `utm_source`, `utm_campaign`, and `utm_content`) on a LinkedIn Square so BeatSquares automatically appends them to every link in your post text that points to one of the post's own articles, events, or press releases. When readers click through from LinkedIn, your website analytics can attribute visits back to the right Square and article.
+
+- Each LinkedIn Square keeps its own **Link tracking** list. A new Square starts with an empty list, so its links go out as written until an Admin adds parameters. A sub-square copied from a main Square starts with its main Square's list.
+- You can use the `{{ article.external_id }}` placeholder inside any parameter value so each article link automatically carries that article's ID from your publishing system.
+- Changing a Square's list never rewrites existing posts retroactively. Posts pick up new, edited, or removed parameters the next time their text is saved or generated.
+- If your organization tracks website visits with Plausible in BeatSquares, give each active Square its own `utm_campaign` value — while two active Squares share the same `utm_campaign`, neither Square is credited with visits under that campaign (see [Read a Square's numbers](/core-features/read-square-analytics)).
+
+<Note>
+  Only **Admins** can view and edit **Link tracking**, on both Organization and Personal LinkedIn Squares. The same **Link tracking** section in **Settings** → **Publishing** is also available to Admins on **X** and **Bluesky** Squares (each Square keeps its own list). Newsletter and Instagram Squares do not use this list — carousel slides, Instagram captions, and Instagram first comments never receive link-tracking parameters.
+</Note>
+
+## Set or update link-tracking parameters
+
+<Steps>
+  <Step title="Open the Square's Publishing settings">
+    On the Dashboard, open your LinkedIn Square and click **Settings** in the top bar.
+
+    In the **Settings** dialog, click the **Publishing** tab (the `@` icon in the top tab bar). Under **Link tracking**, you see the helper text and any parameters currently saved for this Square.
+
+    <Frame>
+      <img src="/images/linkedin-link-tracking/publishing-tab-empty.png" alt="The Square Settings dialog open on the Publishing tab showing the empty Link tracking section with helper text, Add parameter button, and disabled Save Changes button" width="864" />
+    </Frame>
+  </Step>
+  <Step title="Add your parameters">
+    Click **Add parameter** to add a row, then fill in both fields:
+
+    - **Name**: the query parameter name (for example `utm_source`, `utm_campaign`, or `utm_content`). Names may use letters, digits, `_`, `-`, and `.` only, and each name can be used once in the list.
+    - **Value**: the parameter value (cannot be blank). Enter a fixed value such as `linkedin` or `daily-briefing`, or include `{{ article.external_id }}` (alone or alongside fixed text) to insert the linked article's ID automatically. No other `{{ … }}` variable is allowed.
+
+    Click **Add parameter** again for each additional parameter. BeatSquares appends parameters to post links in the exact order they appear here.
+
+    <Frame>
+      <img src="/images/linkedin-link-tracking/link-tracking-configured.png" alt="The Link tracking section configured with three parameter rows: utm_source set to linkedin, utm_campaign set to daily-briefing, and utm_content set to the article external ID placeholder, with remove buttons and Add parameter" width="814" />
+    </Frame>
+  </Step>
+  <Step title="Edit or remove parameters (optional)">
+    - **Edit a parameter**: change any row's **Name** or **Value** directly. Updated values replace the old values on a post's links the next time that post's text is saved or generated.
+    - **Remove a parameter**: click the trash icon (**Remove parameter**) beside a row to delete it. BeatSquares remembers removed parameter names for this Square and strips them from a post's links the next time its text is saved or generated (unless you add that parameter name back later). You can remove every row to stop adding link parameters on this Square.
+  </Step>
+  <Step title="Save your changes">
+    Click **Save Changes** in the bottom right of the dialog.
+
+    A confirmation message reads *Link tracking saved. Posts get it the next time their text is saved or generated.*, and **Save Changes** returns to greyed out.
+  </Step>
+</Steps>
+
+<Note>
+  If you switch to another settings tab or close **Settings** while you have unsaved edits, BeatSquares asks **Discard unsaved changes?** — click **Cancel** to stay and click **Save Changes**, or **Discard** to drop your edits.
+</Note>
+
+## How parameters apply to LinkedIn posts
+
+Once your parameters are saved, open any draft LinkedIn post in the Square and expand **Post text** on the **Edit** tab to see them in action:
+
+- **Which links are tagged**: BeatSquares adds your Square's parameters to every link in **Post text** that points to one of that post's own source articles, events, or press releases. Matching ignores `http://` vs. `https://`, `www.`, a trailing `/`, existing query parameters, and `#` fragments. Trailing sentence punctuation (`.`, `,`, `;`, `:`, `!`, `?`, `…`, `'`) and unbalanced closing parentheses or brackets (`)`, `]`) stay outside the link.
+- **Which links stay untouched**: Links to anything else — including other articles on your own website that this post is not built from — remain exactly as typed. Link tracking never inserts a link into a LinkedIn post that does not already contain one.
+- **Existing query parameters and fragments**: Your Square's parameters join any unrelated query parameters already on the URL, replace any existing parameter whose name is in your Square's list, remove any parameter name previously dropped from your Square's list, and keep any `#` fragment at the end.
+- **When links update**: Parameters are applied whenever post text is generated by AI, saved (automatically 2 seconds after you pause in carousel and single-image posts, or via **Save post text** on text-only posts), or verified with edited text — per Variant. Already-published posts keep their links unless you reopen them for editing.
+- **Character limit**: Because BeatSquares stores and sends the decorated text unchanged, LinkedIn's **3,000-character** limit counts links together with their tracking parameters.
+
+<Frame>
+  <img src="/images/linkedin-link-tracking/post-text-decorated.png" alt="The expanded Post text panel showing Saved status, the post's source article URL automatically decorated with utm_source, utm_campaign, and utm_content containing the article ID 48219, and an external timetable URL left unchanged" width="778" />
+</Frame>
+
+## Check links without an article ID
+
+If one of your parameters uses `{{ article.external_id }}` and a post links to content that has no ID from your publishing system — which applies to all events, all press releases, and any article whose feed provided no ID:
+
+- BeatSquares still adds all other parameters to that link and leaves out only the parameter that needs an article ID.
+- Below **Post text** on the **Edit** tab, an amber chip reads **1 link without ID** (or **N links without ID**). Hover, focus, or click the chip to read *This doesn't block posting.*, *This post links to content that has no ID from the publisher's system, so its link can't carry its ID.*, and the list of affected links.
+- This warning never blocks saving, clicking **Generate post**, or posting to LinkedIn, and it is not repeated on **Preview and publish**.
+
+<Frame>
+  <img src="/images/linkedin-link-tracking/link-without-id-warning.png" alt="The Edit tab of a LinkedIn post whose source article has no external ID, showing the URL decorated with only utm_source and utm_campaign, the amber 1 link without ID chip, and its open popover noting that this does not block posting and listing the affected link" width="920" />
+</Frame>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the LinkedIn Square, or no **Publishing** tab appears in **Settings** on a Personal LinkedIn Square | Only **Admins** can view and edit **Link tracking**. Editors do not see **Settings** on Organization LinkedIn Squares, and non-Admin holders or co-owners on Personal LinkedIn Squares do not see the **Publishing** tab. | Ask an **Admin** in your organization to open the Square's **Settings** → **Publishing** tab and set the parameters. |
+| **Save Changes** is greyed out | Nothing in **Link tracking** has changed since you opened the tab or last saved. | Click **Add parameter**, edit an existing **Name** or **Value**, or remove a row before clicking **Save Changes**. |
+| Error: *Parameter names use letters, digits, "_", "-" and "." only.* | A parameter's **Name** field is empty or contains spaces or other disallowed characters (such as `=`, `?`, or `&`). Focus moves to that field. | Enter a parameter name using only letters, digits, `_`, `-`, and `.` (for example `utm_source`), then click **Save Changes**. |
+| Error: *Enter a value for [name].* | That row's **Value** field is empty. Focus moves to that field. | Enter a value for the parameter — or click the trash icon to remove the row — then click **Save Changes**. |
+| Error: *[name]: only `{{ article.external_id }}` can be used inside a value.* | That row's **Value** contains another `{{ … }}` variable (such as `{{ article.title }}`) or unmatched `{{` / `}}` braces. Focus moves to that field. | Replace the unsupported variable with `{{ article.external_id }}` or plain text without `{{` or `}}`, then click **Save Changes**. |
+| Error: *Each parameter name can be used once.* | Two rows use the same parameter **Name**. Focus moves to the duplicate field. | Rename or remove the duplicate row so every parameter name appears once, then click **Save Changes**. |
+| Error: *Only an Admin can change link tracking.* | Your account does not have the **Admin** role required to modify link tracking. | Ask an **Admin** in your organization to make the change. |
+| Error: *Square was modified by someone else. Reload the square and reapply your changes.* | A colleague saved changes to this Square while your **Settings** dialog was open. | Reload the page, reopen **Settings** → **Publishing**, and reapply your changes so your colleague's update is not overwritten. |
+| Error: *Failed to save link tracking* | The save request failed on the server or could not reach BeatSquares. | Check your connection and click **Save Changes** again. If the error continues, contact support at [support@beatsquares.com](mailto:support@beatsquares.com). |
+| A link in **Post text** did not get tracking parameters | Either the post text has not been saved or generated since you updated **Link tracking**, the link does not match one of this post's own source articles, events, or press releases, or this Square's **Link tracking** list is empty. | Confirm your parameters are saved under **Settings** → **Publishing**, verify the URL matches a source item attached to this post, and edit or re-save **Post text** (or regenerate it). |
+| **1 link without ID** (or **N links without ID**) appears under **Post text** | One of your parameters uses `{{ article.external_id }}`, and the linked item is an event, a press release, or an article whose source feed did not provide an ID. | No action is required to publish — static parameters are still added and posting is not blocked. If an article should carry an ID, check with your publishing feed or CMS team whether the feed supplies external IDs. |
+| Website visits do not appear on a published LinkedIn post in Analytics | Another active Square uses the same `utm_campaign` value (or no matching Plausible site visits have been recorded yet). | Check **Settings** → **Publishing** across your active LinkedIn, X, and Bluesky Squares so each Square uses a unique `utm_campaign`, and see [Read a Square's numbers](/core-features/read-square-analytics). |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Create a LinkedIn post" icon="linkedin" href="/core-features/creating-linkedin-carousels">
+    Create carousel, single-image, and text-only LinkedIn posts and write their post text.
+  </Card>
+
+  <Card title="Post to LinkedIn or schedule a post" icon="paper-plane" href="/core-features/post-to-linkedin">
+    Preview your built post, publish it now or schedule it for later, and track delivery status.
+  </Card>
+
+  <Card title="Read a Square's numbers" icon="chart-line" href="/core-features/read-square-analytics">
+    Track landing sessions, conversions, and channel performance across your Squares.
+  </Card>
+</CardGroup>

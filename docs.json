@@ -106,7 +106,8 @@
                   "core-features/creating-linkedin-carousels",
                   "core-features/write-linkedin-slides-by-hand",
                   "core-features/tag-people-and-companies-in-a-linkedin-post",
-                  "core-features/post-to-linkedin"
+                  "core-features/post-to-linkedin",
+                  "core-features/set-link-tracking-for-linkedin-posts"
                 ]
               },
               {
