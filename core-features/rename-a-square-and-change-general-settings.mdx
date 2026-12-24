@@ -1,0 +1,124 @@
+---
+title: "Rename a Square and change general settings"
+description: "Rename a newsletter or podcast Square, view its parent Square on a sub-square, and configure text-to-speech provider, model, voices, and API key on podcast Squares."
+rows: [D8a]
+---
+
+You can rename any newsletter or podcast Square — and configure text-to-speech settings on podcast Squares — from the **General** tab in Square **Settings**.
+
+### What happens after you save
+
+- **Renaming a Square** updates the Square's name across BeatSquares immediately, including the Square switcher in the top bar, the Square's card on the Dashboard, and any sub-square's **Sub-square of** banner. Existing Media Items, Blueprints, and scheduled runs stay intact.
+- **Updating TTS Configuration (podcast Squares)** applies the chosen speech provider, model, **Host Voice**, **Guest Voice**, and optional custom **API Key** to future podcast audio generation on that Square. Audio files already generated for earlier episodes are not changed until you regenerate or republish them.
+
+<Note>
+  Any **Editor** or **Admin** who can open a newsletter or podcast Square can open **Settings** → **General** and save changes there. (If a Square has owners assigned, Editors who are not owners cannot open the Square; see [Choose who owns a Square](/core-features/choose-square-owners).)
+
+  To rename or change general settings on a **LinkedIn**, **WhatsApp**, **Instagram Tiles**, **X**, or **Bluesky** Square, contact [support@beatsquares.com](mailto:support@beatsquares.com).
+</Note>
+
+## Rename a newsletter or podcast Square
+
+<Steps>
+  <Step title="Open the Square's General tab">
+    On the Dashboard, open your newsletter or podcast Square and click **Settings** in the top bar.
+
+    The **Settings** dialog opens on the **General** tab (*Basic square configuration*) by default.
+  </Step>
+  <Step title="Enter the new Square Name">
+    Click the **Square Name** field (*Enter square name*) and type the new name for the Square.
+
+    As soon as the text differs from the saved name, **Save Changes** at the bottom right of the dialog becomes active.
+
+    <Frame>
+      <img src="/images/square-general/newsletter-general-tab.png" alt="The Settings dialog open on the General tab with a new name entered in Square Name and the Save Changes button enabled at the bottom right" width="738" />
+    </Frame>
+  </Step>
+  <Step title="Click Save Changes">
+    Click **Save Changes** in the bottom right of the dialog.
+
+    A confirmation message reads *General settings saved*, **Save Changes** turns greyed out again, and the new name appears in the top bar's Square switcher and on the Dashboard. Click **Close** (**X**) in the top right to leave **Settings**.
+
+    If you switch to another tab or click **Close** (**X**) before saving a new name, BeatSquares asks *Discard unsaved changes?* (*You have unsaved changes. Discarding will lose them.*) — click **Cancel** to stay and click **Save Changes**, or **Discard** to drop the rename.
+  </Step>
+</Steps>
+
+## View a Sub-Square's parent Square
+
+On a newsletter or podcast Sub-Square, the top of the **General** tab displays a blue **Sub-square of** banner naming its parent Square. Click the parent Square's name to jump straight to that Square.
+
+<Frame>
+  <img src="/images/square-general/sub-square-banner.png" alt="The General tab of a newsletter Sub-Square showing the blue Sub-square of banner linking to the parent Square above Square Name" width="688" />
+</Frame>
+
+A Sub-Square's parent cannot be changed after the Sub-Square is created — to link a different parent, ask an Admin to create a new Sub-Square (see [Creating Squares](/core-features/creating-squares)).
+
+## Configure text-to-speech on a podcast Square
+
+On podcast Squares, the **General** tab includes a **TTS Configuration** section (*Configure text-to-speech settings for this podcast square*) beneath **Square Image**. Its summary card shows the active **Provider** badge, **Model**, **Host** voice, **Guest** voice, and whether the Square uses the platform's global API key (*Using global*) or its own custom key (`••••••••••••`).
+
+<Frame>
+  <img src="/images/square-general/podcast-tts-summary.png" alt="The TTS Configuration summary card on a podcast Square showing the Google badge, gemini-3.8-flash-tts model, Host Fenrir, Guest Kore, API Key Using global, and the Edit button" width="688" />
+</Frame>
+
+<Steps>
+  <Step title="Click Edit in TTS Configuration">
+    Open your podcast Square, click **Settings** in the top bar, and scroll down to **TTS Configuration** on the **General** tab.
+
+    Click **Edit** on the right side of the **TTS Configuration** header to expand its form.
+  </Step>
+  <Step title="Choose Provider and Model">
+    - **Provider**: Select **Google** or **ElevenLabs**. Switching providers automatically selects that provider's default model and default voices (`Fenrir` and `Kore` for **Google**; `Ela - Cheerful and Happy` and `Otto` for **ElevenLabs**) and loads the provider's available voices.
+    - **Model**: Select the speech synthesis model for your chosen provider — for example, `gemini-3.8-flash-tts (default)` for **Google**, or `eleven_v4 (default)`, `eleven_v3`, or `eleven_multilingual_v2` for **ElevenLabs**.
+  </Step>
+  <Step title="Choose Host Voice and Guest Voice">
+    Open **Host Voice** and **Guest Voice** to choose which voices read host and guest lines in your podcast episodes (for **Google**, BeatSquares lists 30 built-in voices alphabetically from `Achernar` to `Zubenelgenubi`).
+
+    <Frame>
+      <img src="/images/square-general/podcast-tts-edit.png" alt="The TTS Configuration form in edit mode showing Provider set to Google, Model set to gemini-3.8-flash-tts (default), Host Voice Puck, Guest Voice Kore, the API Key field, and the Save and Cancel buttons" width="688" />
+    </Frame>
+  </Step>
+  <Step title="Enter or clear a custom API Key (optional)">
+    By default, BeatSquares uses the global provider API key (*Using global*).
+
+    - **To use your own provider account** (for example, to access custom or cloned voices on that account): paste your key into **API Key** (*Leave empty to use global API key*). Click the eye icon on the right side of the field to show or hide the key while typing.
+    - **To keep an already-saved custom key**: leave `**********` untouched in **API Key**.
+    - **To remove a custom key and return to the global key**: clear **API Key** completely so the field is empty.
+  </Step>
+  <Step title="Click Save inside TTS Configuration">
+    Click **Save** at the bottom left of **TTS Configuration** (or click **Cancel** to discard your edits and return to the summary card).
+
+    A confirmation message reads *TTS config updated* and the summary card refreshes with your new provider, model, voices, and API key status.
+
+    <Note>
+      **TTS Configuration** saves independently from **Square Name**. Always click **Save** inside **TTS Configuration** — the bottom **Save Changes** bar only saves **Square Name**, and switching tabs or closing **Settings** while editing **TTS Configuration** drops unsaved TTS edits without a confirmation prompt.
+    </Note>
+  </Step>
+</Steps>
+
+<Note>
+  **EU-only organizations:** If your organization's AI processing policy is set to EU-only, **TTS Configuration** offers **Google** and `gemini-3.8-flash-tts` only and synthesizes speech on BeatSquares' own EU account without a custom **API Key**. If a podcast Square stored **ElevenLabs** or another model before your organization switched to EU-only, that value appears greyed out with *(not EU-only)* — pick **Google** and save. If a custom **API Key** was stored earlier, the field stays visible with a notice to clear and save it so audio generation can run.
+</Note>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Save Changes** is greyed out | **Square Name** matches the currently saved name, or a save is already in progress. | Type a different name in **Square Name** before clicking **Save Changes**. |
+| *Square name is required.* | **Square Name** is blank or contains only spaces. | Enter a non-empty name in **Square Name** and click **Save Changes**. |
+| *Discard unsaved changes?* when switching tabs or closing **Settings** | You changed **Square Name** without clicking **Save Changes**. | Click **Cancel** to stay and click **Save Changes**, or click **Discard** to leave without renaming the Square. |
+| *Failed to save the general settings* | The rename request failed temporarily. | Click **Save Changes** again, or reload the page and retry. |
+| **TTS Configuration** does not appear on the **General** tab | **TTS Configuration** is only available on podcast Squares. | Open a podcast Square to configure text-to-speech settings. |
+| **Save** inside **TTS Configuration** is greyed out | The available models or voices are still loading (a spinner is shown), or a save is already in progress. | Wait for the dropdowns to finish loading, then click **Save**. |
+| **Provider** or **Model** shows *(not EU-only)* greyed out, or **API Key** says *This key is not used for an EU-only organization: speech is made on our own account. Remove it to generate audio.* | Your organization uses an EU-only AI processing policy, which only allows EU-routed Google speech synthesis on BeatSquares' account. | Select **Google** under **Provider** (with `gemini-3.8-flash-tts`), clear the **API Key** field if shown, and click **Save**. |
+| Changes to **TTS Configuration** disappeared after switching tabs or closing **Settings** | **TTS Configuration** has its own **Save** button and does not prompt to discard unsaved edits when you leave the tab. | Reopen **Settings** → **General** → **TTS Configuration**, click **Edit**, reapply your changes, and click **Save** inside **TTS Configuration**. |
+| *Failed to update TTS config* | Saving the TTS settings failed; edit mode stays open so your selections are kept. | Review your selections and click **Save** again, or reload the page and retry. |
+| No **Settings** button appears on your Square | Only newsletter and podcast Squares open **Settings** for every member. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to rename or update general settings on other Square formats. |
+
+## What's next
+
+- [Choose who owns a Square](/core-features/choose-square-owners)
+- [Set up Square notifications](/core-features/set-up-square-notifications)
+- [Upload podcast audio assets](/core-features/upload-podcast-audio-assets)
+- [Creating Podcasts](/core-features/creating-podcasts)
+- [Creating Squares](/core-features/creating-squares)
