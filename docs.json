@@ -81,6 +81,7 @@
                 "group": "Generating and editing",
                 "pages": [
                   "core-features/pick-content-for-a-segment",
+                  "core-features/add-a-poll-by-hand",
                   "core-features/regenerate-a-segment-or-change-its-article",
                   "core-features/choose-crop-and-credit-a-picture",
                   "core-features/reorder-delete-and-restore-a-segment",
