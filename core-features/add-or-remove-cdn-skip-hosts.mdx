@@ -1,0 +1,112 @@
+---
+title: "Add or remove CDN skip hosts"
+description: "Exclude specific image hostnames from BeatSquares' newsletter image CDN under Organization Settings → CDN so tracking pixels and direct-origin URLs stay unchanged."
+rows: [T4]
+---
+
+When BeatSquares renders a newsletter, it serves image URLs through BeatSquares' image CDN so images load reliably in email clients such as Gmail and so newsletter image crops apply cleanly. Some image URLs — most commonly ad impression pixels or open-tracking pixels — must be requested directly from their original server instead.
+
+An **Admin** maintains the list of excluded hostnames under **Organization Settings** → **CDN**. Any hostname on this list is skipped across every newsletter Square in your organization, so matching image URLs reach recipients unchanged.
+
+<Note>
+  Only **Admin** accounts see the **Settings** button on the Dashboard and can view, add, or remove CDN skip hosts. CDN skip hosts apply across your entire organization and affect newsletters only — podcasts, WhatsApp, LinkedIn, Instagram, X, and Bluesky do not rewrite image URLs through the newsletter CDN.
+</Note>
+
+## How matching works
+
+- **Exact hostname match**: Subdomains must be listed individually. Listing `adpartner.example` does not skip `metrics.adpartner.example`, and listing `metrics.adpartner.example` does not skip `adpartner.example`.
+- **Ignores case, protocol, port, and trailing dot**: Matching compares the bare lowercase hostname, so a stored entry matches uppercase hostnames, `http://`, `https://`, and protocol-relative (`//`) URLs, URLs with explicit port numbers or credentials, and hostnames with a trailing dot.
+- **Which newsletter URLs are checked**: BeatSquares checks image URLs in `<img src>`, `<img srcset>`, `<source srcset>`, and inline CSS `style="…url(…)"` background images.
+- **URLs that already stay untouched**: Embedded `data:` and `cid:` URIs, relative URLs, and URLs already served through BeatSquares' CDN are never rewritten and do not need skip-list entries.
+
+## Open the CDN tab
+
+On the Dashboard, click **Settings** in the top right to open **Organization Settings**, then click the **CDN** tab (the cloud icon) in the tab bar at the top.
+
+The **CDN skip hosts** panel shows an inline form (**Hostname**, **Note (optional)**, and **+ Add**) above your organization's skip-host table (**Host**, **Note**, **Added**, and a remove button on each row). If no skip hosts have been added yet, the area below the form reads *No skip hosts configured.*
+
+<Frame>
+  <img src="/images/cdn-skip-hosts/cdn-tab.png" alt="Organization Settings open on the CDN tab showing the CDN skip hosts heading and helper text, the Hostname and Note (optional) inputs with the disabled Add button, and a table listing metrics.adpartner.example with its note, Added date, and trash icon remove button" width="864" />
+</Frame>
+
+## Add a CDN skip host
+
+<Steps>
+  <Step title="Enter the bare hostname">
+    In **Hostname**, type only the hostname you want to exclude — for example `pixels.adnetwork.example`.
+
+    - Leave out any scheme (`http://` or `https://`), port (`:443`), path (`/pixel.gif`), query string (`?id=1`), fragment (`#…`), or spaces.
+    - Enter a multi-label hostname containing at least one dot, up to 253 characters long.
+    - BeatSquares automatically trims leading and trailing spaces, converts uppercase letters to lowercase, drops a trailing dot, and encodes internationalized domain names with non-ASCII characters into ASCII punycode (`xn--…`).
+  </Step>
+  <Step title="Add an optional note">
+    In **Note (optional)**, enter a short reminder (up to 255 characters) explaining why the host is excluded — for example `Newsletter open tracking pixel`. If you leave **Note (optional)** blank, the **Note** column displays `—`.
+
+    <Frame>
+      <img src="/images/cdn-skip-hosts/add-skip-host-form.png" alt="The Add CDN skip host form with pixels.adnetwork.example in Hostname, Newsletter open tracking pixel in Note (optional), and the Add button active on the right" width="814" />
+    </Frame>
+  </Step>
+  <Step title="Click Add">
+    Click **+ Add** (or press **Enter**).
+
+    The change saves immediately — there is no separate **Save** button. BeatSquares shows the confirmation toast *Skip host added.*, clears both input fields, disables **+ Add** again, and adds the normalized hostname to the table below.
+  </Step>
+</Steps>
+
+<Note>
+  Existing rows cannot be edited in place. To fix a hostname or change its note, remove the row and add it again.
+</Note>
+
+## Remove a CDN skip host
+
+<Steps>
+  <Step title="Click the remove icon on the row">
+    In **Organization Settings** → **CDN**, find the host in the table and click the trash icon button at the far right of its row.
+
+    BeatSquares opens the **Remove skip host** confirmation dialog warning that *Future image URLs on this host will be proxied through the CDN again.*
+
+    <Frame>
+      <img src="/images/cdn-skip-hosts/remove-skip-host-dialog.png" alt="The Remove skip host confirmation dialog asking whether to remove pixels.adnetwork.example from the CDN skip list, with Cancel and red Remove buttons" width="512" />
+    </Frame>
+  </Step>
+  <Step title="Click Remove to confirm">
+    Click **Remove** to confirm (or click **Cancel** or press **Escape** to keep the host on the list).
+
+    The change saves immediately. BeatSquares closes the dialog, shows *"[host]" removed.*, and removes the row from the table. When you remove the last entry, the table disappears and *No skip hosts configured.* returns.
+  </Step>
+</Steps>
+
+When you are finished, click **Close** (**X**) in the top right of **Organization Settings**.
+
+## What happens after you add or remove a host
+
+- **Draft newsletter Issues and live previews**: Pick up your updated skip list immediately the next time a draft Issue is opened in the editor or previewed.
+- **Already-built (Ready) newsletter Issues**: Keep the rendered HTML that was built when **Publish** was clicked — test emails, **Copy HTML**, **Push to Brevo**, and **Post now / Schedule** all use that stored HTML. To apply a skip-list change to a **Ready** Issue before sending it, open the Issue, click **Back to editing**, and click **Publish** again to rebuild it.
+- **Already-sent newsletters**: Never change after delivery.
+- **Direct origin requests and image crops**: Image URLs on skipped hosts bypass BeatSquares' CDN, so recipients' email clients request them directly from their original server and BeatSquares' CDN image cropping does not apply to them. Only exclude hosts that need unmodified origin URLs.
+- **Audit log**: Every addition and removal is recorded under **Organization Settings** → **Audit log** as **Changed Organization settings** with details *hosts left out of the CDN*.
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | You are signed in as an **Editor**. Only **Admin** accounts can open **Organization Settings** and manage CDN skip hosts. | Ask an **Admin** in your organization to add or remove the host under **Settings** → **CDN**. |
+| **+ Add** is greyed out | **Hostname** is blank (or contains only spaces), or BeatSquares is still saving your previous submission. | Type a hostname into **Hostname** (or wait a moment for the save to finish). |
+| *Enter a bare hostname — no scheme.* | You included a protocol such as `https://` or `http://` at the start of **Hostname**. | Delete the scheme and keep only the hostname (for example `tracking.example.com`), then click **+ Add**. |
+| *Enter a bare hostname — no whitespace, path, or query.* | **Hostname** contains a space, a `/` path, a `?` query string, or a `#` fragment. | Remove everything after the hostname and any spaces inside it, then click **+ Add**. |
+| *Host must be 253 characters or fewer* | The value in **Hostname** exceeds the 253-character DNS hostname limit. | Check that you pasted only the bare hostname, not a full tracking URL. |
+| Inline error starting with *host: Value error, Invalid hostname…* | The hostname failed validation — for example it has no dot (a single word), includes a port such as `:443`, starts or ends a label with a hyphen, or contains characters not allowed in a domain name. | Enter a valid bare domain name with at least one dot and no port or special characters, then click **+ Add**. |
+| Error toast: *Host '[host]' is already in the skip list* | That hostname is already configured for your organization (after lowercasing and removing any trailing dot). | Check the table below the form. If you want to change its note, remove the existing row first and add it again. |
+| A non-ASCII hostname is saved with a punycode (`xn--`) prefix in **Host** | BeatSquares stores internationalized domain names in their standard ASCII punycode form so they match URLs reliably. | No action needed — matching works automatically for URLs on that domain. |
+| A subdomain's image URL is still rewritten through the CDN (or a parent domain's URL is still rewritten) | Skip-host matching is exact: a parent domain does not cover its subdomains, and a subdomain does not cover its parent. | Add each exact hostname or subdomain separately under **Settings** → **CDN**. |
+| A **Ready** newsletter Issue still contains old CDN (or non-CDN) image URLs after you changed the skip list | A **Ready** Issue keeps the HTML generated when it was built, before your skip-list change. | Open the Issue, click **Back to editing**, and click **Publish** again so BeatSquares rebuilds the HTML with the current skip list. |
+| Error toast: *CDN skip host not found* | Another **Admin** already removed that skip host while your **CDN** tab was open. | Reload the page and reopen **Settings** → **CDN** to see the current list. |
+| **Failed to load skip hosts** (*Try refreshing the page.*) | BeatSquares could not load your organization's skip list temporarily. | Refresh the page and reopen **Settings** → **CDN**. If the error persists, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| Error toast: *Failed to add skip host.* or *Failed to remove skip host.* | The save or delete request failed temporarily. | Try again or reload the page and reopen **Settings** → **CDN**. If it keeps failing, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+
+## What's next
+
+- [Edit and publish a newsletter Issue](/core-features/edit-and-publish-a-newsletter-issue)
+- [Choose, crop, and credit a picture](/core-features/choose-crop-and-credit-a-picture)
+- [Add, change the role of, or remove a colleague](/core-features/manage-team-members)
+- [Choose your organization's quotation marks](/core-features/choose-organization-quotation-marks)
