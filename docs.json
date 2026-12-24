@@ -52,7 +52,8 @@
               {
                 "group": "Sources",
                 "pages": [
-                  "core-features/add-a-source"
+                  "core-features/add-a-source",
+                  "core-features/change-a-source"
                 ]
               },
               {
