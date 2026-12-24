@@ -1,0 +1,193 @@
+---
+title: "Read your organization's audit log"
+description: "Review sign-ins, settings changes, and editorial actions across your organization under Organization Settings → Audit log, filter by activity or date, and export entries to CSV."
+rows: [T7]
+---
+
+Your organization's **Audit log** records who signed in and what changed across your organization so **Admins** can trace account access, settings updates, and editorial activity without contacting BeatSquares support.
+
+Entries are **append-only**: nobody can edit or delete an individual entry. BeatSquares keeps entries for **12 months**, after which older entries are removed automatically (an organization's audit log is also deleted if the organization itself is deleted).
+
+<Note>
+  Only **Admin** accounts see the **Settings** button on the Dashboard and can open **Organization Settings** → **Audit log**. **Editor** accounts cannot view or export the audit log, and Admins only ever see their own organization's entries.
+</Note>
+
+## What happens when you read or export the audit log
+
+- **Reading and filtering**: Opening the **Audit log** tab, changing filters, searching, and loading more pages are read-only and do not create new log entries.
+- **Exporting to CSV**: Clicking **Export CSV** downloads a `.csv` file matching the filters currently shown on screen and immediately records an **Exported Audit log** entry naming you and the filters you used.
+
+## What the audit log records
+
+| Area | Recorded activity |
+| --- | --- |
+| **Sign-ins and support access** | Sign-ins (once per sign-in session, with IP address and browser) and BeatSquares support opening your organization (once per session). |
+| **Users** | Colleagues added, updated, given a new role, or removed (including email address changes synced from your sign-in provider, attributed to **System**). |
+| **Organization settings** | Organization creation and changes to organization-level settings (such as brand, quote style, AI processing policy, CDN exceptions, and analytics settings). |
+| **Keys and links** | Creation and revocation of Square API keys, agent keys, and onboarding links (named, never showing the secret value). |
+| **Squares** | Squares created, changed (naming the changed settings or parts such as owners, memory rules, templates, house style, or podcast audio), archived, or deleted. |
+| **Media Items** | Items created, edited (once per person, item, and sign-in session), signed off (verified), sign-off withdrawn (reopened), scheduled, schedule cancelled, released (published, sent, posted, or uploaded), delivered, delivery failures discovered later, share links created, and deleted. |
+| **Articles, events, press releases and polls** | Content added, changed, or removed by a person or agent (named by type and source, never by headline). |
+| **Data sources** | Sources added, changed (naming the changed fields), or removed. |
+| **Integrations** | Connected, changed, disconnected, failed, or restored integrations (such as Brevo, social accounts, or WhatsApp sessions). Secret keys are recorded as `API key`, never as the key itself. |
+| **Client onboarding** | Changes saved to your organization's onboarding page and onboarding emails sent (naming which sections changed, never the entered values). |
+| **Exports** | Every **Export CSV** download from the audit log, along with the filters it used. |
+
+Some events are intentionally **not** recorded:
+
+- **Sign-outs**: Left out on purpose so the log cannot be used to calculate individual session lengths or working hours.
+- **Saves with no changes**: Clicking save without modifying any value records nothing.
+- **Automatic source imports**: Articles, events, or posts fetched automatically by a data source are not logged individually (only manual or agent additions, edits, and removals are logged, plus removals synced from a CMS).
+- **Immediate send refusals**: If a channel refuses a send right away and you see the error on screen, nothing left BeatSquares and no failure entry is recorded; failures discovered after queuing are recorded by **System**.
+- **Field values, content, and secrets**: Entries record which settings changed by name, never passwords, API keys, or edited text.
+
+## Open and read the audit log
+
+<Steps>
+  <Step title="Open Organization Settings">
+    On the Dashboard, click **Settings** in the top right to open **Organization Settings**.
+  </Step>
+  <Step title="Select the Audit log tab">
+    In the tab bar across the top of **Organization Settings**, click the **Audit log** tab (the scroll icon at the far right, after **AI processing**). Hovering over any icon reveals its label, and the active tab always displays its name.
+
+    The header displays **Audit log** and the retention notice: *Who signed in and what they changed in your organization. Recorded since [date]. Entries are kept for 12 months.* (If your organization has no entries yet, only *Entries are kept for 12 months.* appears.)
+
+    <Frame>
+      <img src="/images/audit-log/audit-log-tab.png" alt="Organization Settings open on the Audit log tab showing the retention notice, Export CSV button, five filter controls set to defaults, and a table of recent entries across users, System, and BeatSquares support" width="1296" />
+    </Frame>
+  </Step>
+  <Step title="Read the table columns">
+    Entries appear **newest first**, 50 per page, across four columns:
+
+    - **When**: Date and 24-hour time in your browser's local time zone (for example, `Dec 24, 2026 19:01`).
+    - **Who**: Who performed the action:
+      - **A team member**: Their full name with their email address underneath. Names and emails are saved as a snapshot when the event happens, so entries remain readable even after a colleague is removed.
+      - **BeatSquares support**: Shown whenever a BeatSquares staff member opens or updates your organization, with no personal name or email.
+      - **System**: Automated work such as scheduled or curated draft creation, delivery confirmations, late delivery failures, and connection health updates.
+      - **Other actors**: Square API keys appear as `API key: [name]`, automated agents by their agent name, and saves via a client onboarding link as **Client onboarding link**.
+    - **What**: The action label followed by the name of what changed (for example, `Changed Square`, `Released`, `Signed off`, `Changed Organization settings`, `Changed role of`, or `Exported Audit log`). Sign-in entries read simply `Signed in` without repeating the person's name.
+    - **Details**: Extra context where relevant — human-readable names of changed settings (such as `name, owners`, `quote style`, `use images`, `API key`, `AI processing policy`, or `hosts left out of the CDN`), the delivery destination (`draft in Brevo`, `Podigee`, `CDN upload`), `From [IP address]` for sign-ins, or the applied filter summary for CSV exports.
+  </Step>
+  <Step title="Open a Square from an entry (optional)">
+    Whenever an entry is about an existing Square — or about a Media Item or API key inside one — its target name in the **What** column is a clickable link. Click it to open that Square's page directly.
+
+    If a Square has been deleted, its target name appears as plain text instead of a link.
+  </Step>
+  <Step title="Load older entries with Show more">
+    The **Audit log** loads **50 entries** at a time. When more entries match your current filters, a **Show more** button appears centered below the table.
+
+    Click **Show more** to append the next 50 older entries from the same time window. Repeat as needed; the button disappears once all matching entries are shown.
+  </Step>
+</Steps>
+
+## Filter and search the audit log
+
+Use any combination of the five controls above the table to narrow the log. Every change updates both the table and the **Export CSV** link automatically.
+
+<Steps>
+  <Step title="Filter by Activity">
+    Open the **Activity** dropdown (defaults to **All activity**) and choose a category:
+
+    - **All activity**
+    - **Sign-ins and support access**
+    - **Users**
+    - **Organization settings**
+    - **Keys and links**
+    - **Squares**
+    - **Media Items**
+    - **Articles, events, press releases and polls**
+    - **Data sources**
+    - **Integrations**
+    - **Client onboarding**
+    - **Exports**
+  </Step>
+  <Step title="Filter by Period or Custom range">
+    Open the **Period** dropdown (defaults to **Last 30 days**) and choose:
+
+    - **Last 7 days**
+    - **Last 30 days**
+    - **Last 90 days**
+    - **Last 12 months**
+    - **Custom range** — reveals two date fields (**From** and **To**) beside the dropdown. Both dates are inclusive calendar days in your browser's local time zone. You can leave either or both fields empty (leaving both empty removes the date limit and shows all retained entries). If you enter **From** later than **To**, BeatSquares automatically covers the same span of days.
+
+    <Frame>
+      <img src="/images/audit-log/audit-log-filtered.png" alt="Organization Settings open on the Audit log tab with Activity set to Media Items, Period set to Custom range with From and To dates filled in, a Person selected, and a Square selected, showing matching filtered entries" width="1296" />
+    </Frame>
+  </Step>
+  <Step title="Filter by Person or Square">
+    - **Person** (defaults to **Everyone**): Select any active colleague in your organization to see only their entries.
+    - **Square** (defaults to **All Squares**): Select any active Square to see entries about that Square itself as well as Media Items and API keys belonging to it.
+
+    <Note>
+      The **Person** dropdown lists only active team members, and the **Square** dropdown lists only active Squares. To find entries by **BeatSquares support**, **System**, a removed colleague, or a deleted Square, leave the dropdown on **Everyone** or **All Squares** and use the search box instead.
+    </Note>
+  </Step>
+  <Step title="Search by name or email">
+    Click **Search people, Squares, items…** and type any part of a person's name or email address, `BeatSquares support`, `System`, or a target name (such as a Square, Media Item, or data source). Matching is not case-sensitive and updates automatically shortly after you stop typing.
+
+    Search matches the **Who** name/email shown in the log and the target name in **What**. It does not match words that appear only in **Details** (such as a field name or IP address).
+  </Step>
+</Steps>
+
+Closing and reopening **Organization Settings** resets all filters back to their defaults (**All activity**, **Last 30 days**, **Everyone**, **All Squares**, and an empty search box).
+
+## Export the audit log as CSV
+
+<Steps>
+  <Step title="Set the filters you want to export">
+    Adjust **Activity**, **Period**, **Person**, **Square**, and **Search people, Squares, items…** so the table matches the slice of the log you need.
+
+    To export **every retained entry** across your entire log (up to 12 months), set **Activity** to **All activity**, **Period** to **Custom range** with both **From** and **To** left blank, **Person** to **Everyone**, **Square** to **All Squares**, and leave the search box empty.
+  </Step>
+  <Step title="Click Export CSV">
+    Click **Export CSV** in the top right of the **Audit log** tab.
+
+    Your browser immediately downloads a file named `audit-log-YYYY-MM-DD.csv` containing up to **50,000 entries** matching your active filters, ordered newest first.
+  </Step>
+  <Step title="Understand the CSV columns and export record">
+    The downloaded CSV uses UTF-8 encoding and includes 12 columns:
+
+    | Column | What it contains |
+    | --- | --- |
+    | `occurred_at` | Exact timestamp in ISO 8601 UTC format (for example, `2026-12-24T19:01:14.997968+00:00`). |
+    | `actor_type` | Kind of actor (`user`, `beatsquares_staff`, `system`, `api_key`, `agent`, or `onboarding_link`). |
+    | `actor_name` | Displayed actor name (`BeatSquares support` for BeatSquares staff, never a staff member's personal name). |
+    | `actor_email` | Email address for organization users; blank for **BeatSquares support**, **System**, and non-user actors. |
+    | `action` | Machine action code (for example, `user.signed_in`, `square.updated`, `media_item.released`, `audit_log.exported`). |
+    | `target_type` | Kind of target (`user`, `organization`, `square`, `media_item`, `data_source`, `integration`, `content`, `api_key`, `onboarding`, or `audit_log`). |
+    | `target_id` | Internal identifier of the target. |
+    | `target_name` | Snapshot of the target's name when the action happened. |
+    | `square_id` | Identifier of the Square the entry belongs to, if any. |
+    | `changed_fields` | Changed field names (or export filter values) separated by semicolons (`;`). |
+    | `ip_address` | Browser IP address passed by the web host for sign-ins (blank for other entries). |
+    | `user_agent` | Browser user-agent string for sign-ins (blank for other entries). |
+
+    - **Spreadsheet safety**: Any cell starting with `=`, `+`, `-`, `@`, a tab, or a carriage return is prefixed with an apostrophe (`'`) so spreadsheet programs do not run it as a formula.
+    - **Audit trail of the export itself**: BeatSquares logs the **Exported Audit log** entry before building the CSV, so the export appears in the log with the exact filters you used (or `All entries` if no filters were active) — and is included in the CSV itself whenever your active filters include exports and today's date. The open table does not auto-refresh on download; close and reopen **Settings** → **Audit log** (or change a filter) to see the new export row on screen.
+  </Step>
+  <Step title="Close Organization Settings">
+    When you are done, click **Close** (**X**) in the top right — or press **Escape** — to return to the Dashboard. (If a filter dropdown is open, pressing **Escape** once closes the dropdown and pressing **Escape** again closes **Organization Settings**.)
+  </Step>
+</Steps>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | You are signed in as an **Editor**. Only **Admin** accounts can open **Organization Settings** and read or export the **Audit log**. | Ask an **Admin** in your organization to check or export **Settings** → **Audit log** for you. |
+| *Loading the audit log…* stays on screen | BeatSquares is still fetching entries, or the request stalled. | Wait a moment; if it does not finish, close and reopen **Settings** → **Audit log**, or refresh the page. |
+| *Nothing was recorded for these filters.* | No entries match the current combination of **Activity**, **Period**, **Person**, **Square**, and search text. Remember **Period** defaults to **Last 30 days**, and Search only checks actor names/emails and target names (not **Details** or BeatSquares staff personal names). | Widen **Period** (for example, to **Last 90 days** or **Last 12 months**), reset **Activity**, **Person**, or **Square** to their defaults, or check the spelling in **Search people, Squares, items…**. |
+| *The audit log could not be loaded.* | BeatSquares could not load the log temporarily, or the text in **Search people, Squares, items…** is longer than 200 characters. | Shorten any long search query to 200 characters or fewer, or close and reopen **Settings** → **Audit log** (or refresh the page). If it persists, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| A former colleague, **BeatSquares support**, **System**, or a deleted Square is missing from **Person** or **Square** | The **Person** dropdown only lists active organization members and the **Square** dropdown only lists active Squares. | Leave **Person** on **Everyone** (or **Square** on **All Squares**) and type their name, email, `BeatSquares support`, or `System` into **Search people, Squares, items…**. |
+| Clicking an entry's name in **What** does not open a page | Only entries tied to a Square that still exists in your organization link to that Square; organization-level, user, source, integration, export, and deleted-Square entries are plain text. | No action needed — check the **Details** column for what changed. |
+| Your new **Exported Audit log** entry does not appear right after clicking **Export CSV** | Downloading the CSV does not automatically refresh the table already open in the dialog. | Change any filter or close and reopen **Settings** → **Audit log** (or select **Activity** → **Exports**) to see the newly recorded export entry. |
+| Clicking **Export CSV** opens a page saying *The audit log is not available to you.* or *The audit log could not be exported.* | Your account does not have **Admin** access, your search text exceeds 200 characters, or the server could not start the export right now. | Confirm you are signed in as an **Admin**, keep any search under 200 characters, refresh the page, and try **Export CSV** again. If the error continues, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| The last line of the downloaded CSV reads `EXPORT INCOMPLETE: the log could not be read past the row above. Export again.` | Reading the log was interrupted after the download had already started, so older rows were omitted. | Click **Export CSV** again, or narrow the **Period** using **Custom range** to export smaller slices. |
+| An action you expected is missing from the log | The event may be older than 12 months (or before the *Recorded since* date), outside the selected **Period**, or one of the actions BeatSquares intentionally does not record (sign-outs, no-op saves, automatic source imports, immediate send refusals, or repeat edits to the same Media Item within one sign-in session). | Check the *Recorded since* date in the subtitle, switch **Period** to **Last 12 months** (or **Custom range** with blank dates), and verify the action falls under the recorded areas above. |
+
+## What's next
+
+- [Add, change the role of, or remove a colleague](/core-features/manage-team-members)
+- [See your organization's AI processing policy](/core-features/view-organization-ai-processing-policy)
+- [Choose your organization's quotation marks](/core-features/choose-organization-quotation-marks)
+- [Add or remove CDN skip hosts](/core-features/add-or-remove-cdn-skip-hosts)
