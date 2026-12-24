@@ -64,7 +64,8 @@
               {
                 "group": "Organization and team",
                 "pages": [
-                  "core-features/manage-team-members"
+                  "core-features/manage-team-members",
+                  "core-features/choose-organization-quotation-marks"
                 ]
               },
               {
