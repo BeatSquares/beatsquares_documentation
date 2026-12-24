@@ -1,0 +1,119 @@
+---
+title: "Add a poll by hand"
+description: "Enter a public-opinion poll's question, answer options, percentages, and survey details from the Polls tab of the content picker so you can cite it in a segment."
+rows: [SR9]
+---
+
+Use **Add poll** on the **Polls** tab of the content picker to enter a public-opinion survey result into your organization's content library by hand — including its question, answer options, vote percentages, and optional survey details such as sample size, margin of error, fielding dates, and methodology note. Once saved, the poll is available to select for segments that cite or write from poll results.
+
+<Note>
+  This page covers adding **public-opinion survey results** to your content library so BeatSquares can write from them. If you want to create an interactive voting poll to send directly to readers in a WhatsApp channel, see [Create a WhatsApp poll](/core-features/create-a-whatsapp-poll).
+</Note>
+
+### What happens after you add a poll
+
+When you click **Save** in **Add poll**:
+
+- BeatSquares saves the poll under the **Data source** you chose and asks AI to group its answer options into agreement, disagreement, undecided, and skip categories so templates and strategies can summarize or chart the results. While this runs, the footer displays *Saving the poll. The AI groups its answers…*
+- If AI grouping fails transiently or the options do not form an agree/disagree scale, BeatSquares still saves the poll without grouped totals. If your organization's AI processing policy refuses the grouping model, saving stops and displays the refusal message with a **Try again** button.
+- Every manual save adds a new poll to your organization's library (saving the same question again adds a second poll rather than updating an earlier one).
+- BeatSquares shows *poll added successfully!*, closes **Add poll**, and refreshes the **Polls** tab with newest polls at the top while keeping the content picker open so you can select the poll for your segment.
+
+<Note>
+  Any **Editor** or **Admin** can add a poll by hand. Your organization must have at least one active **Data source**, and you must open a content picker whose **Polls** tab is visible — either a segment whose Blueprint accepts polls, or an unnarrowed picker on a Square whose bound sources already hold at least one poll. Unlike **Add article**, **Add poll** has no **Import from a URL** option; all fields are entered by hand.
+</Note>
+
+## Step-by-step: add a poll by hand
+
+<Steps>
+  <Step title="Open the content picker on the Polls tab and click Add poll">
+    Open the content picker from the item or segment you are working on — for example, open a draft newsletter Issue and click **Add item to** *segment name* (see [Pick content for a segment](/core-features/pick-content-for-a-segment) for every place the picker opens).
+
+    Switch to the **Polls** tab if another tab is selected (segments narrowed to polls open straight on **Polls**).
+
+    Click **+ Add poll** at the top right of the dialog to open the **Add poll** form.
+
+    <Frame>
+      <img src="/images/add-poll/polls-tab-add-poll.png" alt="The Add content to Reader poll dialog open on the Polls tab showing existing polls from City Polling and the + Add poll button in the top right" width="1280" />
+    </Frame>
+  </Step>
+  <Step title="Choose a Data source">
+    Click **Data source** (*Select a data source*) and choose an active data source in your organization.
+
+    **Data source** lists every active data source in your organization, regardless of content type or whether it is attached to the current Square:
+
+    - Choose a source bound to this Square if you want the poll to appear immediately in this Square's default **Polls** list.
+    - If you choose an active source that is not bound to this Square, the poll is still saved to your organization's library under that source; tick **Include external sources** on the **Polls** tab afterwards to view and select it.
+  </Step>
+  <Step title="Enter the Question and Options & results">
+    Under **POLL DETAILS**, fill in the required survey fields:
+
+    - **Question**: Enter the poll question (*Enter the poll question*, up to 1,024 characters).
+    - **Options & results**: Enter at least two answer options and their vote percentages:
+      - Type each answer label in the text field (**Option 1**, **Option 2**, and so on; up to 512 characters per option). Every option must contain non-blank text, and all option labels in the same poll must be unique (ignoring leading and trailing spaces).
+      - Type each option's percentage in the **`%`** field (`0` to `100`, in `0.1` increments — up to one decimal place, such as `58.4`). Percentages do not need to sum to `100`, so you can enter rounded figures or multi-response survey results as published.
+    - **Add or remove option rows**: Click **+ Add option** to append another option row (there is no fixed upper limit). Click the **trash icon** beside a row to remove it; once only two options remain, the remove buttons disable because a poll requires at least two options.
+
+    <Frame>
+      <img src="/images/add-poll/add-poll-required-fields.png" alt="The Add poll dialog filled with Data source City Polling, Question Should public transit be free for students?, three options under Options & results (Yes 58.4, No 31.2, Undecided 10.4) with enabled remove icons and + Add option, Sample size 1500, Margin of error (%) 2.5, Fielding start, and Fielding end" width="672" />
+    </Frame>
+  </Step>
+  <Step title="Add survey provenance details (optional)">
+    Scroll down to enter any optional details about how the poll was conducted:
+
+    - **Sample size** (*e.g. 5000*): Total number of respondents as a whole number (`0` or greater).
+    - **Margin of error (%)** (*e.g. 2.5*): Statistical margin of error (`0` to `100`, in `0.1` increments).
+    - **Fielding start** and **Fielding end**: Start and end date and time when responses were collected (in your browser's local time).
+    - **Methodology note** (*Optional notes about how the poll was conducted*): Free-text notes up to 2,048 characters, such as polling method or target audience.
+
+    <Frame>
+      <img src="/images/add-poll/add-poll-provenance-fields.png" alt="The lower half of the Add poll dialog showing Sample size 1500, Margin of error (%) 2.5, Fielding start, Fielding end, Methodology note filled with survey details, and the pinned Cancel and Save buttons" width="672" />
+    </Frame>
+  </Step>
+  <Step title="Save the poll and select it for your segment">
+    Click **Save** at the bottom right (or click **Cancel** or the **X** button at the top right to close **Add poll** without saving and clear the form while keeping the content picker open).
+
+    While BeatSquares saves the poll and runs answer grouping, **Save** and **Cancel** disable and the footer reads *Saving the poll. The AI groups its answers…*
+
+    Once saved, BeatSquares shows *poll added successfully!*, closes **Add poll**, and refreshes the **Polls** tab. Your new poll appears at the top of the list (if you chose a data source outside this Square, tick **Include external sources** to show it; if a search term or filter is active on the **Polls** tab, clear it if the new poll does not match).
+
+    Select the new poll's card or checkbox in the **Polls** list and click **Generate** (or the picker's confirm button) to use it in your segment.
+
+    <Frame>
+      <img src="/images/add-poll/polls-tab-after-save.png" alt="The Add content to Reader poll dialog on the Polls tab after saving, showing Should public transit be free for students? at the top of the list under City Polling with its checkbox ticked, 1 item selected in the footer, and Generate enabled" width="1280" />
+    </Frame>
+  </Step>
+</Steps>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Polls** tab appears in the content picker | Either this segment's Blueprint only accepts other content types (such as **Articles**), or an unnarrowed picker belongs to a Square whose bound sources hold no polls yet. Ticking **Include external sources** never brings back a hidden tab. | Open a segment configured to accept polls, or ask an Admin to attach a source holding polls under Square **Settings** → **Sources** (see [Choose a Square's sources](/core-features/choose-square-sources)). |
+| **Data source** dropdown is empty or missing a source | Only **Active** (non-deleted) data sources in your organization appear in **Data source**. | Ask an Admin to add or re-enable a data source under **Organization Settings** → **Sources** (see [Add a source](/core-features/add-a-source)). |
+| Clicking **Save** stops on **Data source** or **Question** (*Please select an item in the list.* or *Please fill out this field.*) | **Data source** and **Question** are both required before the form can submit. | Select a **Data source** and type a **Question**, then click **Save** again. |
+| Toast *Please fix the validation errors below* with *Option text is required* or *Option text must be less than 512 characters* under **Options & results** | At least one answer option row has an empty text field or exceeds 512 characters. | Fill in every option row (or remove unused extra rows with the trash icon) and keep each label within 512 characters, then click **Save** again. |
+| Toast *Please fix the validation errors below* with *Option texts must be unique* under **Options & results** | Two or more option rows share the same text (leading and trailing spaces are ignored). | Edit the duplicate option labels so every answer option in the poll is distinct, then click **Save** again. |
+| Footer alert and toast *options: Value error, Option text cannot be empty* with **Try again** | An option text contains only spaces. | Replace the spaces with visible answer text (or remove the extra option row), then click **Save** again. |
+| Clicking **Save** stops on a percentage field, **Margin of error (%)**, or **Sample size** | Option percentages and **Margin of error (%)** must be between `0` and `100` in `0.1` increments (at most one decimal place), and **Sample size** must be a whole number `0` or greater. | Adjust the number to fit the allowed range and step (for example, round `58.25` to `58.3` or use a whole number for **Sample size**), then click **Save** again. |
+| Toast *Please fix the validation errors below* with *Question must be less than 1024 characters*, *Sample size must be a positive number*, or *Statistical error must be between 0 and 100* | A field exceeded its allowed length or numeric range. | Shorten **Question** to 1,024 characters or fewer, enter a non-negative whole number for **Sample size**, or enter a **Margin of error (%)** between `0` and `100`, then click **Save** again. |
+| Trash icons beside **Option 1** and **Option 2** are disabled | A poll requires at least two answer options, so rows cannot be removed once only two remain. | Edit the two existing options directly, or click **+ Add option** to add a third row before removing another. |
+| Red error message in the footer with a **Try again** button (for example, *Data source not found*, a temporary failure, or a policy refusal *No route serves model … under AI processing policy …*) | The server rejected or failed to save the poll — for instance, the selected data source was removed, a brief network issue occurred, or your organization's AI processing policy does not permit the poll-grouping model. | For a brief connection error, click **Try again** (or **Save**). For *Data source not found*, pick another active **Data source**. For an AI processing policy refusal, contact an Admin or [support@beatsquares.com](mailto:support@beatsquares.com). |
+| Your saved poll does not appear in the **Polls** tab after **Add poll** closes | Either the **Data source** you picked is not bound to this Square, or a search query / filter chip on the **Polls** tab excludes it. | Tick **Include external sources** to show polls from sources outside this Square, and clear any active text search or filter chips on the **Polls** tab. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Pick content for a segment" icon="list-check" href="/core-features/pick-content-for-a-segment">
+    Search, filter, browse external sources, view already-used marks, and select content for any segment.
+  </Card>
+  <Card title="Choose a Square's sources" icon="database" href="/core-features/choose-square-sources">
+    Attach a polling data source to a Square so its polls appear in the Square's default list.
+  </Card>
+  <Card title="Create a WhatsApp poll" icon="square-poll-horizontal" href="/core-features/create-a-whatsapp-poll">
+    Create and send an interactive voting poll directly to readers on a WhatsApp channel.
+  </Card>
+  <Card title="Regenerate a segment or change its article" icon="sparkles" href="/core-features/regenerate-a-segment-or-change-its-article">
+    Swap the poll or content behind a segment and regenerate its copy.
+  </Card>
+</CardGroup>
