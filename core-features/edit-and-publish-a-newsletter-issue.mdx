@@ -72,22 +72,80 @@ On the Dashboard, open your newsletter Square. Click an Issue in the list, or cl
 
 ## Publish
 
-When the bar shows every segment verified, for example *4 / 4 segments verified*, click **Publish**. BeatSquares builds the newsletter (the button reads *Generating…* while it builds) and shows the finished version. In the Square's list the Issue is now marked **Ready**.
+When the bar shows every segment verified, for example *4 / 4 segments verified*, click **Publish**. BeatSquares replaces **Publish** with *Generating…*, disables **Proofread** and **Verify all segments**, builds the finished newsletter, and shows it in place. In the Square's list the Issue is now marked **Ready**.
+
+If you or a colleague click **Publish** twice at the same moment (for example in two browser tabs), BeatSquares starts only one build and refuses the second click so the newsletter is never built twice.
 
 <Frame>
   ![A published Issue showing the finished newsletter, with Copy HTML and Push to Brevo at the bottom](/images/newsletter-issue/published.png)
 </Frame>
 
-At the bottom of a published Issue you have:
+At the bottom of a **Ready** Issue you can copy the HTML, send a test email, reopen the Issue for editing, or deliver it through Brevo:
 
 - **Copy HTML** copies the finished newsletter so you can paste it into your own email tool.
-- **Push to Brevo** (on Squares where you send from Brevo) creates a draft campaign in your Brevo account. A message confirms *Pushed to Brevo*, and the list shows **Draft in Brevo** under **Ready**. Use the arrow beside the button to **Send test email** (up to 20 comma-separated addresses). Once you send the campaign in Brevo, BeatSquares marks the Issue **Published** — including when the sent campaign is archived in Brevo soon after.
-- **Post now / Schedule** (on Squares configured for BeatSquares to send through Brevo) opens a confirmation dialog showing the Brevo list, subscriber count, and subject. Choose **Post now** to send immediately, or **Schedule** for a time at least 5 minutes ahead. Use **Send test** beside it for test recipients, or **Cancel scheduled send** while a send is scheduled. Once Brevo reports the campaign sent, the Issue is marked **Published**.
-- **Back to editing** reopens the segments for changes while keeping verified segments verified. If a Brevo send is scheduled, BeatSquares asks you to confirm and cancels the scheduled send before reopening the Issue.
+- **Push to Brevo** (on Squares where you send from Brevo) creates or updates a draft campaign in your Brevo account. A message confirms *Pushed to Brevo*, and the list shows **Draft in Brevo** under **Ready**. Once you send the campaign in Brevo, BeatSquares marks the Issue **Published** — including when the sent campaign is archived in Brevo soon after.
+- **Post now / Schedule** (on Squares configured for BeatSquares to send through Brevo) sends or schedules the campaign directly through Brevo (see [Post, schedule, or cancel through Brevo](#post-schedule-or-cancel-through-brevo) below). **Push to Brevo** is not offered on these Squares.
+- **Send test email** / **Send test** sends a test copy without changing the Issue (see [Send a test email](#send-a-test-email) below).
+- **Back to editing** reopens the segments for changes while keeping verified segments verified. If a Brevo send is scheduled, BeatSquares opens **This newsletter is scheduled** — click **Edit anyway** to cancel the scheduled send in Brevo and reopen the editor. While Brevo is actively sending (or has not confirmed a send yet), **Back to editing** is refused.
 
 <Frame>
   ![The Square's list with the Issue marked Ready and Draft in Brevo](/images/newsletter-issue/list-ready.png)
 </Frame>
+
+## Send a test email
+
+Any Editor can send a test copy of a **Ready**, **Scheduled**, or **Sending** Issue without changing the Issue or its status (even on an owned Square).
+
+<Steps>
+  <Step title="Open the test email dialog">
+    - On Squares where you send from Brevo: click the arrow (**More Brevo actions**) beside **Push to Brevo**, then click **Send test email**.
+    - On Squares configured for BeatSquares to send through Brevo: click **Send test** beside **Post now / Schedule** (or beside **Cancel scheduled send** while scheduled).
+  </Step>
+  <Step title="Choose recipients and send">
+    In **Send test email**, **Recipients** is pre-filled with your own email address. Enter up to 20 comma-separated email addresses and click **Send test**. BeatSquares sends a test copy (with `[TEST]` before the subject) and confirms *Test email sent to 1 recipient* (or the number of recipients).
+  </Step>
+</Steps>
+
+<Note>
+  If Brevo does not confirm a test email — for example because the connection dropped, timed out, returned a server error, or a maintenance or firewall page answered in place of Brevo — the dialog says *Brevo did not confirm the test email. Check the inbox before you send it again.* Check the recipient inbox before clicking **Send test** again, because the email may still have gone out.
+</Note>
+
+## Post, schedule, or cancel through Brevo
+
+On Squares configured for BeatSquares to send through Brevo, the bottom bar of a **Ready** Issue shows **Back to editing**, **Copy HTML**, **Send test**, and **Post now / Schedule**.
+
+<Frame>
+  <img src="/images/newsletter-issue/brevo-post-bar.png" alt="The Ready newsletter delivery buttons showing Copy HTML, Send test, and Post now / Schedule" width="421" />
+</Frame>
+
+<Steps>
+  <Step title="Open the confirmation dialog">
+    Click **Post now / Schedule** to open **Post this newsletter**. BeatSquares loads the Square's Brevo contact list, its subscriber count, and the **Subject** line. If a draft was pushed to Brevo earlier, a note reads *This replaces the draft in Brevo.* Nothing is created or sent in Brevo until you confirm.
+  </Step>
+  <Step title="Post now or Schedule for later">
+    - **Send immediately:** Keep **Post now** selected and click **Post now**. BeatSquares confirms *Posted to Brevo.*, closes the dialog, hides **Post now / Schedule**, and marks the Issue **Sending** in both the action bar and the Square's list. Once Brevo reports the campaign sent, BeatSquares marks the Issue **Published**, and it cannot be sent again.
+    - **Schedule for later:** Select **Schedule**. Pick a date on the calendar and set a **Time** at least **5 minutes** from now (if your Square has a usual send slot configured, the picker starts there). If your Square's subject template includes a date, the **Subject** updates for the day you pick. Click **Schedule**. BeatSquares confirms the time (for example *Scheduled on Friday at 09:00.*), closes the dialog, replaces **Post now / Schedule** with **Cancel scheduled send**, and marks the Issue **Scheduled** in both the action bar and the Square's list.
+
+    <Frame>
+      <img src="/images/newsletter-issue/brevo-scheduled-bar.png" alt="The Scheduled newsletter delivery controls showing Copy HTML, the Scheduled badge, Send test, and Cancel scheduled send" width="538" />
+    </Frame>
+
+    If a post or schedule is refused, **Post this newsletter** stays open with the reason shown inside the dialog, and BeatSquares immediately reloads the Issue behind the dialog so its status (for example **Failed** with the reason beside it, or **Scheduled** / **Sending** if a colleague posted it) updates without reloading the page.
+  </Step>
+  <Step title="Cancel a scheduled send (if needed)">
+    While an Issue is marked **Scheduled**, click **Cancel scheduled send** in the action bar. In **Cancel the scheduled send?**, confirm the scheduled time and click **Cancel scheduled send** (or click **Keep it scheduled** to leave it unchanged).
+
+    <Frame>
+      <img src="/images/newsletter-issue/cancel-scheduled-send.png" alt="The Cancel the scheduled send? confirmation dialog showing the scheduled weekday and time, with Keep it scheduled and Cancel scheduled send buttons" width="512" />
+    </Frame>
+
+    BeatSquares cancels the campaign in Brevo, confirms *Scheduled send cancelled.*, returns the Issue to **Ready**, and offers **Post now / Schedule** again. You can cancel a scheduled Brevo send up to **1 minute** before its send time (once Brevo finishes confirming a freshly scheduled campaign, which can take up to 1 minute).
+  </Step>
+</Steps>
+
+<Note>
+  On Squares that have owners assigned, only Square owners can click **Push to Brevo** or **Post now / Schedule**. Any Editor can still click **Send test** or **Cancel scheduled send**.
+</Note>
 
 ## If it did not work
 
@@ -103,7 +161,21 @@ At the bottom of a published Issue you have:
 | **Verify all segments** is greyed out, *Check the text of a segment that failed and verify it there* | A segment's last generation failed while keeping earlier text, so bulk verification skips it. | Review that segment's text and click **Verify** on it directly, or regenerate it. |
 | **Publish** is greyed out, *Generate the overview segment first* | An overview segment has not been generated yet. | Generate and verify the overview segment, then publish. |
 | **Publish** is greyed out, *Verify 1 more segment* (or more) | Some segments are not verified, or were edited after verifying. | Verify every segment without a green check, or click **Verify all segments**. |
-| **Publish**, **Proofread**, or **Verify all segments** shows *Waits until generating is done* | One or more segments are still generating. | Wait for generation to finish (clicking the button scrolls to the segment that is generating). |
-| **Push to Brevo** is greyed out, *Brevo API key is not configured in Organization Settings.* | Your organization is not connected to Brevo. | An Admin adds the Brevo API key under **Settings** → **Brevo**. |
-| **Push to Brevo** is greyed out, *Brevo sender is not configured for this Square.* | The Square has no Brevo sender. | An Admin sets the sender in the Square's **Settings** → **Brevo**. |
-| **Push to Brevo** is greyed out, *Brevo sender for this Square is not verified.* | The sender email configured for this Square is not verified in Brevo. | Verify the sender in Brevo, then check the Square's **Settings** → **Brevo**. |
+| **Publish**, **Proofread**, **Verify all segments**, or **Post now / Schedule** shows *Waits until generating is done* | One or more segments — or the newsletter's subject and preview text — are still generating. | Wait for generation to finish (clicking the button scrolls to the part that is generating). |
+| *This post is already being generated. Wait for the current render to finish.* | Another **Publish** or **Try again** click already started building this Issue. | Wait for the running build to finish; the page updates automatically. |
+| *This post was generated a moment ago. Reload the page to see it.* | Your **Publish** click arrived just after another build of this Issue finished. | Reload the page to see the finished **Ready** newsletter. |
+| **Generation failed** card above the editor (*Nothing is lost, your text is kept.* or a specific reason) | Building the finished newsletter failed; all your text, including unsaved edits, is still in the editor. | Click **Try again** if offered, or fix the issue named in the message before publishing again. |
+| *The connection was lost. Check if it went through before you try again.* | The browser lost its connection before the server answered **Publish** or **Try again**. | Reload the page to check whether the build started or finished before clicking again. |
+| **Push to Brevo**, **Post now / Schedule**, or **Send test** is greyed out, *Brevo API key is not configured in Organization Settings.* | Your organization is not connected to Brevo. | An Admin adds the Brevo API key under **Settings** → **Brevo**. |
+| **Push to Brevo**, **Post now / Schedule**, or **Send test** is greyed out, *Brevo sender is not configured for this Square.* | The Square has no Brevo sender. | An Admin sets the sender in the Square's **Settings** → **Brevo**. |
+| **Push to Brevo**, **Post now / Schedule**, or **Send test** is greyed out, *Brevo sender for this Square is not verified.* | The sender email configured for this Square is not verified in Brevo. | Verify the sender in Brevo, then check the Square's **Settings** → **Brevo**. |
+| **Push to Brevo** or **Post now / Schedule** is greyed out, *Only the owners of this Square can publish its media items* | The Square has owners assigned and your account is not one of them. | Ask a Square owner or Admin to publish, or ask an Admin to add you in **Settings** → **Owners**. You can still use **Send test** and **Cancel scheduled send**. |
+| *Brevo did not confirm the test email. Check the inbox before you send it again.* | Brevo did not confirm receipt of the test email (lost response, server error, or a maintenance or firewall page answered in its place). | Check the recipient inbox before clicking **Send test** again, because the email may still have been delivered. |
+| *Brevo isn't reachable right now. Please try again.* | BeatSquares could not connect to Brevo before sending the request. | Wait a moment and try again. |
+| *Invalid Brevo API key — update it in Organization Settings.* | Brevo rejected the stored API key. | Have an Admin check or replace the API key in Organization **Settings** → **Brevo**. |
+| **Could not load the list** in **Post this newsletter** | Brevo did not return the Square's contact list and subscriber count. | Check the Square's **Settings** → **Brevo** and confirm the contact list still exists in Brevo. |
+| **Schedule** is disabled, *Pick a time at least 5 minutes from now.* | Scheduled Brevo sends must be at least 5 minutes ahead. | Pick a later date or time in the calendar and **Time** fields. |
+| Error shown inside **Post this newsletter** (for example *This newsletter's campaign in Brevo is …, not a draft…* or *Brevo has not confirmed the last send yet. Try again in 10 minutes.*) | Brevo refused the post, or a previous send already used the campaign or is still awaiting confirmation. The Issue reloads automatically behind the dialog so its status is current. | Close the dialog, read the status and message in the action bar, and check the campaign in Brevo (or wait 10 minutes if a prior send was unconfirmed) before posting again. |
+| *The scheduled send is not confirmed yet. Try again in a minute.* | You clicked **Cancel scheduled send** right after scheduling, while Brevo still reports the campaign as a draft. | Wait about a minute for Brevo to confirm the schedule, then click **Cancel scheduled send** again. |
+| *Brevo sends this newsletter within a minute, so it can no longer be cancelled.* or *Brevo has started sending this newsletter.* | The scheduled send time is less than 1 minute away or Brevo has already begun sending. | The send can no longer be cancelled from BeatSquares. |
+| *Brevo may be sending this newsletter, so it cannot be taken back now.* | You clicked **Back to editing** while Brevo is actively sending or has not confirmed a send yet. | Wait until delivery finishes before reopening the Issue. |
