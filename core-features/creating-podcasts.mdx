@@ -100,6 +100,18 @@ You can fill content segments in any order. For each segment, add source content
   Editing and saving a verified segment, regenerating it, or restoring a deleted segment makes it unverified again. Verify it once more before generating overview segments or publishing.
 </Note>
 
+### When a colleague saves a newer script or dialogue while your page is open
+
+BeatSquares verifies only the exact script or dialogue you saw on screen — covering single-speaker scripts as well as two-speaker dialogue wording, lines, and speaker assignments:
+
+- If a colleague saved a newer script or dialogue on the same variant after you opened the episode, clicking **Verify** is refused with an orange warning: *A newer text was saved after you opened this page, so yours was not verified or saved. Check the new text, then verify it.*
+- BeatSquares keeps your colleague's newer text unverified instead of overwriting it, and automatically reloads the episode so the updated script or dialogue appears on the segment. Once you have reviewed the new text, click **Verify** again.
+- Edits a colleague saved on a *different* variant do not stop you from verifying the variant currently on screen. This check applies to both content segments and overview segments (such as **Intro** and **Outro**).
+
+<Frame>
+  <img src="/images/podcasts/verify-refused-outdated.png" alt="Orange warning notification reading A newer text was saved after you opened this page, so yours was not verified or saved. Check the new text, then verify it." width="356" />
+</Frame>
+
 Repeat these steps for each content segment in your episode.
 
 ## 3. Generate the intro and outro (overview segments)
@@ -157,6 +169,7 @@ Before publishing, switch to the **Metadata** tab at the top of the panel to fil
 | **Save title** is greyed out | The episode name is empty or matches the current saved name. | Enter a non-empty episode name that differs from the current one, then click **Save title**. |
 | **Save** is greyed out in segment edit mode, *Cannot save: Script cannot be empty* | All text was cleared from the segment script. | Enter script text (or add a dialogue line with text), or click **Exit** (**×**) to discard your changes. |
 | **Variant 1/2/3** buttons are greyed out (*cannot switch variant when verified*) | The segment is currently verified, which locks its variant selection. | Click **Unverify** in the segment's toolbar to unlock variant switching, pick another variant, and click **Verify** again. |
+| Warning: *A newer text was saved after you opened this page, so yours was not verified or saved. Check the new text, then verify it.* (or *This segment changed while you were verifying it. Reload the page and try again.*) | A colleague saved a newer script or two-speaker dialogue (wording or speaker changes) on the same variant after you opened the episode, or while your verification was in progress. BeatSquares kept their text unverified and reloaded the episode so it appears on screen. | Review the updated script or dialogue on the segment, then click **Verify** once you agree with it. |
 | **Generate Intro** or **Generate Outro** is greyed out with *Verify all segments first* | At least one content segment between them has text and is not verified yet (or no content segment has text yet). | Generate and verify every content segment with text; you do not need to generate or verify the other end (intro or outro) first. |
 | **Generate** on an overview segment shows *Preparing data for overview generation…* | A verification request is still being saved. | Wait a moment for verification to finish, then click the overview segment again. |
 | *Generation failed* — *The new text can't be shown in its template, and trying again will probably fail the same way. Contact support to have the template corrected.* | Text was written, but the segment's template cannot display it. | Contact support at [support@beatsquares.com](mailto:support@beatsquares.com) to have the template corrected. |
