@@ -46,7 +46,8 @@
                   "core-features/choose-square-sources",
                   "core-features/start-a-draft-in-a-sub-square",
                   "core-features/set-up-square-notifications",
-                  "core-features/read-square-analytics"
+                  "core-features/read-square-analytics",
+                  "core-features/switch-analytics-on-or-off"
                 ]
               },
               {
