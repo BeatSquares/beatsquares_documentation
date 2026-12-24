@@ -85,6 +85,7 @@
                 "pages": [
                   "core-features/creating-newsletters",
                   "core-features/edit-and-publish-a-newsletter-issue",
+                  "core-features/set-up-brevo-for-newsletters",
                   "core-features/set-manual-styles-for-a-newsletter"
                 ]
               },

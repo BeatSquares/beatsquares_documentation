@@ -1,0 +1,125 @@
+---
+title: "Set up Brevo for newsletters"
+description: "Connect your organization's Brevo API key and configure the sender, subject template, contact list, and delivery mode for each newsletter Square."
+rows: [N8]
+---
+
+Connecting Brevo lets your team send test emails, push finished newsletter Issues to Brevo as drafts, or send and schedule Issues directly from BeatSquares to a Brevo contact list. Setup happens in two parts: an **Admin** saves your organization's Brevo API key once in **Organization Settings**, and then any **Admin** or **Editor** configures each newsletter Square's **Brevo** settings.
+
+Once both your organization's API key and a Square's sender are verified, **Ready** newsletters in that Square unlock **Send test email** / **Send test** and either **Push to Brevo** or **Post now / Schedule**, depending on how you configure the Square. Picking a Brevo contact list also lets BeatSquares report subscriber **Reach** in the Square's analytics.
+
+<Note>
+  Before you start, have a Brevo API key and at least one verified sender email address ready in your Brevo account. Only an **Admin** can open **Organization Settings** to enter, replace, or test the organization's Brevo API key; once the key is saved, any **Admin** or **Editor** can configure a newsletter Square's **Brevo** tab.
+</Note>
+
+## Connect your organization's Brevo API key
+
+<Steps>
+  <Step title="Open Organization Settings → Brevo">
+    On the Dashboard, click **Settings** to open **Organization Settings**, then click the **Brevo** tab (the envelope icon).
+
+    <Frame>
+      <img src="/images/brevo-setup/org-settings-brevo-empty.png" alt="Organization Settings open on the Brevo tab before an API key is saved, showing the API key field, disabled Test connection button, Not yet validated status, and disabled Save Changes button" width="864" />
+    </Frame>
+  </Step>
+  <Step title="Paste and save your Brevo API key">
+    Paste your Brevo API key into **API key** and click **Save Changes** in the bottom right.
+
+    BeatSquares checks the key with Brevo before saving it. On success, BeatSquares confirms *Brevo API key saved.*, stores the key encrypted (it is never returned to the browser, and the field shows `**********`), enables **Test connection**, and updates the status box to **Connected** with your Brevo account email underneath.
+
+    <Frame>
+      <img src="/images/brevo-setup/org-settings-brevo-connected.png" alt="The Brevo tab in Organization Settings after saving a valid API key, showing the masked API key field, enabled Test connection button, green Connected status, and the connected Brevo account email" width="814" />
+    </Frame>
+  </Step>
+  <Step title="Test or replace the key later (optional)">
+    Click **Test connection** beside **API key** at any time to verify that the stored key still works with Brevo (*Brevo connection successful.*).
+
+    If Brevo is temporarily unreachable, over its rate limit, or behind a maintenance or firewall page, BeatSquares tells you to try again and keeps your working key **Connected** instead of marking it broken. Only an explicit rejection from Brevo (such as a revoked key) changes the status to **Connection error**.
+
+    To replace the key, paste the new key into **API key** and click **Save Changes**.
+  </Step>
+</Steps>
+
+## Configure Brevo on a newsletter Square
+
+Repeat these steps for each newsletter Square that delivers through Brevo.
+
+<Steps>
+  <Step title="Open the Square's Brevo tab">
+    On the Dashboard, open your newsletter Square and click **Settings** in the top bar.
+
+    In the **Settings** dialog, click the **Brevo** tab (the envelope icon).
+  </Step>
+  <Step title="Choose who sends this Square's newsletters">
+    Under **Who sends this Square's newsletters**, choose how your team delivers Issues from this Square:
+
+    - **Brevo** (default): *Push to Brevo leaves each newsletter as a draft in Brevo, and someone sends it there.*
+    - **BeatSquares**: *Editors post or schedule each newsletter from its page, to the Square's list.*
+  </Step>
+  <Step title="Set the sender, reply-to, and subject template">
+    Fill in the Square's sender and subject fields:
+
+    - **Sender email** (required): enter an email address that is already verified as a sender in your Brevo account (for example `newsletter@example.com`; matching is not case-sensitive).
+    - **Sender name** (required): enter the sender name readers see in their inbox (for example `Editorial Team`).
+    - **Reply-to (optional)**: enter an address for reader replies (for example `reply@example.com`), or leave it blank.
+    - **Subject template (optional)**: enter a default subject line up to 500 characters (for example `{{ item.name }} — {{ date }}`), or leave it blank to use the newsletter's name. Supported variables are `{{ item.name }}` (the newsletter name) and `{{ date }}` (the send date in German time, such as `5.12.2026`, or the click date for drafts and test emails). If your Square generates or edits a subject line per Issue, that subject takes precedence over the subject template.
+
+    <Frame>
+      <img src="/images/brevo-setup/square-settings-brevo-configured.png" alt="Square Settings open on the Brevo tab showing Who sends this Square's newsletters, Sender email, Sender name, Reply-to, Subject template, Contact list, Substitute Brevo campaign ID in links with __BSQ_CAMPAIGN_ID__, and the green Sender verified status" width="864" />
+    </Frame>
+  </Step>
+  <Step title="Choose the contact list and usual send slot">
+    - **Contact list**: select a contact list from your Brevo account.
+      - When **Brevo** sends, the field is labelled **Contact list (optional)**. Its subscriber count is what the Square's analytics **Reach** metric reports; pick **None (subscribers not tracked)** to leave subscriber Reach untracked while still using **Push to Brevo**.
+      - When **BeatSquares** sends, **Contact list** is required. BeatSquares sends every newsletter from this Square to that list and uses its subscriber count for **Reach**.
+    - **Usual send slot (optional)** (shown only when **BeatSquares** sends): pick a **Usual send day** (**Monday** through **Sunday**, or **No usual day**) and a **Usual send time** (Berlin time). The **Schedule** dialog pre-fills that day and time first when editors schedule an Issue. Set both a day and a time, or leave both blank.
+
+    <Frame>
+      <img src="/images/brevo-setup/usual-send-slot.png" alt="The required Contact list field and Usual send slot (optional) field shown when BeatSquares sends, with Thursday selected as the usual send day and 09:00 AM as the usual send time" width="862" />
+    </Frame>
+  </Step>
+  <Step title="Enable campaign ID link substitution (optional)">
+    Leave **Substitute Brevo campaign ID in links** switched off unless your Square's newsletter templates include the campaign ID placeholder in tracked links.
+
+    When switched on, BeatSquares displays **Campaign ID variable** (`__BSQ_CAMPAIGN_ID__`). Paste that token inside links in the Square's segment templates (including inside an existing query parameter value); BeatSquares replaces every occurrence with the real Brevo campaign ID when a newsletter is pushed or posted. Links without the token are unchanged, and when the switch is off — or in test emails — the token is removed so readers never see it.
+  </Step>
+  <Step title="Save and verify the sender">
+    Click **Save Changes** in the bottom right of the dialog.
+
+    If you are switching **Who sends this Square's newsletters** from **Brevo** to **BeatSquares**, BeatSquares opens **Let BeatSquares send this Square's newsletters?** naming the selected contact list. Click **BeatSquares sends** to confirm (or **Keep Brevo sending** to cancel without saving).
+
+    BeatSquares checks **Sender email** against your Brevo account, confirms *Brevo configuration saved*, and updates the status box at the bottom to green dot **Sender verified**.
+  </Step>
+</Steps>
+
+<Note>
+  If you switch tabs or close **Organization Settings** or **Settings** while you have unsaved edits, BeatSquares asks **Discard unsaved changes?** — click **Cancel** to stay and click **Save Changes**, or **Discard** to drop your edits.
+</Note>
+
+You can switch **Who sends this Square's newsletters** back from **BeatSquares** to **Brevo** at any time when no Issue in the Square is currently scheduled or being sent in Brevo; switching back clears the usual send slot.
+
+## What happens next
+
+Once **Connected** appears in **Organization Settings** → **Brevo** and **Sender verified** appears in your Square's **Settings** → **Brevo**, your team can send test emails, push drafts to Brevo, or post and schedule newsletters directly from the Square (see [Edit and publish a newsletter Issue](/core-features/edit-and-publish-a-newsletter-issue)) and track subscriber Reach in [Read Square analytics](/core-features/read-square-analytics).
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Settings** button appears on the Dashboard | Only **Admin** users can open **Organization Settings** to enter or test the Brevo API key. | Ask an Admin in your organization to add the Brevo API key under Dashboard **Settings** → **Brevo**. Once connected, any Editor can configure the Square's **Brevo** tab. |
+| **Test connection** is greyed out in **Organization Settings** → **Brevo** | No Brevo API key is saved yet, or a save or connection test is currently running. | Paste your Brevo API key into **API key** and click **Save Changes** first. |
+| **Save Changes** is greyed out | No field on the **Brevo** tab has changed since you opened it or last saved. | Enter an API key (in **Organization Settings**) or edit a Square Brevo setting before clicking **Save Changes**. |
+| *Invalid Brevo API key — update it in Organization Settings.* (or red dot **Connection error** with *Validation failed*) | Brevo rejected the API key because it is incorrect or has been revoked. | Copy or create a valid API key in Brevo, paste it into **Organization Settings** → **Brevo**, and click **Save Changes**. |
+| *Brevo isn't reachable right now. Please try again.* (with a reference number) | BeatSquares could not reach Brevo, the request timed out, Brevo returned a server error, or a maintenance or firewall page answered in Brevo's place. A new key or sender change is not saved, and an already-connected key stays **Connected**. | Wait a moment and click **Save Changes** or **Test connection** again. If the message persists, check Brevo's service status or share the reference number with [support@beatsquares.com](mailto:support@beatsquares.com). |
+| *Brevo rate limit reached — wait a few minutes and retry.* | Your Brevo account temporarily reached Brevo's API rate limit; an already-connected API key stays **Connected**. | Wait a few minutes and try again. |
+| **Brevo API key missing** banner or toast *Set the Brevo API key in Organization Settings first.* on Square **Settings** → **Brevo** | Your organization does not have a Brevo API key configured yet, so contact lists cannot load and Square Brevo settings cannot be saved. | Have an Admin save the Brevo API key in Dashboard **Settings** → **Brevo**, then reopen the Square's **Settings** → **Brevo** tab. |
+| *Sender email and sender name are required.* | **Sender email** or **Sender name** is blank. | Enter both a verified sender email and a sender name, then click **Save Changes**. |
+| *Sender '…' is not a verified Brevo sender.* | The email address is not listed among the senders on your Brevo account. | Add and verify the sender address in Brevo (or enter another verified sender address), then click **Save Changes**. |
+| *Sender '…' exists in Brevo but is not verified.* | The address exists in your Brevo account, but sender verification has not been completed yet. | Complete sender verification in Brevo, then click **Save Changes** again. |
+| **Could not load contact lists** (*Check the Brevo API key in Organization Settings, then reload.*) | BeatSquares could not load contact lists from Brevo (either because the stored API key is invalid or because Brevo was unreachable). | Have an Admin click **Test connection** in **Organization Settings** → **Brevo** (replacing the key if Brevo rejects it), wait a moment if Brevo was unreachable, and reload the page. |
+| **Contact list** shows *List #… — no longer in Brevo* | The contact list previously saved on this Square has been deleted in Brevo. | Pick an active Brevo list (or **None (subscribers not tracked)** when **Brevo** sends) and click **Save Changes**. |
+| *BeatSquares sends to the Square's Brevo list. Pick the list first.* | **BeatSquares** is selected under **Who sends this Square's newsletters**, which requires a Brevo contact list. | Choose a list under **Contact list** and click **Save Changes**. |
+| *Set both the usual day and time, or neither.* | Only a weekday or only a time is filled in under **Usual send slot (optional)**. | Set both **Usual send day** and **Usual send time**, or reset the day to **No usual day** and clear the time, then click **Save Changes**. |
+| *A newsletter of this Square is scheduled in Brevo. Cancel its schedule first, then change who sends.* or *Brevo is sending a newsletter of this Square, or has not confirmed its send yet. Change who sends once it has been sent.* | A newsletter Issue in this Square has a scheduled or in-progress send through Brevo. | Cancel the scheduled send (or wait for the active send to finish), then switch **Who sends this Square's newsletters** back to **Brevo**. |
+| *Square was modified by someone else. Reload the square and reapply your changes.* | A colleague saved changes to this Square while your **Settings** dialog was open. | Reload the page, reopen **Settings** → **Brevo**, and reapply your changes so your colleague's update is not overwritten. |
+| No **Brevo** tab appears in Square **Settings** | The Square's output format is not Newsletter. | Open a Newsletter Square; Brevo settings are only available for newsletter Squares. |
