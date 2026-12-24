@@ -97,6 +97,7 @@
                 "group": "WhatsApp",
                 "pages": [
                   "core-features/creating-whatsapp-messages",
+                  "core-features/create-a-whatsapp-poll",
                   "core-features/add-a-picture-to-a-whatsapp-message",
                   "core-features/schedule-a-whatsapp-message",
                   "core-features/cross-post-a-whatsapp-message"

@@ -1,0 +1,175 @@
+---
+title: "Create a WhatsApp poll"
+description: "Create a WhatsApp poll from the Create Message menu, write or edit its question, answer options, and single- or multiple-choice setting, verify it, and send it to your channel."
+rows: [W4]
+---
+
+A WhatsApp poll asks your channel's readers a question and lets them vote on between 2 and 12 answer options directly inside WhatsApp. You can start a poll from the **Create Message** menu in a WhatsApp Square, edit its question, answer options, and **Answer type**, verify the version you want to send, and publish or schedule it just like any other WhatsApp message.
+
+### What happens as you create, edit, and send a poll
+
+- **Creating a poll:** Depending on how your Square's poll Blueprint is set up, choosing **Create Poll** either creates a blank poll immediately (with an empty question and blank answer slots ready for you to fill in) or opens a content picker where you pick an article (or other accepted content) to generate poll options from. Either way, the new poll appears at the top of your Square's list marked **Generating**, switches to **Draft** once ready, and opens in the editor.
+- **Validation before saving or sending:** A poll can be stored unfinished (for example, right after creating a blank poll), but **Save** stays disabled until the question and every answer option contain text and stay within WhatsApp's character limits. Unfinished polls cannot be verified, scheduled, or published.
+- **Verification and delivery:** Clicking **Verify** marks the poll **Verified** in your Square's list and selects the displayed variant as the one that will go out. When you **Publish** or **Schedule** a poll on a WhatsApp channel Square, BeatSquares sends it as a native WhatsApp poll with your chosen **Single choice** or **Multiple choice** setting and no image. On a WhatsApp Square set up as an RSS feed — and when you click **Copy** or view lists — the poll is represented as plain text: the question followed by one bullet point (`•`) per answer option.
+
+<Note>
+  Any **Editor** or **Admin** can create, edit, and verify WhatsApp polls inside a Square with the output format **WhatsApp Messages** (see [Creating Squares](/core-features/creating-squares)). Seeing **Create Poll** (or another custom poll entry) in the **Create Message** menu requires a menu-triggered poll Blueprint on the Square — contact [support@beatsquares.com](mailto:support@beatsquares.com) if your Square does not have one yet. If a Square has owners, only its owners can publish or schedule its polls. On a WhatsApp Sub-Square, new drafts are created from the parent Square's items instead (see [Start a draft in a Sub-Square](/core-features/start-a-draft-in-a-sub-square)).
+</Note>
+
+## Create a poll from the Create Message menu
+
+<Steps>
+  <Step title="Open your WhatsApp Square">
+    On the Dashboard, open the WhatsApp Square where you want to create the poll.
+  </Step>
+  <Step title="Open the Create Message menu and click Create Poll">
+    Click the **down arrow** (**More options**) beside **Create Message** at the top right, then click **Create Poll** (the exact entry name follows the label configured for your Square's poll Blueprint, such as **Create Poll**).
+
+    <Frame>
+      <img src="/images/whatsapp-poll/create-poll-menu.png" alt="The Create Message dropdown menu in a WhatsApp Square showing Create Poll and Write from scratch" width="179" />
+    </Frame>
+  </Step>
+  <Step title="Complete creation depending on your Square's poll Blueprint">
+    What happens next depends on how your poll Blueprint is configured:
+
+    - **Blank poll Blueprint (no source content required):** BeatSquares skips the content picker, creates a new poll titled after the menu entry (for example, **Poll**), and opens it straight in the editor with an empty **Question**, empty answer slots (**Option 1**, **Option 2**, **Option 3**), and **Answer type** set to **Multiple choice**. Because the fields are blank, **Verify**, **Schedule**, and **Publish** stay greyed out with *Fill in the question and all options first* until you fill them in and save.
+
+      <Frame>
+        <img src="/images/whatsapp-poll/blank-poll-unfinished.png" alt="A newly created blank WhatsApp poll in view mode showing Fill in the question and all options first beside a disabled Verify button, empty Question (0 / 255), Option 1 through Option 3 (0 / 100), and Multiple choice under Answer type" width="610" />
+      </Frame>
+
+    - **Content-based poll Blueprint:** BeatSquares opens a **Create Poll** content picker filtered to the content types the Blueprint accepts (for example, **Articles**). Select an item and confirm to create the poll titled *Poll- \<article title\>*. It appears at the top of your Square's list marked **Generating** and switches to **Draft** once BeatSquares finishes writing the poll.
+  </Step>
+</Steps>
+
+## Write or edit the question, options, and answer type
+
+<Steps>
+  <Step title="Click Edit">
+    In the toolbar above the green poll card, click **Edit** (the pencil icon). The toolbar switches to edit mode, showing **Exit** (the **X** icon) and **Save** (the disk icon). While edit mode is open, **Copy**, **Schedule**, and **Publish** stay greyed out, and if the poll has multiple variants, the variant chips lock (*finish editing to switch variant*) so edits cannot be saved onto the wrong variant.
+  </Step>
+  <Step title="Write the question and answer options">
+    - **Question:** Type your poll question in the **Question** field (*What do your readers think?*). WhatsApp allows up to **255 characters**; the counter below the field updates as you type.
+    - **Answer options:** Fill in **Option 1**, **Option 2**, and any additional options. Each option can be up to **100 characters**, and every option must contain text (spaces alone count as blank).
+    - **Add or remove options:** WhatsApp polls require between **2 and 12 options**. Click **+ Add option** below the last option to append a new blank option (the button disables once you reach 12 options). Click the **X** button to the right of an option's label to remove it; once only 2 options remain, the remove buttons disappear.
+    - **Insert emojis:** Click the smiley button (**Insert emoji**) beneath the question or any answer option to open the searchable emoji picker (**Search emoji**). Each emoji counts as **1 character** toward the 255- or 100-character limit. Press `Escape` while the emoji picker is open to close only the picker without losing your edits.
+  </Step>
+  <Step title="Choose Single choice or Multiple choice">
+    Under **Answer type** at the bottom of the green poll card, choose how readers can vote in WhatsApp:
+
+    - **Single choice:** *Readers can select one answer*
+    - **Multiple choice:** *Readers can select multiple answers* (selected by default on every new or AI-generated poll)
+
+    <Frame>
+      <img src="/images/whatsapp-poll/poll-edit-mode.png" alt="A WhatsApp poll open in edit mode showing locked variant chips, disabled Copy, Exit, and enabled Save buttons, Question (43 / 255), Option 1 through Option 3 with remove X and emoji picker buttons, Add option, and Single choice selected under Answer type" width="610" />
+    </Frame>
+  </Step>
+  <Step title="Click Save (or Exit to discard)">
+    **Save** stays disabled until you change something in the poll (including changing only **Answer type**) and every field is valid: a non-empty question of 255 characters or fewer, and 2 to 12 non-empty options of 100 characters or fewer.
+
+    - **Click Save (the disk icon):** Stores the poll, updates its plain-text preview, selects the edited variant as the one that will be sent, and returns to view mode. Saving a change on a **Verified** poll automatically returns it to **Draft** so it can be reviewed again.
+    - **Click Exit (the X icon):** Discards unsaved changes and returns to view mode while keeping the poll open.
+  </Step>
+</Steps>
+
+## Review generated variants and copy plain text
+
+When a poll has multiple generated variants (for example, **Variant 1**, **Variant 2**, **Variant 3**), BeatSquares shows the variant chips at the top left of the poll card alongside the source article on the right.
+
+<Steps>
+  <Step title="Compare variants in view mode">
+    Click the variant chips (**Variant 1**, **Variant 2**, **Variant 3**) to preview each generated poll side by side with the source article. A **green dot** marks the variant that will be sent (*will be sent*). Switching chips only previews another variant — it does not change which variant will be sent until you **Save** or **Verify** that variant.
+
+    <Frame>
+      <img src="/images/whatsapp-poll/poll-variants-review.png" alt="A drafted three-variant WhatsApp poll open in the two-pane editor showing Variant 1 with the green dot, Copy, Edit, and Verify toolbar buttons, the green poll card with Question, Option 1 through Option 4, and Multiple choice on the left, and the source article on the right" width="1392" />
+    </Frame>
+  </Step>
+  <Step title="Copy the plain-text preview if needed">
+    In view mode, click **Copy** (the copy icon in the toolbar; it briefly changes to **Copied!**) to copy the displayed variant as plain text — the question followed by one bullet point (`•`) per answer option.
+  </Step>
+</Steps>
+
+## Verify a poll
+
+Verifying records who reviewed and signed off on the poll before it goes out.
+
+<Steps>
+  <Step title="Make sure edit mode is closed and your poll is complete">
+    Finish editing and click **Save** (or **Exit**) first. Make sure the variant shown on screen has a filled-in question and non-empty answer options.
+  </Step>
+  <Step title="Click Verify">
+    Click **Verify** (the check mark icon) in the toolbar.
+
+    - BeatSquares selects and verifies the poll currently shown on the card (moving the green dot to that variant if it was not already selected).
+    - The badge in your Square's list changes from **Draft** to **Verified**.
+    - The check mark button changes to the filled **Unverify** button, and any variant chips lock (*cannot switch variant when verified*) so the approved poll cannot be swapped accidentally.
+
+    <Frame>
+      <img src="/images/whatsapp-poll/poll-verified.png" alt="A verified WhatsApp poll showing locked Variant 1, 2, and 3 chips with the green dot on Variant 2, Copy and Edit buttons, the filled Unverify check mark button, and the verified poll card set to Single choice" width="610" />
+    </Frame>
+  </Step>
+  <Step title="Unverify if you want to switch variants later">
+    Click **Unverify** (the filled check mark button) to take verification back. The poll returns to **Draft** and the variant chips unlock. You can also click **Edit** directly on a verified poll; saving a change automatically sets it back to **Draft**.
+  </Step>
+</Steps>
+
+### When a colleague saves a newer poll while your page is open
+
+BeatSquares verifies only the exact poll you saw on screen — including its **Question**, its **Options**, and its **Answer type** (**Single choice** or **Multiple choice**):
+
+- If a colleague saved a newer question, edited options, or changed **Answer type** on the same variant after you opened the page, clicking **Verify** is refused with an orange warning: *A newer text was saved after you opened this page, so yours was not verified or saved. Check the new text, then verify it.*
+- BeatSquares keeps your colleague's newer poll unverified and automatically reloads it onto the card so you can inspect the updated question, options, and **Answer type**. Once you agree with the updated poll, click **Verify** again.
+- Unlike a WhatsApp text message after a failed save, a refused poll verification does **not** offer a **Copy your text** button, because a poll card always displays the stored poll rather than an unsaved copy.
+- Edits a colleague saved on a *different* variant do not stop you from verifying the variant you are viewing, and clicking **Unverify** always takes verification back without checking for newer edits.
+
+<Frame>
+  <img src="/images/whatsapp-poll/verify-refused-outdated.png" alt="Orange warning notification reading A newer text was saved after you opened this page, so yours was not verified or saved. Check the new text, then verify it. without a Copy your text button" width="356" />
+</Frame>
+
+## Publish or schedule your poll
+
+Once your poll is complete (and edit mode is closed), click **Publish** in the bottom bar to send it right away, or click **Schedule** to choose a date and time at least 5 minutes in the future. Both **Publish** and **Schedule** verify the displayed poll automatically before sending.
+
+- While a poll is scheduled, it is locked against edits until you click **Cancel schedule** in the bottom bar.
+- Once sent to a WhatsApp channel, the poll briefly shows **Sending** in your Square's list, then changes to **Published** with its send time. Opening a **Published** poll shows a read-only view of the sent question, answer options, and **Answer type**.
+
+<Frame>
+  <img src="/images/whatsapp-poll/poll-published.png" alt="A read-only published WhatsApp poll card displaying the poll title, the green poll card with the sent Question, Option 1 through Option 4, and Single choice under Answer type, with no edit or verify buttons" width="672" />
+</Frame>
+
+For full details on scheduling, cancelling a schedule, delivery retries, and cross-posting, see [Publish or schedule a WhatsApp message](/core-features/schedule-a-whatsapp-message) and [Cross-post a WhatsApp message](/core-features/cross-post-a-whatsapp-message).
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Create Poll** does not appear in the **Create Message** dropdown | The Square does not have a menu-triggered poll Blueprint configured. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to add a poll Blueprint to your WhatsApp Square. |
+| Error toast: *Failed to create "Poll"* (or another entry's label) | Creating the poll from the menu Blueprint failed (for example, a brief connection error or missing configuration). No poll was opened. | Try clicking **Create Poll** again. If the error repeats, contact [support@beatsquares.com](mailto:support@beatsquares.com). |
+| **Verify**, **Schedule**, and **Publish** are greyed out with *Fill in the question and all options first* | The question or at least one answer option is empty (or contains only spaces). | Click **Edit**, fill in **Question** and every answer option (or remove unused extra options with **X**), and click **Save**. |
+| **Save** stays greyed out in edit mode with tooltip *Cannot save: • Question and all options must be filled in* | Either **Question** is empty or over 255 characters, or at least one **Option** is empty, whitespace-only, or over 100 characters (fields over their limit show a red border and red character count). | Fill in every blank field (or remove extra blank options) and shorten any field whose counter is over `255` or `100`, then click **Save**. |
+| **Save** stays greyed out with no error tooltip | Nothing in the poll has changed yet since you opened edit mode, or the poll is generating or locked by a schedule. | Make a change to the question, options, or **Answer type**, or click **Exit** to return to view mode. |
+| **+ Add option** is greyed out | The poll already has 12 answer options, which is WhatsApp's maximum. | Remove an existing option with **X** before adding another, or keep 12 options. |
+| No **X** button appears next to **Option 1** and **Option 2** | WhatsApp polls require at least 2 answer options, so options cannot be removed once only 2 remain. | Edit the text of **Option 1** or **Option 2**, or click **+ Add option** to add a third option. |
+| Variant chips are greyed out with *finish editing to switch variant* | Edit mode is open on the current poll variant, so switching variants is locked until you finish editing. | Click **Save** to keep your edits or **Exit** to discard them, then switch variants. |
+| Variant chips are greyed out with *cannot switch variant when verified* | Verified polls lock their selected variant until verification is removed. | Click **Unverify** (the filled check mark button), then switch to another variant. |
+| **Schedule** and **Publish** are greyed out with *Finish editing the message first* | Edit mode is still open. | Click **Save** (the disk icon) to store your poll, or **Exit** (the **X** icon) to discard unsaved edits. |
+| Warning: *A newer text was saved after you opened this page, so yours was not verified or saved. Check the new text, then verify it.* (or *This segment changed while you were verifying it. Reload the page and try again.*) | A colleague saved a newer question, option, or **Answer type** on the same variant after you opened the page (or while your verification was in flight). BeatSquares reloaded their poll onto the card unverified. | Review the updated question, options, and **Answer type** on the card, then click **Verify** once you agree with it. |
+| **Edit**, **Unverify**, and variant chips are greyed out with *This message is scheduled for dd.MM.yyyy HH:mm. Cancel the schedule to change it.* or *This message is being sent. Wait until sending finishes.* | Scheduled polls are locked until their schedule is cancelled, and polls currently sending or already **Published** cannot be edited. | For a scheduled poll, click **Cancel schedule** in the bottom bar to unlock it. For a sending poll, wait for delivery to finish. |
+| **Schedule** and **Publish** are greyed out with *Only the owners of this Square can publish its media items* | This Square has owners and your account is not one of them. | Ask an Admin or an owner of the Square to add you as an owner, or ask an owner to publish or schedule the poll. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Publish or schedule a WhatsApp message" icon="clock" href="/core-features/schedule-a-whatsapp-message">
+    Send your verified poll right away, schedule it for later, cancel a schedule, or handle delivery retries.
+  </Card>
+  <Card title="Cross-post a WhatsApp message" icon="share-nodes" href="/core-features/cross-post-a-whatsapp-message">
+    Schedule the same WhatsApp message or poll across other WhatsApp Squares in your organization.
+  </Card>
+  <Card title="Creating WhatsApp Messages" icon="message" href="/core-features/creating-whatsapp-messages">
+    Create WhatsApp text messages from articles, compare variants with the fact viewer, or write from scratch.
+  </Card>
+  <Card title="Add a picture to a WhatsApp message" icon="image" href="/core-features/add-a-picture-to-a-whatsapp-message">
+    Attach, replace, or remove a picture on regular WhatsApp text messages.
+  </Card>
+</CardGroup>
