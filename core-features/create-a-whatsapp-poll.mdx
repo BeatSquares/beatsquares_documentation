@@ -78,7 +78,7 @@ When a poll has multiple generated variants (for example, **Variant 1**, **Varia
 
 <Steps>
   <Step title="Compare variants in view mode">
-    Click the variant chips (**Variant 1**, **Variant 2**, **Variant 3**) to preview each generated poll side by side with the source article. A **green dot** marks the variant that will be sent (*will be sent*). Switching chips only previews another variant — it does not change which variant will be sent until you **Save** or **Verify** that variant.
+    Click the variant chips (**Variant 1**, **Variant 2**, **Variant 3**) to preview each generated poll side by side with the source article. A **green dot** marks the variant that will be sent (*will be sent*). Switching chips only previews another variant — it does not change which variant will be sent until you **Save**, **Verify**, **Publish**, or **Schedule** that variant.
 
     <Frame>
       <img src="/images/whatsapp-poll/poll-variants-review.png" alt="A drafted three-variant WhatsApp poll open in the two-pane editor showing Variant 1 with the green dot, Copy, Edit, and Verify toolbar buttons, the green poll card with Question, Option 1 through Option 4, and Multiple choice on the left, and the source article on the right" width="1392" />
@@ -103,6 +103,7 @@ Verifying records who reviewed and signed off on the poll before it goes out.
     - BeatSquares selects and verifies the poll currently shown on the card (moving the green dot to that variant if it was not already selected).
     - The badge in your Square's list changes from **Draft** to **Verified**.
     - The check mark button changes to the filled **Unverify** button, and any variant chips lock (*cannot switch variant when verified*) so the approved poll cannot be swapped accidentally.
+    - If a colleague saved a newer poll on the same variant after you opened the page, BeatSquares refuses to verify and reloads their poll so you can check it first (see [When a colleague saves a newer poll while your page is open](#when-a-colleague-saves-a-newer-poll-while-your-page-is-open)).
 
     <Frame>
       <img src="/images/whatsapp-poll/poll-verified.png" alt="A verified WhatsApp poll showing locked Variant 1, 2, and 3 chips with the green dot on Variant 2, Copy and Edit buttons, the filled Unverify check mark button, and the verified poll card set to Single choice" width="610" />
@@ -113,22 +114,9 @@ Verifying records who reviewed and signed off on the poll before it goes out.
   </Step>
 </Steps>
 
-### When a colleague saves a newer poll while your page is open
-
-BeatSquares verifies only the exact poll you saw on screen — including its **Question**, its **Options**, and its **Answer type** (**Single choice** or **Multiple choice**):
-
-- If a colleague saved a newer question, edited options, or changed **Answer type** on the same variant after you opened the page, clicking **Verify** is refused with an orange warning: *A newer text was saved after you opened this page, so yours was not verified or saved. Check the new text, then verify it.*
-- BeatSquares keeps your colleague's newer poll unverified and automatically reloads it onto the card so you can inspect the updated question, options, and **Answer type**. Once you agree with the updated poll, click **Verify** again.
-- Unlike a WhatsApp text message after a failed save, a refused poll verification does **not** offer a **Copy your text** button, because a poll card always displays the stored poll rather than an unsaved copy.
-- Edits a colleague saved on a *different* variant do not stop you from verifying the variant you are viewing, and clicking **Unverify** always takes verification back without checking for newer edits.
-
-<Frame>
-  <img src="/images/whatsapp-poll/verify-refused-outdated.png" alt="Orange warning notification reading A newer text was saved after you opened this page, so yours was not verified or saved. Check the new text, then verify it. without a Copy your text button" width="356" />
-</Frame>
-
 ## Publish or schedule your poll
 
-Once your poll is complete (and edit mode is closed), click **Publish** in the bottom bar to send it right away, or click **Schedule** to choose a date and time at least 5 minutes in the future. Both **Publish** and **Schedule** verify the displayed poll automatically before sending.
+Once your poll is complete (and edit mode is closed), click **Publish** in the bottom bar to send it right away, or click **Schedule** to choose a date and time at least 5 minutes in the future. Both **Publish** and **Schedule** verify the displayed poll automatically before sending, and both check that no colleague saved a newer poll on the same variant since you opened the page (see [When a colleague saves a newer poll while your page is open](#when-a-colleague-saves-a-newer-poll-while-your-page-is-open)).
 
 - While a poll is scheduled, it is locked against edits until you click **Cancel schedule** in the bottom bar.
 - Once sent to a WhatsApp channel, the poll briefly shows **Sending** in your Square's list, then changes to **Published** with its send time. Opening a **Published** poll shows a read-only view of the sent question, answer options, and **Answer type**.
@@ -138,6 +126,20 @@ Once your poll is complete (and edit mode is closed), click **Publish** in the b
 </Frame>
 
 For full details on scheduling, cancelling a schedule, delivery retries, and cross-posting, see [Publish or schedule a WhatsApp message](/core-features/schedule-a-whatsapp-message) and [Cross-post a WhatsApp message](/core-features/cross-post-a-whatsapp-message).
+
+## When a colleague saves a newer poll while your page is open
+
+BeatSquares verifies, publishes, and schedules only the exact poll you saw on screen — including its **Question**, its **Options**, and its **Answer type** (**Single choice** or **Multiple choice**):
+
+- If a colleague saved a newer question, edited options, or changed **Answer type** on the same variant after you opened the page, clicking **Verify**, **Publish**, **Schedule Message**, or **Update Schedule** is refused with an orange warning: *A newer text was saved after you opened this page, so yours was not saved, verified or sent. Check the new text, then try again.* Nothing is saved, verified, scheduled, or sent (and any earlier schedule stays as it was).
+- BeatSquares keeps your colleague's newer poll as stored and automatically reloads it onto the card so you can inspect the updated question, options, and **Answer type**. Once you agree with the updated poll, click **Verify**, **Publish**, or **Schedule** again.
+- Even if a colleague saves a newer poll while your request is being processed — or saves and verifies another poll in the brief moment between **Publish** saving and handing the poll to WhatsApp (or the RSS feed) — BeatSquares refuses the action and reloads the newer poll so nothing goes out unseen.
+- Unlike a WhatsApp text message after a failed save, a refused poll verification, publish, or schedule does **not** offer a **Copy your text** button, because a poll card always displays the stored poll rather than an unsaved copy.
+- Edits a colleague saved on a *different* variant do not stop you from verifying, publishing, or scheduling the variant you are viewing, and clicking **Unverify** always takes verification back without checking for newer edits (keeping any newer poll a colleague saved).
+
+<Frame>
+  <img src="/images/whatsapp-poll/verify-refused-outdated.png" alt="Orange warning notification reading A newer text was saved after you opened this page, so yours was not saved, verified or sent. Check the new text, then try again. without a Copy your text button" width="356" />
+</Frame>
 
 ## If it did not work
 
@@ -153,7 +155,7 @@ For full details on scheduling, cancelling a schedule, delivery retries, and cro
 | Variant chips are greyed out with *finish editing to switch variant* | Edit mode is open on the current poll variant, so switching variants is locked until you finish editing. | Click **Save** to keep your edits or **Exit** to discard them, then switch variants. |
 | Variant chips are greyed out with *cannot switch variant when verified* | Verified polls lock their selected variant until verification is removed. | Click **Unverify** (the filled check mark button), then switch to another variant. |
 | **Schedule** and **Publish** are greyed out with *Finish editing the message first* | Edit mode is still open. | Click **Save** (the disk icon) to store your poll, or **Exit** (the **X** icon) to discard unsaved edits. |
-| Warning: *A newer text was saved after you opened this page, so yours was not verified or saved. Check the new text, then verify it.* (or *This segment changed while you were verifying it. Reload the page and try again.*) | A colleague saved a newer question, option, or **Answer type** on the same variant after you opened the page (or while your verification was in flight). BeatSquares reloaded their poll onto the card unverified. | Review the updated question, options, and **Answer type** on the card, then click **Verify** once you agree with it. |
+| Warning when verifying, publishing, or scheduling: *A newer text was saved after you opened this page, so yours was not saved, verified or sent. Check the new text, then try again.* (or *This segment changed while you were verifying it. Reload the page and try again.* / *This segment changed while you were saving it. Reload the page and try again.*) | A colleague saved a newer question, option, or **Answer type** on the same variant after you opened the page, while your request was in flight, or right before **Publish** sent the poll. Nothing was saved, verified, scheduled, or sent, and BeatSquares reloaded their poll onto the card. | Review the updated question, options, and **Answer type** on the card, then click **Verify**, **Publish**, or **Schedule** again once you agree with it. |
 | **Edit**, **Unverify**, and variant chips are greyed out with *This message is scheduled for dd.MM.yyyy HH:mm. Cancel the schedule to change it.* or *This message is being sent. Wait until sending finishes.* | Scheduled polls are locked until their schedule is cancelled, and polls currently sending or already **Published** cannot be edited. | For a scheduled poll, click **Cancel schedule** in the bottom bar to unlock it. For a sending poll, wait for delivery to finish. |
 | **Schedule** and **Publish** are greyed out with *Only the owners of this Square can publish its media items* | This Square has owners and your account is not one of them. | Ask an Admin or an owner of the Square to add you as an owner, or ask an owner to publish or schedule the poll. |
 
