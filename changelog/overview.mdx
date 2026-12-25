@@ -10,6 +10,46 @@ rss: true
 
 ## Recent Updates
 
+<Update label="December 25, 2026" description="Released December 25, 2026">
+{/* release:191109599f06 */}
+
+**New Features**
+
+- **A summary line for every article**: Every new article gets a one-line summary and tags, whatever its source, and automatic curation reads that line together with the start of the article's own text.
+- **Warning before a source change widens a Square**: Changing a source's facets or deleting a source shows which Squares would get more content, so you can confirm or go back.
+- **Pictures you add are used**: Pictures you add to an article by hand are used even when the source's picture switch is off.
+
+**Improvements**
+
+- **Fewer article filters**: The article picker no longer narrows by topics or user needs, and article sources no longer have an Analysis switch.
+- **Facets only where they work**: The Sources form no longer offers facets for website crawlers, the browser plugin and email inboxes, whose articles carry no answer to them.
+- **A Square without a source stays quiet**: A Square with no source ticked no longer fills itself from new editions, and its Sources tab says what an empty selection means.
+- **Sources tab buttons do one thing**: Delete, Confirm and Cancel in the Sources tab no longer also save the open form.
+- **Personalisation in newsletter buttons**: A button's address accepts the personalisation codes of the supported email services.
+- **Sent items stay as sent**: An item that went out refuses a new order, subject line, preview text or first comment until Back to editing, and a sent newsletter's subject panel says why.
+- **Verify all names what it skipped**: Verify all on a newsletter leaves out the segments that changed after your page showed them, and names them.
+
+**Bug Fixes & Stability**
+
+- **Emptied texts stay empty**: A text you empty on the newsletter canvas stays empty in the sent email, and an emptied table-of-contents row shows its article's headline instead of a blank row.
+- **Pasted links are kept**: Pasting several lines into the newsletter canvas keeps their links.
+- **No late changes on the canvas**: The newsletter canvas no longer splits or removes a text after it said that nothing happened.
+- **No overwritten table of contents**: When two Editors save the same table of contents at the same moment, the later save is refused with a message.
+- **No empty leftovers in the email**: A deleted linked picture no longer leaves an empty button, and a list without entries no longer leaves a gap.
+- **Undo works in Safari during a save**: Pressing Undo while a post text saves no longer ends undo for everything typed before.
+- **Threads post what you see**: On X and Bluesky threads, Post and Schedule are refused when a colleague saved a newer text, and the page shows the thread as stored.
+- **No double thread posts**: A thread post whose confirmation was lost cannot be deleted for about a day or scheduled beyond that, so it does not go out twice.
+- **Renaming keeps a colleague's work**: Renaming an item no longer undoes a text or a Verify saved at the same moment.
+- **Deleted items stay deleted**: A deleted item can no longer be changed, verified, generated, published or sent automatically.
+- **Segment changes keep a colleague's work**: Moving, adding, deleting or restoring a segment no longer undoes what a colleague or a generation saved meanwhile, and no longer makes a LinkedIn or Instagram post go out twice.
+- **No silent loss in a deleted segment**: Saving into a segment a colleague deleted is refused with a message that offers your text for copying.
+- **Unsent WhatsApp messages can be deleted**: A WhatsApp message whose send certainly posted nothing can now be deleted.
+- **WhatsApp sends the picture you see**: Verify, Publish, Schedule and Save on WhatsApp are refused when a colleague saved a newer picture, so an older picture is no longer sent.
+- **WhatsApp Save keeps a colleague's text**: A Save on WhatsApp is refused when a newer text was saved, shows that text and offers "Copy your text".
+- **Unverify keeps the current text**: Unverify in the podcast editor and the older newsletter editor no longer puts an older text back.
+
+</Update>
+
 <Update label="December 24, 2026" description="Released December 24, 2026">
 {/* release:a6c282ff3c49 */}
 
