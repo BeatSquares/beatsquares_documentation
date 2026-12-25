@@ -83,6 +83,7 @@
                   "core-features/pick-content-for-a-segment",
                   "core-features/add-a-poll-by-hand",
                   "core-features/regenerate-a-segment-or-change-its-article",
+                  "core-features/check-facts-against-source-article",
                   "core-features/choose-crop-and-credit-a-picture",
                   "core-features/reorder-delete-and-restore-a-segment",
                   "core-features/delete-a-media-item"
