@@ -1,23 +1,26 @@
 ---
 title: "Choose, crop, and credit a picture"
-description: "Choose or replace pictures from source articles, web links, or AI-generated images, crop and reframe pictures on newsletter and slide canvases, and manage picture credits across formats."
+description: "Choose or replace pictures from source articles, Pexels stock photos, uploads, web links, your organization library and folders, or AI-generated images, crop pictures on canvases, and manage automatic picture credits across formats."
 rows: [G6]
 ---
 
-You can choose, replace, crop, and credit pictures directly inside the editor for newsletters, LinkedIn slides, Instagram tiles, WhatsApp messages, and X or Bluesky posts. Every picture change, crop, and credit belongs to the single Media Item you are editing — it never modifies your Square's shared template or any other item built from the same template.
+You can choose, upload, organize, crop, generate, and credit pictures directly inside the editor for newsletters, LinkedIn slides, Instagram tiles, WhatsApp messages, and X or Bluesky posts. Every picture change, crop, and credit belongs to the single Media Item you are editing — it never modifies your Square's shared template or any other item built from the same template.
 
 ### What happens when you change or crop a picture
 
-- **Replacing a picture** updates only that slot in the current Media Item (and across variants of a newsletter segment that share the same template). Any previous crop or automatic platform credit on that image is cleared automatically so a new picture never inherits the old one's framing or attribution.
+- **Replacing a picture** updates only that slot in the current Media Item. Any previous crop or automatic platform credit on that image is cleared automatically so a new picture never inherits the old one's framing or attribution. (If a template slot pulls its picture from the segment's source content, regenerating the segment later resets that slot from the content.)
 - **Cropping a picture** stores a zoom level and focal point for that frame without altering the original image file. Newsletter emails render the crop through CDN crop parameters on the image URL, while canvases, LinkedIn carousel PDFs, and Instagram tiles render it directly in layout. Clicking **Reset** restores the template's default framing.
-- **AI-generated pictures** carry the automatic credit `Bild mit KI unterstützt`. BeatSquares displays this credit automatically wherever your format shows picture credits, keeps the image provider's original bytes on WhatsApp, re-encodes the image for newsletter emails, and renders it into LinkedIn slides and Instagram tiles.
-- **Source image rights:** Whether a source article's photos can be inserted depends on that source's **Use this source's images** setting (switched off by default for new sources). An Admin manages this setting under **Settings** → **Sources**; changes apply to new generations only.
+- **Automatic picture credits** are added whenever you pick a photo from **Pexels** (`Foto: <photographer> / Pexels`, or `Foto: Pexels` when no photographer is named) or an **AI Generate** image (`Bild mit KI unterstützt`). Uploads, pasted web links, and a source article's own photos do not add an automatic platform credit.
+- **AI-generated pictures and AI markers:** Every AI picture keeps the machine-readable AI marker written by the image provider (WhatsApp keeps the provider's original bytes, newsletter emails re-encode the image, and slides and tiles render it into the output). Adding an AI picture on its own does not mark a hand-written item as AI-written.
+- **Source image rights:** Whether a source article's photos can be inserted depends on that Data Source's **Use this source's images** setting (switched off by default for new sources). An Admin manages this setting under **Settings** → **Sources**; changes apply to new generations only.
 
 <Note>
-  Any **Editor** or **Admin** who can edit a Square's items can choose, replace, crop, and credit pictures, as long as the item is not locked by sending, scheduling, or live publication.
+  Any **Editor** or **Admin** who can edit a Square's items can choose, replace, upload, crop, generate, and credit pictures, as long as the item is not locked by sending, scheduling, or live publication.
 </Note>
 
-## Choose or replace a picture on a newsletter canvas
+## Open the picture picker in your format
+
+### Newsletter canvas
 
 On canvas-enabled newsletters, you can replace an existing template image, delete it, or insert a new image block between sections.
 
@@ -31,40 +34,26 @@ On canvas-enabled newsletters, you can replace an existing template image, delet
       <img src="/images/pictures/newsletter-image-bar.png" alt="A newsletter canvas segment in edit mode with the photo selected, showing the floating toolbar with Replace image, Crop image, and Delete image buttons and the linked caption and credit below the photo" width="598" />
     </Frame>
   </Step>
-  <Step title="Click Replace image and pick a source tab">
-    Click **Replace image** to open the **Image library** dialog (*Choose the image for this segment*).
-
-    - **Segment:** Shown when the segment's source content carries photos, and selected automatically whenever at least one photo is available to use. Click any photo tile to insert it immediately.
-    - **AI Generate:** Shown when opened from a segment. Displays the segment's AI-generated images marked `Bild mit KI unterstützt` (see [Use an AI picture](#use-an-ai-picture)).
-    - **URL:** Paste an `http://` or `https://` web link in **Image URL** (*Add an image by link*). Wait a moment for the live preview to confirm the image loads, then click **Add image**.
-
-    <Frame>
-      <img src="/images/pictures/image-library-segment.png" alt="The Image library dialog open on the Segment tab showing two selectable photos from the source article with captions and plus badges" width="960" />
-    </Frame>
-
-    If a source's **Use this source's images** setting is turned off, its photos still appear on the **Segment** tab — greyed out and disabled with *Image rights not cleared for this source* — so you can see why they are unavailable and choose another source instead. When all source photos are withheld, the dialog opens on **AI Generate** automatically.
-
-    <Frame>
-      <img src="/images/pictures/image-library-withheld.png" alt="The Segment tab in the Image library dialog displaying a greyed-out disabled photo with the label Image rights not cleared for this source" width="960" />
-    </Frame>
+  <Step title="Click Replace image and pick a picture">
+    Click **Replace image** to open the **Image library** dialog (*Choose the image for this segment*), then pick a picture from any of its six tabs (see [Choose a picture in the Image library](#choose-a-picture-in-the-image-library) and [Generate or edit an AI picture](#generate-or-edit-an-ai-picture)).
   </Step>
-  <Step title="Check linked captions and credits, then save">
+  <Step title="Check captions and credits, then save">
     When your template links caption and credit blocks to the image:
 
     - Picking a photo from **Segment** fills both the caption and the credit from the source article automatically.
-    - Picking an image from **AI Generate** fills the credit with `Bild mit KI unterstützt` (without adding an extra `© ` prefix, even on templates that put `© ` before editorial credits) and clears the caption so an old caption is not left behind.
-    - Picking a link from **URL** clears both fields into editable `Caption` and `Credit` placeholders so you can click either line on the canvas and type your own text.
+    - Picking a photo from **Pexels** or **AI Generate** fills the automatic credit (`Foto: <photographer> / Pexels` or `Bild mit KI unterstützt`, without an extra `© ` prefix) and clears the caption so an old caption is not left behind.
+    - Picking a picture from **Upload**, **URL**, or **Library** clears both fields into editable `Caption` and `Credit` placeholders so you can click either line on the canvas and type your own text.
 
     Click **Save segment** at the top right of the segment to keep your changes, or **Discard changes** to revert.
   </Step>
 </Steps>
 
-### Insert or delete an image on a newsletter canvas
+#### Insert or delete an image on a newsletter canvas
 
-- **Insert a new image block:** In edit mode, hover between two blocks until **Add a block here** (`+`) appears, click it, and choose **Image**. Click **Choose image** to pick a picture in the **Image library**, optionally type or edit **Credit** (*Optional*; pre-filled when the picked picture carries a credit), and click **Insert**.
+- **Insert a new image block:** In edit mode, hover between two blocks until **Add a block here** (`+`) appears, click it, and choose **Image**. Click **Choose image** to pick a picture in the **Image library**, review or edit **Credit** (optional for regular photos, required for Pexels photos, and locked to `Bild mit KI unterstützt` for AI images), and click **Insert**.
 - **Delete an image:** Click the image on the canvas, click **Delete image** (the trash icon), and confirm **Delete**. On templates with linked captions or credits, BeatSquares confirms what goes with the picture — for example, *Remove this image and its caption and credit? Discard undoes it until you save.* — and removes the linked lines together with the image so no stray credit is left behind.
 
-## Choose or replace a picture on LinkedIn slides and Instagram tiles
+### LinkedIn slides and Instagram tiles
 
 In the guided editor for LinkedIn and Instagram, selecting an image opens the compact **Image** toolbar with **Change image**, **Crop image**, and (when supported by your slide template) **Text legibility**.
 
@@ -83,7 +72,8 @@ In the guided editor for LinkedIn and Instagram, selecting an image opens the co
 
     - Click any source article thumbnail to apply it immediately (photos from sources whose rights are not cleared appear greyed out as *Image rights not cleared for this source*).
     - Click **Generate with AI** to open the **Image library** directly on the **AI Generate** tab.
-    - Click **More options** to open the full **Image library** dialog (for example, to paste an image link on the **URL** tab).
+    - Click **Search Pexels** to open the **Image library** directly on the **Pexels** tab.
+    - Click **More options** to open the full **Image library** dialog (for example, to upload a file, paste a link, or browse your **Library** folders).
   </Step>
   <Step title="Adjust text legibility behind overlaid text (optional)">
     When your template allows an image overlay, click **Text legibility** on the **Image** toolbar and drag the **Darken photo behind the text** slider between `0 %` and `60 %` (in `5 %` steps) so white or light headlines remain easy to read over bright photos. Setting it to `0 %` removes the darkening veil.
@@ -93,29 +83,140 @@ In the guided editor for LinkedIn and Instagram, selecting an image opens the co
   </Step>
 </Steps>
 
-## Choose or remove a picture on WhatsApp, X, and Bluesky
-
 ### WhatsApp messages
 
 <Steps>
   <Step title="Open the message for editing and click Manage image">
     Open your drafted WhatsApp message and click **Edit**. Click the **Image** button (**Manage image**) in the toolbar above the message bubble to open the **Message image** dialog (*Choose the image sent with this message*).
   </Step>
-  <Step title="Choose a replacement picture or remove the current one">
-    - Click a tile on the **AI Generate** tab, or open the **URL** tab, paste an image address in **Image URL**, and click **Add image**. The dialog closes and the preview updates immediately.
+  <Step title="Choose a picture or remove the current one">
+    - Pick a picture from any tab: **Segment** (when the message's source article carries photos), **AI Generate**, **Pexels**, **Upload**, **URL**, or **Library**. The dialog closes and the preview updates immediately.
     - To send the message as text only, click **Remove image** at the bottom left of the **Message image** dialog.
   </Step>
   <Step title="Check the character count and click Save">
-    If the chosen picture carries an automatic credit (such as `Bild mit KI unterstützt`), BeatSquares shows it beneath your text inside the bubble and includes it in the character count against WhatsApp's 4,096-character limit. Click **Save** when finished.
+    If the chosen picture carries an automatic credit (`Bild mit KI unterstützt` or `Foto: … / Pexels`), BeatSquares shows it beneath your text inside the bubble and includes it in the character count against WhatsApp's 4,096-character limit. Click **Save** when finished. For WhatsApp delivery formatting details, see [Add a picture to a WhatsApp message](/core-features/add-a-picture-to-a-whatsapp-message).
   </Step>
 </Steps>
 
 ### X and Bluesky posts
 
-On X and Bluesky threads, click **Add image** beneath the open post card to open **Images · post N/M**. Unlike single-slot pickers, the dialog stays open between picks, numbers each selected image in order, and closes when you click **Done**. Click a numbered tile again to take it off the post.
+On X and Bluesky threads, click **Add image** beneath the open post card to open **Images · post N/M**. The dialog offers **Segment**, **Pexels**, **Upload**, **URL**, and **Library** (AI image generation is not offered on X or Bluesky posts). Unlike single-slot pickers, the dialog stays open between picks, numbers each selected image in order, displays `N of 4 used` in the footer, and closes when you click **Done**. Click a numbered tile again to take it off the post.
+
+<Frame>
+  <img src="/images/pictures/x-post-images.png" alt="The Images · post 1/2 dialog on an X post showing the five tabs, two source article photos with the first photo selected and numbered 1, 1 of 4 used in the footer, and the Done button" width="960" />
+</Frame>
 
 - **X:** Up to **4 images** (`JPEG`, `PNG`, or `WEBP`) or **1 GIF** (up to 1280 × 1080 px and 5 MB) per post, never both on the same post. See [Create and post an X post or thread](/core-features/create-and-post-on-x).
 - **Bluesky:** Up to **4 static images** (`JPEG`, `PNG`, or `WEBP`, no GIFs) on **post 1** only, with optional alt text up to 2,000 characters per image (pre-filled from source article captions when picked from **Segment**). See [Create and post a Bluesky post or thread](/core-features/create-and-post-on-bluesky).
+
+## Choose a picture in the Image library
+
+Every single-slot picker opens **Image library** (or **Message image** on WhatsApp) with up to six tabs: **Segment**, **AI Generate**, **Pexels**, **Upload**, **URL**, and **Library**.
+
+### Segment (source article photos)
+
+The **Segment** tab appears whenever the segment's source content carries photos, and opens automatically when at least one photo is available to use. Click any photo tile to insert it immediately.
+
+<Frame>
+  <img src="/images/pictures/image-library-segment.png" alt="The Image library dialog open on the Segment tab showing two selectable photos from the source article with captions and plus badges" width="960" />
+</Frame>
+
+If a Data Source's **Use this source's images** setting is turned off, its photos still appear on **Segment** — greyed out and disabled with *Image rights not cleared for this source* — so you can see why they are unavailable and choose another source instead. When all source photos are withheld, the dialog opens on **AI Generate** automatically.
+
+<Frame>
+  <img src="/images/pictures/image-library-withheld.png" alt="The Segment tab in the Image library dialog displaying a greyed-out disabled photo with the label Image rights not cleared for this source" width="960" />
+</Frame>
+
+### Pexels (stock photos)
+
+Use **Pexels** to search stock photos matched to the shape of the image slot you are filling (landscape for newsletters, slide proportions for LinkedIn and Instagram, square for WhatsApp).
+
+1. Type a search phrase in **Search Pexels** and click **Search** (or press `Enter`).
+2. Browse the 2-column grid — each tile shows the photographer's name along the bottom. Click **Load more** below the grid to load additional pages of results (16 photos per page).
+3. Click any photo tile to insert it immediately. BeatSquares attaches the photographer's credit automatically (`Foto: <photographer> / Pexels`, or `Foto: Pexels` when no photographer is named).
+
+<Note>
+  On LinkedIn or WhatsApp Squares where BeatSquares staff have enabled suggested Pexels pictures, generating a slide or message with no usable source photo can pre-fill a Pexels photo together with its automatic credit. You can keep, crop, or replace a suggested photo in the same way as any other picture.
+</Note>
+
+### Upload (from your computer)
+
+Use **Upload** to upload `PNG`, `JPEG`, `GIF`, `WebP`, or `AVIF` files up to **5 MB** and **2000 × 2000 px** (larger images are resized automatically in your browser before uploading; on X posts, GIFs are kept as uploaded so animation is preserved).
+
+1. Optional: in the left sidebar, select the folder you want the upload filed into — **Unsorted** (the default) or any organization folder. The line inside the dropzone confirms the destination (*Upload into …*).
+2. Drag and drop an image onto **Drag & drop images here**, or click the dropzone to **browse** your files.
+3. Wait for the upload to finish (the folder sidebar locks while an upload runs). Once uploaded, the picture is inserted automatically and becomes available in that shelf of your **Library**.
+
+<Frame>
+  <img src="/images/pictures/image-library-upload.png" alt="The Upload tab in the Image library dialog showing the left folder sidebar with Brand graphics selected and the dashed drag-and-drop area reading Drag & drop images here, or browse your files, Upload into Brand graphics, and size limits" width="960" />
+</Frame>
+
+### URL (web link, with optional library copy)
+
+Use **URL** to insert an image hosted on the web, either by linking to its original address or by saving a copy into your organization's library.
+
+1. Paste an `http://` or `https://` address into **Image URL** under **Add an image by link**. Wait a moment for the live preview box below to confirm the image loads.
+2. **To use the original link directly:** leave **Save a copy to your library** switched off (*Uses the original link. Nothing is saved.*) and click **Add image**.
+3. **To keep a copy in BeatSquares:** switch on **Save a copy to your library** (requires an `https://` link). The left folder sidebar unlocks so you can choose **Unsorted** or a folder (*Save into …*), and the button changes to **Save and add**. Click **Save and add** to store a copy in the selected folder and insert BeatSquares' copy into your item so it still renders if the original link moves.
+
+<Frame>
+  <img src="/images/pictures/image-library-url-save.png" alt="The URL tab in the Image library dialog with Save a copy to your library switched on, Brand graphics selected in the folder sidebar, Save into Brand graphics displayed under the switch, the Save and add button enabled, and a live preview of the linked photo below" width="960" />
+</Frame>
+
+### Library and Image Folders
+
+The **Library** tab holds images your organization has uploaded (or saved from a URL). Click any tile to insert it immediately, or click **Load more** if a shelf has more than one page.
+
+<Frame>
+  <img src="/images/pictures/image-library-library.png" alt="The Library tab in the Image library dialog showing the left sidebar with Unsorted selected, Brand graphics under FOLDERS, New folder at the bottom, and an uploaded photo tile in the grid" width="960" />
+</Frame>
+
+- **Unsorted** (*Images uploaded from this screen.*): Always selected when you open the picker. Shows images uploaded without a folder in the same part of the app (for example, newsletter uploads appear under **Unsorted** in newsletters, while WhatsApp uploads appear under **Unsorted** in WhatsApp).
+- **Folders:** Flat, one-level folders shared across your whole organization — a folder you create in a newsletter is available in LinkedIn, Instagram, WhatsApp, X, and Bluesky too.
+- **Shared selection across tabs:** **Library**, **Upload**, and **URL** (with **Save a copy to your library** turned on) share the currently selected folder, so opening a folder in **Library** and switching to **Upload** files your upload straight into that folder. Closing the picker resets the selection to **Unsorted**.
+- **Create a folder:** Click **New folder** at the bottom of the sidebar, type a **Folder name** (up to 64 characters; no `/` or `\`, no invisible characters, and not `.` or `..`), and click **Create** (or press `Enter`). Extra spaces are trimmed automatically, and typing a name that differs only in capitalization or spacing opens the existing folder instead of creating a duplicate.
+- **Delete an empty folder:** Click the trash icon next to a folder's name (`Delete folder <name>`), then confirm **Delete** beside *Delete?*. Only empty folders can be deleted; deleting the currently selected folder returns you to **Unsorted**.
+
+## Generate or edit an AI picture
+
+Whenever you open **Image library** (or **Message image**) from a newsletter segment, LinkedIn slide, Instagram tile, or WhatsApp message, the **AI Generate** tab lets you create new AI pictures or adjust existing ones. BeatSquares automatically sizes each AI picture to fit the format — a wide strip for newsletters, the slide's aspect ratio for LinkedIn and Instagram, and a square for WhatsApp.
+
+<Steps>
+  <Step title="Open the AI Generate tab">
+    Open the picker from your newsletter image (**Replace image**), LinkedIn/Instagram image (**Change image** → **Generate with AI**), or WhatsApp message (**Edit** → **Manage image**), and select the **AI Generate** tab.
+
+    A note beneath **New image subject** tells you which visual style applies automatically: either your organization's configured Square style (*The visual style is set per client and applied automatically — you only choose the subject.*) or BeatSquares' default style (*A neutral editorial default style is applied automatically — you only choose the subject.*).
+
+    <Frame>
+      <img src="/images/pictures/image-library-ai.png" alt="The AI Generate tab in the Image library dialog showing the New image subject field, Generate button, automatic style note, and AI-generated image tiles with Bild mit KI unterstützt badges, Edit feedback fields, and Show full prompt links" width="960" />
+    </Frame>
+  </Step>
+  <Step title="Generate three new AI images from a subject">
+    Type what you want the picture to show in **New image subject** and click **Generate**.
+
+    BeatSquares shows *Generating 3 images — they'll appear here shortly.* and places three `Generating…` placeholders at the top of the grid while keeping any existing AI images selectable below until the new set lands. You can close the dialog while they render (*You can close the image library. The images keep being made.*) — the placeholders stay visible if you reopen the picker or reload the page. Once at least one new image finishes, the new set replaces the segment's previous AI images.
+
+    If you click **Generate** or **Edit** while a new set is still running, BeatSquares shows *Waits until generating is done* so you know to wait for the incoming set.
+  </Step>
+  <Step title="Refine an existing AI image with Edit feedback (optional)">
+    To adjust one existing AI picture without replacing the others, type a short instruction into the **Edit feedback** field beneath that tile (for example, *make it brighter*) and click **Edit**.
+
+    BeatSquares shows *Applying your edit — a new image will appear here shortly.*, adds a `Generating…` placeholder at the end of the grid, and appends the edited picture as an extra tile while keeping the existing tiles intact.
+  </Step>
+  <Step title="Inspect the generation prompt (optional)">
+    Each AI image card displays the `Bild mit KI unterstützt` badge in its top-left corner and a **Show full prompt** link underneath. Click **Show full prompt** to read the complete read-only prompt (including the applied visual style and any edit instructions); press `Escape` or click outside the popover to close it without closing the **Image library**.
+  </Step>
+  <Step title="Click an AI image tile to use it">
+    Click any AI image tile (or its `+` badge) to place it into your segment, slide, tile, or message. The picker closes and BeatSquares applies the picture together with its `Bild mit KI unterstützt` credit automatically.
+
+    Save the segment, slide, or message to keep the picture and its credit.
+  </Step>
+</Steps>
+
+### If some or all AI images could not be made
+
+- **Partial failure:** Any images that succeeded appear as selectable tiles, and a failed card states how many are missing (for example, *1 of 3 images could not be made.*) with a **Try again** button that generates only the missing images.
+- **Full failure:** A **Generation failed** card explains why (for example, if the subject or change was blocked or timed out), restores what you typed in **New image subject** or **Edit feedback**, and offers **Try again**.
 
 ## Crop a picture
 
@@ -151,61 +252,52 @@ You can zoom and reposition any editable picture inside its fixed frame on a new
   </Step>
 </Steps>
 
-## Use an AI picture
-
-Whenever you open the **Image library** (or **Message image**) from a segment, the **AI Generate** tab lists the AI-generated images available for that segment.
-
-<Steps>
-  <Step title="Open the AI Generate tab">
-    Open the picker from your newsletter image (**Replace image**), LinkedIn/Instagram image (**Change image** → **Generate with AI**), or WhatsApp message (**Edit** → **Manage image**), and select the **AI Generate** tab.
-
-    A note beneath **New image subject** tells you which visual style applies automatically: either your organization's configured Square style (*The visual style is set per client and applied automatically — you only choose the subject.*) or BeatSquares' default style (*A neutral editorial default style is applied automatically — you only choose the subject.*).
-
-    <Frame>
-      <img src="/images/pictures/image-library-ai.png" alt="The AI Generate tab in the Image library dialog showing the New image subject field, Generate button, automatic style note, and AI-generated image tiles with Bild mit KI unterstützt badges, Edit feedback fields, and Show full prompt links" width="960" />
-    </Frame>
-  </Step>
-  <Step title="Inspect the generation prompt (optional)">
-    Each AI image card displays the `Bild mit KI unterstützt` badge in its top-left corner and a **Show full prompt** link underneath. Click **Show full prompt** to read the full prompt used to render that image; press `Escape` or click outside the popover to close it without closing the **Image library**.
-  </Step>
-  <Step title="Click an AI image tile to use it">
-    Click the image tile (or its `+` badge) to place it into your segment, slide, tile, or message. The picker closes and BeatSquares applies the picture together with its `Bild mit KI unterstützt` credit automatically.
-
-    Save the segment, slide, or message to persist the picture and its credit.
-  </Step>
-</Steps>
-
 ## How picture credits work across formats
 
-BeatSquares applies automatic credits to AI-generated images (`Bild mit KI unterstützt`) and stock photos (`Foto: <photographer> / Pexels`, or `Foto: Pexels` when no photographer is named). Uploaded files, pasted web links, and an article's own photos do not add an automatic platform credit.
+BeatSquares applies automatic credits to AI-generated images (`Bild mit KI unterstützt`) and Pexels stock photos (`Foto: <photographer> / Pexels`, or `Foto: Pexels` when no photographer is named). Uploaded files, pasted web links, and a source article's own photos do not add an automatic platform credit.
 
 - **Newsletter canvas:**
-  - Templates with a linked credit block fill it automatically when you pick a photo from **Segment** or **AI Generate**, and clear it when you swap to a picture with no credit or delete the image.
+  - Templates with a linked credit block fill it automatically when you pick a photo from **Segment**, **Pexels**, or **AI Generate**, and clear it when you swap to a picture with no credit or delete the image.
+  - When a template has **no** linked credit block (or does not print one), BeatSquares automatically shows a Pexels or AI picture's credit in small print directly below the image (outside any link wrapping the image).
   - On templates that put a prefix such as `© ` before editorial credits, complete credit labels (`Bild mit KI unterstützt` or `Foto: … / Pexels`) appear without an extra `© ` prefix, and empty credit fields leave no stray `©`.
-  - Click directly on any linked caption or credit line on the canvas to edit its wording by hand.
-  - When inserting a new image block (`+` → **Image**), the **Credit** field is optional and pre-filled whenever the chosen image carries a credit.
+  - **Editing credits on the canvas:** You can click a linked credit line to edit editorial or Pexels credit wording by hand; if you empty a Pexels photo's credit, BeatSquares restores `Foto: <photographer> / Pexels` automatically when saving. An AI picture's `Bild mit KI unterstützt` label is locked and cannot be edited or removed while the AI picture stays in that slot.
+  - When inserting a new image block (`+` → **Image**), **Credit** is optional for regular pictures, required for Pexels photos, and read-only for AI pictures.
 - **LinkedIn slides and Instagram tiles:**
-  - Choosing an AI picture automatically draws `Bild mit KI unterstützt` in white on a dark backdrop in the bottom-right corner of the slide or tile across the canvas preview, exported carousel PDF, and rendered tiles.
-  - Replacing the image with an article photo or web link drops that automatic credit immediately.
+  - Choosing an AI or Pexels picture automatically draws its credit (`Bild mit KI unterstützt` or `Foto: <photographer> / Pexels`) in white on a dark backdrop in the bottom-right corner of the slide or tile across the canvas preview, exported carousel PDF, and rendered tiles. If several images on one slide share a credit, it appears once.
+  - Replacing the image with an article photo, upload, or web link drops that automatic credit immediately.
 
   <Frame>
     <img src="/images/pictures/slide-ai-credit.png" alt="A LinkedIn cover slide displaying an AI-generated photo behind white headline text with the automatic Bild mit KI unterstützt credit on a dark pill in the bottom-right corner" width="646" />
   </Frame>
 
 - **WhatsApp messages:**
-  - Choosing an AI picture displays `Bild mit KI unterstützt` beneath your message inside the preview bubble and sends it as the caption's last line after a blank line.
+  - Choosing an AI or Pexels picture displays its credit beneath your message inside the preview bubble and sends it as the caption's last line after a blank line.
   - Because the credit goes out in the caption, it counts toward WhatsApp's 4,096-character limit (checked when you **Save**, **Verify**, **Schedule**, or **Publish**). Removing or replacing the picture drops the credit line and frees those characters.
 
   <Frame>
     <img src="/images/pictures/whatsapp-ai-credit.png" alt="A WhatsApp message preview bubble showing the attached AI photo, message text, Bild mit KI unterstützt credit line underneath, and the character count 186/4096" width="480" />
   </Frame>
 
+- **X and Bluesky posts:**
+  - Choosing a Pexels photo displays its credit beneath the post text (one line per distinct credit when a post carries multiple photos), appends it after a blank line when published, and includes it in X's 280-character limit or Bluesky's 300-character / 3,000-byte limit. Removing the photo removes the credit line and frees those characters.
+
 ## If it did not work
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| A photo on the **Segment** tab (or in **Change image**) is greyed out and reads *Image rights not cleared for this source* | The Data Source's **Use this source's images** switch is off, so its pictures cannot be inserted. | Choose a picture from another tab (such as **AI Generate** or **URL**), or ask an Admin to verify rights and switch on **Use this source's images** under **Settings** → **Sources** (applies to new generations). |
-| **Segment** tab does not appear in the **Image library** | The segment has no source content carrying images (for example, an overview, static, or manual segment). | Pick a picture from **AI Generate** or **URL** instead. |
+| A photo on **Segment** (or in **Change image**) is greyed out and reads *Image rights not cleared for this source* | The Data Source's **Use this source's images** switch is off, so its pictures cannot be inserted. | Pick a picture from another tab (**AI Generate**, **Pexels**, **Upload**, **URL**, or **Library**), or ask an Admin to verify rights and switch on **Use this source's images** under **Settings** → **Sources** (applies to new generations). |
+| **Segment** tab does not appear in **Image library** | The segment has no source content carrying images (for example, an overview, static, or manual segment). | Choose a picture from **AI Generate**, **Pexels**, **Upload**, **URL**, or **Library** instead. |
+| **Pexels** shows *Enter a search term.* or *No results — try another search.* | No query was entered, or Pexels returned no matching photos for that phrase. | Type a broader or simpler English search phrase and click **Search**. |
+| **Pexels** shows *Pexels is rate-limiting requests — try again in a moment.* or *Pexels image search is unavailable right now.* | Pexels temporarily throttled requests or could not be reached. | Wait a moment and search again, or use another tab while Pexels recovers. |
+| Dropped file shows toast *Skipped files that are not PNG, JPEG, GIF, WebP or AVIF images* | One or more dropped files were in an unsupported format (such as SVG or PDF). | Convert or export the file as `PNG`, `JPEG`, `GIF`, `WebP`, or `AVIF` and upload it again. |
+| Folder sidebar is dimmed on **URL** with *Turn on Save a copy to your library to choose a folder.* | **Save a copy to your library** is switched off, so the link is not being stored in a folder. | Switch on **Save a copy to your library** to choose a destination folder and save a copy. |
+| **URL** shows *That link didn’t load an image. Check the address.*, *Only https:// links can be saved to your library.*, or **Add image** stays disabled | The address is invalid, does not point directly to a loadable image, or uses `http://` while **Save a copy to your library** is on. | Use an `https://` address pointing directly to an image file rather than a web page. |
+| Creating a folder shows *Folder names cannot contain / or \.*, *Folder names can be at most 64 characters.*, *Folder names cannot contain invisible characters.*, or *Folder names cannot be . or ..* | Folder names are single-level (no nesting) and must be 1–64 visible characters. | Shorten the name or remove `/` and `\` characters, then click **Create** again. |
+| Deleting a folder shows *This folder still holds images.* | Only empty folders can be deleted from the **Library** sidebar. | Leave the folder as is while it holds images, or delete only folders that are empty. |
+| **AI Generate** shows *No AI images yet. Enter a subject and generate one.* or *Enter a subject to generate an image.* | No AI images have been generated for this segment yet, or **Generate** was clicked with an empty subject box. | Type a description in **New image subject** and click **Generate**. |
+| Clicking **Generate** or **Edit** on **AI Generate** shows *Waits until generating is done* | A new set of 3 AI images is already being generated for this segment. | Wait for the `Generating…` placeholders to finish, then generate or edit again. |
+| **AI Generate** shows **Generation failed** (or *N of 3 images could not be made.*) | One or more images were blocked, timed out, or failed during rendering. | Click **Try again**, or adjust the wording in **New image subject** / **Edit feedback** if the message says the subject or change may have been blocked. |
+| Newsletter image insert shows *A stock photo needs its credit.* or the **Credit** box cannot be edited | A Pexels stock photo requires a non-empty credit, and an AI picture's `Bild mit KI unterstützt` credit is fixed and read-only. | Keep or reword the Pexels credit before clicking **Insert**; for an AI picture, keep the automatic `Bild mit KI unterstützt` label. |
 | **Crop image** is greyed out: *This template shows the whole image, so it can't be cropped.* | The slide or tile template uses full-image fit (`Contain`) so nothing is clipped to crop. | Leave the framing as authored, or choose a picture whose natural aspect ratio matches the slot. |
 | **Crop image** is greyed out: *Change the image first.* or *Replace the image first.* | The image slot is currently empty (for example, after deleting the picture). | Choose a picture with **Change image** or **Replace image** before cropping. |
 | **Crop image** is greyed out: *Images repeated in a list can't be cropped.* | The image sits inside a repeating template loop, which does not support per-instance crops. | Replace the image or edit its source item rather than cropping it on the canvas. |
@@ -213,10 +305,8 @@ BeatSquares applies automatic credits to AI-generated images (`Bild mit KI unter
 | **Save segment**, **Discard changes**, **Exit**, **Save and verify**, or **Undo all changes** is disabled with *Finish cropping first* | Crop mode is still open on an image. | Click **Done** (or **Cancel**) in the **Crop** toolbar, then save or exit. |
 | Amber notice in the **Crop** toolbar: *Low resolution: this crop will look soft* | The zoomed crop covers fewer source pixels than the output frame's width, so the rendered image will upscale. | Zoom out slightly on the **Zoom** slider or replace the image with a higher-resolution picture. |
 | **Reset** is greyed out in the **Crop** toolbar | No saved crop exists on this picture yet. | Click **Cancel** to discard unsaved framing adjustments from the current session. |
-| **URL** tab says *That link didn’t load an image. Check the address.* or **Add image** stays disabled | The pasted address is not a valid `http://` or `https://` URL, or the server did not return a loadable image. | Check that the URL starts with `https://` and points directly to an image file rather than a web page. |
 | **Text legibility** does not appear on a slide or tile's **Image** toolbar | The slide template locks overlay controls for that image block. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) if your template needs an adjustable photo overlay. |
-| **AI Generate** shows *No AI images yet. Enter a subject and generate one.* | No AI images have been generated for this segment yet. | Pick a picture from **Segment** or **URL**, or enter a subject when AI image generation is available. |
-| WhatsApp **Save**, **Verify**, **Schedule**, or **Publish** blocks because the message is over the character limit | The message text plus the blank line and automatic picture credit exceeds WhatsApp's 4,096-character limit. | Shorten the message text slightly or replace/remove the credited picture, then click **Save**. |
+| WhatsApp, X, or Bluesky blocks saving or publishing for exceeding the character limit | The post or message text plus the blank line and automatic picture credit exceeds the platform's limit. | Shorten the text slightly or replace/remove the credited picture, then save again. |
 
 ## What's next?
 
@@ -227,10 +317,10 @@ BeatSquares applies automatic credits to AI-generated images (`Bild mit KI unter
   <Card title="Create a LinkedIn post" icon="linkedin" href="/core-features/creating-linkedin-carousels">
     Edit carousel slides and post text, tag people or companies, verify, and build LinkedIn posts.
   </Card>
-  <Card title="Schedule a WhatsApp message" icon="clock" href="/core-features/schedule-a-whatsapp-message">
-    Verify, schedule, reschedule, or publish WhatsApp messages to your connected channel.
+  <Card title="Add a picture to a WhatsApp message" icon="message" href="/core-features/add-a-picture-to-a-whatsapp-message">
+    Attach, replace, or remove WhatsApp message photos and check character counts with credits.
   </Card>
-  <Card title="Add a source" icon="rss" href="/core-features/add-a-source">
-    Configure Data Sources and control the Use this source's images rights setting.
+  <Card title="Allow or withhold a source's images" icon="rss" href="/core-features/allow-or-withhold-a-sources-images">
+    Control whether BeatSquares can use photos from each Data Source under Settings → Sources.
   </Card>
 </CardGroup>
