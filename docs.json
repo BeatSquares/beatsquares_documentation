@@ -94,6 +94,7 @@
                 "pages": [
                   "core-features/creating-podcasts",
                   "core-features/upload-podcast-audio-assets",
+                  "core-features/publish-a-podcast-episode",
                   "core-features/podcast-player-embeds"
                 ]
               },
