@@ -1,0 +1,206 @@
+---
+title: "Publish a podcast episode"
+description: "Combine verified podcast segments into a finished MP3 episode, listen and download it, and distribute it to Podigee, CDN storage, or a webhook."
+rows: [P3]
+---
+
+Publishing a podcast episode in BeatSquares turns your verified scripts into a single finished MP3 file and lets you distribute it to your configured destinations. When you click **Publish**, BeatSquares speaks every active segment using your Square's configured voices and mixes them with your Square's global audio assets (**Intro1**, **Background jingle**, optional **Partner announcement**, optional segment dividers, and **Outro**).
+
+Once the audio finishes combining, the episode is marked **Ready** in the Square's list. From the finished episode panel you can listen to the combined audio, download the MP3 file, copy its player embed code, and distribute the episode to **Podigee**, **CDN Storage**, or your configured **Webhook**. Because no external platform reports back when a podcast episode goes live to listeners, built episodes stay **Ready** (showing **Sent to Podigee** underneath once a Podigee upload completes) rather than switching to **Published**.
+
+## Before you start
+
+- **All segments verified**: Every active segment in the episode must be verified (including overview segments such as **Intro** and **Outro**). See [Creating Podcasts](/core-features/creating-podcasts).
+- **Required audio assets uploaded**: The Square needs **Intro1**, **Background jingle**, and **Outro** uploaded under **Settings** → **Audio Assets**. See [Upload podcast audio assets](/core-features/upload-podcast-audio-assets).
+- **Metadata filled in (recommended)**: If you upload to Podigee or send a webhook notification, fill in and save **Episode Title**, **Sub-title**, **Description**, and **Shownotes** on the **Metadata** tab before distributing — Podigee and your webhook receive those fields (and Podigee snapshots them when the first upload starts).
+- **Destinations configured (optional)**: The **Distribution** section appears on a finished episode only when at least one destination (**Podigee**, **CDN Storage**, or **Webhook Notification**) is configured under the Square's **Settings** → **Uploads** tab. Without any destination configured, you can still play, download, and embed the episode.
+- **Who can publish and distribute**:
+  - On a Square with **no owners**, any **Editor** or **Admin** can combine audio and distribute episodes.
+  - On a Square **with owners**, only **Square owners** can click **Upload to Podigee**, **Upload to CDN**, or **Notify** / **Re-notify** on a webhook (including retries). If the Square has a webhook configured — which triggers automatically as soon as audio finishes combining — **Publish** in the editor (and **Try again** after a failed audio build) is also restricted to Square owners. On an owned Square *without* a webhook, a non-owner Admin can still click **Publish** to build and preview the audio, download it, copy the embed code, click **Back to editing**, or cancel an in-progress upload. See [Choose Square owners](/core-features/choose-square-owners).
+
+## 1. Combine the episode audio
+
+<Steps>
+  <Step title="Open the verified episode on the Script tab">
+    Open your podcast Square and click the **Verified** episode in the list.
+
+    Make sure you are on the **Script** tab — **Publish** appears only at the bottom of the **Script** tab, not on **Metadata**. Confirm every active segment shows a green verified check mark and **Publish** is active at the bottom right.
+
+    <Frame>
+      <img src="/images/podcast-publishing/verified-episode-publish.png" alt="A verified podcast episode open on the Script tab with green verification check marks on every segment, the source article in the right-hand sidebar, and an active Publish button in the sticky bottom bar" width="1440" />
+    </Frame>
+  </Step>
+  <Step title="Click Publish">
+    Click **Publish** at the bottom right. BeatSquares closes the episode panel, returns you to the Square's list, and marks the episode **Generating** while it synthesizes speech for every active segment and mixes the final MP3.
+
+    If you reopen the episode while audio is still combining, the panel displays **Podcast Preview** with an outlined player, a **Generating…** pill (which changes to **Taking longer than usual…** after 5 minutes), and the note *You can leave this page; it keeps going.* The **Script**, **Metadata**, and **Publish** controls stay hidden until combining finishes, and audio combining cannot be stopped with **Keep current**.
+  </Step>
+  <Step title="Wait for the episode to become Ready">
+    When combining finishes, the episode's badge in the Square's list changes from **Generating** to **Ready**.
+
+    <Note>
+      If your Square has a **Webhook Notification** endpoint configured, BeatSquares automatically sends the webhook notification as soon as the audio finishes combining — you do not need to click anything extra for that first notification.
+    </Note>
+  </Step>
+</Steps>
+
+## 2. Review, listen, and download the finished episode
+
+<Steps>
+  <Step title="Open the Ready episode">
+    Click the **Ready** episode in your Square's list to open the finished episode panel.
+  </Step>
+  <Step title="Listen to the combined MP3">
+    Under **Podcast Preview**, use the audio player to check the full combined episode (filename, file size, and audio format are shown above the controls).
+
+    - Click Play to start playback (the timer may show `0:00 / 0:00` until you press play, then updates to the episode's total duration).
+    - Use the playback controls to skip backward or forward 10 seconds, toggle loop, reset the player, change playback speed (`1x`, `1.5x`, `2x`), adjust **Volume**, or scrub the **Time** slider.
+    - Switch between **Full**, **Compact**, and **Mini** beside **Podcast Preview** to preview each player layout and update the **Embed Code** snippet at the bottom of the panel. See [Podcast Player Embeds](/core-features/podcast-player-embeds) to embed the player on a website.
+
+    <Frame>
+      <img src="/images/podcast-publishing/podcast-preview.png" alt="The Podcast Preview section of a finished episode showing Full, Compact, and Mini layout tabs, the Download podcast audio icon button, the Back to editing button, and the full audio player showing Monday Morning Briefing.mp3" width="1392" />
+    </Frame>
+  </Step>
+  <Step title="Download the MP3 (optional)">
+    Click the **Download podcast audio** icon button beside **Back to editing** to save the combined MP3 file directly to your computer without leaving the episode panel.
+  </Step>
+</Steps>
+
+## 3. Distribute the episode
+
+Below **Podcast Preview**, the **Distribution** section lists one row for each destination configured under the Square's **Settings** → **Uploads** tab: **Podigee**, **CDN Storage**, and your configured webhook (shown under its configured display name, or **Webhook** by default).
+
+<Frame>
+  <img src="/images/podcast-publishing/distribution-before.png" alt="The Distribution section on a newly built podcast episode showing Podigee and CDN Storage as Not uploaded with Upload to Podigee and Upload to CDN buttons, and the configured webhook already showing Notified with a Re-notify button" width="1392" />
+</Frame>
+
+### Upload to Podigee
+
+<Steps>
+  <Step title="Start the upload">
+    In the **Podigee** row, click **Upload to Podigee**.
+
+    A confirmation message reads *Podigee upload started* and the **Uploading episode to Podigee** dialog opens, tracking percentage progress across four stages:
+    1. **Uploading audio file**
+    2. **Creating production**
+    3. **Encoding episode**
+    4. **Finalizing episode**
+
+    You can close the dialog with **Close** (or press `Esc`, which closes only the dialog and leaves the episode panel open) while the upload continues in the background — click **Podigee Upload Running** in the row to reopen it. To stop an upload before it finishes, click **Cancel upload** inside the dialog.
+  </Step>
+  <Step title="Check the uploaded episode on Podigee">
+    When encoding finishes, progress reaches **100%**, the dialog reads **Upload completed**, and a notification confirms *Encoding complete. Episode uploaded to Podigee.*
+
+    <Frame>
+      <img src="/images/podcast-publishing/podigee-upload-dialog.png" alt="The Uploading episode to Podigee dialog at 100% with green check marks on Uploading audio file, Creating production, Encoding episode, and Finalizing episode, reading Upload completed with a Close button" width="512" />
+    </Frame>
+
+    Click **Close** (or press `Esc`). The **Podigee** row updates to **Uploaded — Open on Podigee** (click the link to open the episode directly in Podigee in a new tab) and the button changes to **Uploaded to Podigee**. Whether the episode arrives in Podigee as a draft or published immediately depends on the **Default status after upload** setting (*Save as draft* or *Publish automatically*) under **Settings** → **Uploads** → **Podigee**.
+
+    In the Square's episode list, the episode's **Ready** badge now displays **Sent to Podigee** directly underneath.
+
+    <Frame>
+      <img src="/images/podcast-publishing/list-ready-sent-to-podigee.png" alt="The Square's episode list showing Monday Morning Briefing with the Ready badge and Sent to Podigee printed underneath" width="1200" />
+    </Frame>
+  </Step>
+</Steps>
+
+<Note>
+  Once an episode has been created on Podigee, BeatSquares keeps it as the record of that upload: clicking **Uploaded to Podigee** shows *This episode is already uploaded to Podigee.* and does not upload a second copy, and **Delete** in the Square's list is disabled for that episode.
+</Note>
+
+### Upload to CDN Storage
+
+<Steps>
+  <Step title="Start the upload">
+    In the **CDN Storage** row, click **Upload to CDN**.
+
+    A confirmation message reads *CDN upload started* and the **Uploading audio to CDN** dialog tracks progress across two stages:
+    1. **Downloading audio from storage**
+    2. **Uploading to CDN**
+
+    Click **Cancel upload** inside the dialog if you need to stop an in-progress upload, or **Close** (or `Esc`) to let it finish in the background.
+  </Step>
+  <Step title="Open or copy the CDN link">
+    When the upload finishes, the dialog shows **100%** and **Upload completed**, and a notification confirms *Audio file uploaded to CDN.* Click **Close** (or press `Esc`).
+
+    - If your Square has a **Pull Zone URL** configured under **Settings** → **Uploads** → **CDN Storage**, the row displays **Uploaded — Open CDN URL** alongside a **Copy to clipboard** button.
+    - If no **Pull Zone URL** is configured, the row displays **Uploaded** with no link or copy button.
+
+    The button changes to **Uploaded to CDN** (clicking it again shows *This audio file is already uploaded to CDN.*).
+  </Step>
+</Steps>
+
+### Send or re-send a webhook notification
+
+If your Square has a **Webhook Notification** configured, its row displays the Square's configured display name (for example, **Newsroom CMS**, or **Webhook** if left at the default).
+
+- **Automatic notification on Publish**: BeatSquares sends the webhook notification automatically as soon as audio combining completes, so when you open a newly built episode the row usually shows **Sending…** briefly and then **Notified** with a **Re-notify** button.
+- **Manual notification or re-notification**:
+  - If the row shows **Not notified** (for example, if the webhook was configured after the episode was already built), click **Notify `<Display Name>`**.
+  - If the row already shows **Notified** and you want to trigger your external system again, click **Re-notify `<Display Name>`**.
+  - If a previous notification failed, click **Retry `<Display Name>`**.
+
+Clicking the button displays *Webhook notification queued* and updates the row inline (there is no progress dialog). While sending, the row reads **Sending…**; when delivery succeeds, a confirmation reads *Webhook notification delivered.* and the row displays **Notified**. Each webhook payload includes the episode's metadata and a time-limited presigned download URL for the MP3 (valid for up to 7 days, per your Square's webhook settings), and repeat notifications are flagged as updates.
+
+<Frame>
+  <img src="/images/podcast-publishing/distribution-completed.png" alt="The Distribution section after all three destinations complete, showing Podigee with Uploaded — Open on Podigee and Uploaded to Podigee, CDN Storage with Uploaded — Open CDN URL, Copy to clipboard, and Uploaded to CDN, and Newsroom CMS with Notified and Re-notify Newsroom CMS" width="1392" />
+</Frame>
+
+## Edit and republish an episode
+
+If you spot a wording issue or need to adjust a segment after listening to the combined audio:
+
+<Steps>
+  <Step title="Click Back to editing">
+    In the **Podcast Preview** header bar, click **Back to editing**. BeatSquares immediately reopens the episode in the **Script** / **Metadata** editor on the same page and returns its list status to **Verified** (previously verified segments stay verified until you edit or regenerate them).
+  </Step>
+  <Step title="Make your changes and click Publish again">
+    Edit any scripts or metadata you want to update, verify any segments you changed, and click **Publish** on the **Script** tab. Every **Publish** speaks all active segments again and replaces the episode's MP3 file.
+  </Step>
+</Steps>
+
+Here is what happens to each distribution destination after you rebuild the audio:
+
+| Destination | What happens after editing and clicking **Publish** again |
+| --- | --- |
+| **Podigee** | Stays **Uploaded — Open on Podigee** / **Uploaded to Podigee**. BeatSquares does not upload a replacement audio file to Podigee from the same episode — update the episode directly in Podigee (or download the new MP3 and upload it there) if needed. |
+| **CDN Storage** | Resets to **Not uploaded** with **Upload to CDN** active again. Clicking **Upload to CDN** uploads the new MP3 and automatically deletes the previous file from CDN storage. |
+| **Webhook** | Automatically sends a fresh webhook notification marked as an update with a download link to the newly combined MP3. |
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| No **Publish** button is visible | You are viewing the **Metadata** tab, or audio is already combining. | Switch to the **Script** tab. If the episode is currently **Generating**, wait for audio combining to finish. |
+| **Publish** is greyed out with *Cannot publish:* listing *Verify N more segment(s)* or *Not all overview segments have been generated* | One or more active segments are unverified, or an overview segment (such as **Intro** or **Outro**) has not been generated yet. | Generate any missing overview segments and click **Verify** on every unverified segment. |
+| **Publish** shows *Waits until generating is done* (or *Waits until generating is done (N segments)*) | One or more segment scripts are still being written. | Wait for script generation to finish. Clicking **Publish** scrolls directly to the first segment still generating. |
+| **Publish**, **Upload to Podigee**, **Upload to CDN**, or **Notify / Re-notify** is greyed out with *Only the owners of this Square can publish its media items* | The Square has one or more owners and your account is not on the owners list. (For **Publish**, this happens when the Square has a webhook configured.) | Ask an Admin or an existing owner to add you under **Settings** → **Owners**, or ask an owner to publish and distribute the episode. See [Choose Square owners](/core-features/choose-square-owners). |
+| Episode shows **Failed** (*Generation failed. Open it to try again.*) and **The audio couldn't be generated** above the editor | Audio synthesis or mixing failed; all of your scripts and metadata are kept. | Read the message under the heading: for *Required audio files are missing - please upload them in podcast settings*, upload **Intro1**, **Background jingle**, and **Outro** under **Settings** → **Audio Assets** and publish again; for *A segment was edited after Publish. Verify it and publish again.*, verify the edited segment and click **Publish**; for an EU-only TTS model or custom-key refusal, update **Settings** → **General** → **TTS Configuration**; for retryable errors (*Generation timed out — please retry* or *The voices could not be made...*), click **Try again**. |
+| No **Distribution** section appears on the finished episode | None of **Podigee**, **CDN Storage**, or **Webhook Notification** is configured on this Square yet. | Open the Square's **Settings** → **Uploads** tab to configure your destinations, or use **Download podcast audio** and **Embed Code** directly. |
+| Podigee upload fails (or times out with *Encoding is taking too long. Please retry.*) or was canceled | The Podigee API returned an error, encoding exceeded 15 minutes, or someone clicked **Cancel upload**. | Read the error shown in the **Podigee** row or dialog, then click **Retry Podigee Upload** in the row (or **Retry upload** inside the dialog). If the API token or target podcast changed, update **Settings** → **Uploads** → **Podigee** first. |
+| CDN upload fails (for example, *Upload failed (503)*) or was canceled | The CDN storage zone rejected the upload, was temporarily unavailable, or someone clicked **Cancel upload**. | Click **Retry CDN Upload** in the **CDN Storage** row (or **Retry upload** inside the dialog). If authentication errors persist, check your access key and storage zone under **Settings** → **Uploads** → **CDN Storage**. |
+| CDN row shows **Uploaded** with no link or copy button | The upload succeeded, but the Square has no **Pull Zone URL** configured. | Add your **Pull Zone URL** under **Settings** → **Uploads** → **CDN Storage** if you want BeatSquares to build public links on future uploads. |
+| Webhook row shows an error (such as *Endpoint returned HTTP 401...*, *404...*, *500...*, or *Timeout: endpoint did not respond within 30s*) | Your receiving webhook endpoint rejected the request, redirected (redirects are not followed), or timed out. | Check the endpoint URL and auth header under **Settings** → **Uploads** → **Webhook Notification**, fix the receiving endpoint, and click **Retry `<Display Name>`**. |
+| *This podcast is not finished. Publish it first, then send it.* | Someone clicked **Back to editing** in another tab before your upload or webhook request ran. | Reload the page, click **Publish** to finish the episode audio, and distribute it once it is **Ready**. |
+| Episode stays **Ready** (or **Ready** with **Sent to Podigee**) and never shows **Published** | Expected behavior — podcast hosting platforms do not report back to BeatSquares when an episode goes live. | Check the episode's live status in Podigee (using **Uploaded — Open on Podigee**) or your external hosting platform. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Creating Podcasts" icon="microphone" href="/core-features/creating-podcasts">
+    Build segments, compare variants, preview audio, edit dialogue, and add episode metadata.
+  </Card>
+
+  <Card title="Upload podcast audio assets" icon="music" href="/core-features/upload-podcast-audio-assets">
+    Upload or replace your Square's intro, background jingle, partner announcement, and outro audio files.
+  </Card>
+
+  <Card title="Podcast Player Embeds" icon="play" href="/core-features/podcast-player-embeds">
+    Embed finished podcast episodes on your website using BeatSquares' player or Podigee.
+  </Card>
+
+  <Card title="Choose Square owners" icon="users" href="/core-features/choose-square-owners">
+    Control who can publish and distribute episodes from a Square.
+  </Card>
+</CardGroup>
