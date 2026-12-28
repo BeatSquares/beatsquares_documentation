@@ -1,20 +1,21 @@
 ---
 title: "Rename a Square and change general settings"
-description: "Rename a newsletter or podcast Square, view its parent Square on a sub-square, and configure text-to-speech provider, model, voices, and API key on podcast Squares."
+description: "Rename a newsletter or podcast Square, set or change its Square Image, view a Sub-Square's parent, and configure text-to-speech provider, model, voices, and API key on podcast Squares."
 rows: [D8a]
 ---
 
-You can rename any newsletter or podcast Square — and configure text-to-speech settings on podcast Squares — from the **General** tab in Square **Settings**.
+You can rename any newsletter or podcast Square, upload or choose its **Square Image**, and — on podcast Squares — configure text-to-speech settings from the **General** tab in Square **Settings**.
 
 ### What happens after you save
 
 - **Renaming a Square** updates the Square's name across BeatSquares immediately, including the Square switcher in the top bar, the Square's card on the Dashboard, and any sub-square's **Sub-square of** banner. Existing Media Items, Blueprints, and scheduled runs stay intact.
+- **Changing Square Image** saves immediately (without clicking **Save Changes**) and updates the cover picture displayed on the Square's Dashboard card.
 - **Updating TTS Configuration (podcast Squares)** applies the chosen speech provider, model, **Host Voice**, **Guest Voice**, and optional custom **API Key** to future podcast audio generation on that Square. Audio files already generated for earlier episodes are not changed until you regenerate or republish them.
 
 <Note>
   Any **Editor** or **Admin** who can open a newsletter or podcast Square can open **Settings** → **General** and save changes there. (If a Square has owners assigned, Editors who are not owners cannot open the Square; see [Choose who owns a Square](/core-features/choose-square-owners).)
 
-  To rename or change general settings on a **LinkedIn**, **WhatsApp**, **Instagram Tiles**, **X**, or **Bluesky** Square, contact [support@beatsquares.com](mailto:support@beatsquares.com).
+  For another Square format where your account does not see a **Settings** button (such as a **WhatsApp** or **Instagram Tiles** Square, or a social Square when signed in as an Editor), ask an **Admin** or contact [support@beatsquares.com](mailto:support@beatsquares.com).
 </Note>
 
 ## Rename a newsletter or podcast Square
@@ -40,6 +41,43 @@ You can rename any newsletter or podcast Square — and configure text-to-speech
     A confirmation message reads *General settings saved*, **Save Changes** turns greyed out again, and the new name appears in the top bar's Square switcher and on the Dashboard. Click **Close** (**X**) in the top right to leave **Settings**.
 
     If you switch to another tab or click **Close** (**X**) before saving a new name, BeatSquares asks *Discard unsaved changes?* (*You have unsaved changes. Discarding will lose them.*) — click **Cancel** to stay and click **Save Changes**, or **Discard** to drop the rename.
+  </Step>
+</Steps>
+
+## Set, replace, or remove the Square Image
+
+The **Square Image** appears as the cover picture on the Square's card on the Dashboard. Unlike **Square Name**, every change to **Square Image** saves immediately with a *Square image updated* message — you do not need to click **Save Changes**.
+
+<Steps>
+  <Step title="Upload an image directly or manage the current cover">
+    On the **General** tab under **Square Image**:
+
+    - **When no image is set**: Click **Click to upload square image** (*Max 5MB*) to choose a PNG, JPEG, GIF, WebP, or AVIF file from your computer. BeatSquares uploads it into **Unsorted** and sets it as the Square's cover image right away. Or click **Or choose from existing square images** to open your organization's gallery.
+    - **When an image is already set**: Hover over the cover preview to reveal **Replace** (upload a new file from your computer) and **Remove** (clear the cover image immediately and return to the empty upload box). Click **Browse gallery** below the preview to pick or upload an image through the gallery.
+
+    <Frame>
+      <img src="/images/square-general/square-image-preview.png" alt="The Square Image preview showing the hover Replace and Remove buttons over the cover picture and the Browse gallery button underneath" width="385" />
+    </Frame>
+  </Step>
+  <Step title="Pick or upload an image in Choose square image (optional)">
+    Clicking **Or choose from existing square images** or **Browse gallery** opens the **Choose square image** dialog (*Select an image or upload a new one*).
+
+    The dialog always opens on **Unsorted** (*Images uploaded from this screen.*), with your organization's shared **Folders** listed below the divider in the left sidebar.
+
+    - **Pick an existing image**: Select **Unsorted** or a folder in the sidebar, then click any image tile to set it as the Square's cover image immediately and close the dialog. The Square's current cover image is marked with a checkmark; if a shelf has more images than fit on one page, click **Load more** below the grid.
+    - **Upload into a specific folder**: Select **Unsorted** or the destination folder in the sidebar, check the line under the upload button (*Upload into Unsorted* or *Upload into \<Folder\>*), and click **Upload new square image**. Uploading inside the gallery automatically resizes oversized photos (down to 2000×2000 px and 5MB) and holds the sidebar locked until the transfer finishes. Once uploaded, BeatSquares saves the new image as the Square's cover image (*Square image updated*) and highlights it in the grid — click **Close** (**X**) to return to **General**.
+
+    <Frame>
+      <img src="/images/square-general/square-image-gallery.png" alt="The Choose square image dialog showing Upload new square image, Upload into Covers, the sidebar with Unsorted, Folders, Covers, and New folder, and a cover image tile in the grid" width="896" />
+    </Frame>
+  </Step>
+  <Step title="Create or delete image folders (optional)">
+    Folders in **Choose square image** are flat (one level, no sub-folders) and shared across your whole organization:
+
+    - **Create a folder**: Click **New folder** at the bottom of the sidebar, type a name in **Folder name** (up to 64 characters; no `/`, `\`, invisible characters, or `.` / `..`), and click **Create** (or press **Enter**). BeatSquares adds and selects the new folder immediately. If you enter a name that matches an existing folder (ignoring capitalization or extra spaces), BeatSquares selects that existing folder instead of creating a second one.
+    - **Delete an empty folder**: Click the trash icon next to a folder row, then click **Delete** beside *Delete?* (or **Cancel**). Only empty folders can be deleted; if the folder you delete was selected, the gallery switches back to **Unsorted**.
+
+    Closing **Choose square image** resets the selected folder to **Unsorted** the next time you open it.
   </Step>
 </Steps>
 
@@ -69,10 +107,13 @@ On podcast Squares, the **General** tab includes a **TTS Configuration** section
   </Step>
   <Step title="Choose Provider and Model">
     - **Provider**: Select **Google** or **ElevenLabs**. Switching providers automatically selects that provider's default model and default voices (`Fenrir` and `Kore` for **Google**; `Ela - Cheerful and Happy` and `Otto` for **ElevenLabs**) and loads the provider's available voices.
-    - **Model**: Select the speech synthesis model for your chosen provider — for example, `gemini-3.8-flash-tts (default)` for **Google**, or `eleven_v4 (default)`, `eleven_v3`, or `eleven_multilingual_v2` for **ElevenLabs**.
+    - **Model**: Select the speech synthesis model for your chosen provider — `gemini-3.8-flash-tts (default)` for **Google**, or `eleven_v4 (default)`, `eleven_v3`, or `eleven_multilingual_v2` for **ElevenLabs**. If the Square already stores a model outside that list, BeatSquares keeps it selectable at the end of the **Model** dropdown so saving without changing it preserves it.
   </Step>
   <Step title="Choose Host Voice and Guest Voice">
-    Open **Host Voice** and **Guest Voice** to choose which voices read host and guest lines in your podcast episodes (for **Google**, BeatSquares lists 30 built-in voices alphabetically from `Achernar` to `Zubenelgenubi`).
+    Open **Host Voice** and **Guest Voice** to choose which voices read host and guest lines in your podcast episodes.
+
+    - For **Google**, BeatSquares lists 30 built-in voices alphabetically from `Achernar` to `Zubenelgenubi`.
+    - For **ElevenLabs**, BeatSquares loads the voices available under the active ElevenLabs API key (BeatSquares' global account, or your Square's saved custom key).
 
     <Frame>
       <img src="/images/square-general/podcast-tts-edit.png" alt="The TTS Configuration form in edit mode showing Provider set to Google, Model set to gemini-3.8-flash-tts (default), Host Voice Puck, Guest Voice Kore, the API Key field, and the Save and Cancel buttons" width="688" />
@@ -81,7 +122,7 @@ On podcast Squares, the **General** tab includes a **TTS Configuration** section
   <Step title="Enter or clear a custom API Key (optional)">
     By default, BeatSquares uses the global provider API key (*Using global*).
 
-    - **To use your own provider account** (for example, to access custom or cloned voices on that account): paste your key into **API Key** (*Leave empty to use global API key*). Click the eye icon on the right side of the field to show or hide the key while typing.
+    - **To use your own provider account** (for example, to access custom or cloned voices on ElevenLabs): paste your key into **API Key** (*Leave empty to use global API key*). Click the eye icon on the right side of the field to show or hide the key while typing. After clicking **Save**, click **Edit** again to load the voices from your newly saved ElevenLabs account in **Host Voice** and **Guest Voice**.
     - **To keep an already-saved custom key**: leave `**********` untouched in **API Key**.
     - **To remove a custom key and return to the global key**: clear **API Key** completely so the field is empty.
   </Step>
@@ -104,16 +145,23 @@ On podcast Squares, the **General** tab includes a **TTS Configuration** section
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| **Save Changes** is greyed out | **Square Name** matches the currently saved name, or a save is already in progress. | Type a different name in **Square Name** before clicking **Save Changes**. |
+| **Save Changes** is greyed out | **Square Name** matches the currently saved name, or a save is already in progress. (**Square Image** and **TTS Configuration** save on their own without using **Save Changes**.) | Type a different name in **Square Name** before clicking **Save Changes**. |
 | *Square name is required.* | **Square Name** is blank or contains only spaces. | Enter a non-empty name in **Square Name** and click **Save Changes**. |
 | *Discard unsaved changes?* when switching tabs or closing **Settings** | You changed **Square Name** without clicking **Save Changes**. | Click **Cancel** to stay and click **Save Changes**, or click **Discard** to leave without renaming the Square. |
 | *Failed to save the general settings* | The rename request failed temporarily. | Click **Save Changes** again, or reload the page and retry. |
+| *File size must be less than 5MB* under **Square Image** | You picked a file larger than 5MB with direct upload (**Click to upload square image** or **Replace**). | Resize the image under 5MB, or open **Or choose from existing square images** / **Browse gallery** and use **Upload new square image** so BeatSquares resizes it automatically. |
+| *Upload a PNG, JPEG, GIF, WebP or AVIF image* under **Square Image** | The selected file is not a supported raster image (for example, an SVG or non-image file). | Export or convert the image to PNG, JPEG, GIF, WebP, or AVIF and upload it again. |
+| *Failed to update square image* | The image uploaded, or removal was requested, but saving the new cover image on the Square failed. | Try picking the image again from **Browse gallery** (or click **Remove** again), or reload the page and retry. |
+| *Folder names cannot contain / or \\.* (or another error under **Folder name**) | The folder name is empty, longer than 64 characters, contains `/` or `\`, contains invisible characters, or is `.` or `..`. | Edit **Folder name** to use plain text within 64 characters and click **Create**. |
+| *Folder "\<name\>" already exists — selected it.* | A folder with the same name (ignoring capitalization or extra spaces) already exists in your organization. | Upload into the selected folder, or choose a distinct name for a new folder. |
+| *This folder still holds images.* when deleting a folder | Non-empty folders cannot be deleted. | Only empty folders can be removed from the sidebar. |
 | **TTS Configuration** does not appear on the **General** tab | **TTS Configuration** is only available on podcast Squares. | Open a podcast Square to configure text-to-speech settings. |
 | **Save** inside **TTS Configuration** is greyed out | The available models or voices are still loading (a spinner is shown), or a save is already in progress. | Wait for the dropdowns to finish loading, then click **Save**. |
+| *Could not fetch ElevenLabs voices. Check the API key.* under **Host Voice**, and voice dropdowns are greyed out | BeatSquares could not list voices using the active ElevenLabs API key. | Verify your custom **API Key** (or clear it to use the global key), click **Save**, and click **Edit** again to reload voices. |
 | **Provider** or **Model** shows *(not EU-only)* greyed out, or **API Key** says *This key is not used for an EU-only organization: speech is made on our own account. Remove it to generate audio.* | Your organization uses an EU-only AI processing policy, which only allows EU-routed Google speech synthesis on BeatSquares' account. | Select **Google** under **Provider** (with `gemini-3.8-flash-tts`), clear the **API Key** field if shown, and click **Save**. |
 | Changes to **TTS Configuration** disappeared after switching tabs or closing **Settings** | **TTS Configuration** has its own **Save** button and does not prompt to discard unsaved edits when you leave the tab. | Reopen **Settings** → **General** → **TTS Configuration**, click **Edit**, reapply your changes, and click **Save** inside **TTS Configuration**. |
 | *Failed to update TTS config* | Saving the TTS settings failed; edit mode stays open so your selections are kept. | Review your selections and click **Save** again, or reload the page and retry. |
-| No **Settings** button appears on your Square | Only newsletter and podcast Squares open **Settings** for every member. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to rename or update general settings on other Square formats. |
+| No **Settings** button appears on your Square | Only newsletter and podcast Squares open **Settings** for every member; WhatsApp and Instagram Tiles Squares do not show **Settings** for client accounts, and social Squares hide it from Editors. | Ask an **Admin** (for LinkedIn, X, or Bluesky Squares) or contact [support@beatsquares.com](mailto:support@beatsquares.com). |
 
 ## What's next
 
