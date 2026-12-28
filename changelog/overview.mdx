@@ -10,6 +10,41 @@ rss: true
 
 ## Recent Updates
 
+<Update label="December 28, 2026" description="Released December 28, 2026">
+{/* release:42a30467c976 */}
+
+**New Features**
+
+- **Picture credits on X and Bluesky**: A post with a stock or AI picture picked from now on ends with the picture's credit, shown under the text in the editor and counted in the length limit.
+- **Full picture credits in newsletters**: A stock or AI picture picked on the newsletter canvas or in the older newsletter editor carries its whole credit line, which cannot be left empty.
+- **Days for weekly and monthly schedules**: A weekly schedule asks for its days and a monthly one for its day of the month, so a weekly schedule no longer runs every day.
+- **Notice when a scheduled run stops early**: When a scheduled run that writes carousels or threads from one article stops after some drafts, the Square is told how many were made and why, if "Generation Failed" notifications are on.
+- **Notice for dropped styles**: A Manual Style shows "Some styles dropped" when the newsletter canvas leaves parts of it out.
+
+**Improvements**
+
+- **No posts from an outdated page**: A LinkedIn or Instagram post that a colleague changed after you opened it is not posted, scheduled or sent, and the page shows the newer version instead.
+- **Safer account disconnect**: Disconnecting a social account asks first, says how many scheduled posts will be cancelled, cancels them before the account goes, and waits while a post is going out.
+- **Late WhatsApp messages wait**: A WhatsApp message verified more than an hour after its posting time no longer goes out by itself and waits for you to schedule it again or publish it.
+- **Schedule settings only where they work**: X and Bluesky Blueprints no longer show an "On schedule" switch, and Auto-send can only be turned on for WhatsApp messages.
+- **Cancel a thread with its platform switched off**: A scheduled X or Bluesky thread can be cancelled while that platform's toggle is off.
+- **Pictures follow the picture style**: In the older newsletter editor, an inserted stock or AI picture follows the Square's picture style and can be resized and aligned like an upload.
+- **Clearer WhatsApp Publish and Schedule**: Publish and Schedule wait for each other, Escape closes the schedule dialog first, and Publish after a failed send says when that send may already have gone out.
+- **Clearer onboarding steps**: A brand that is already live no longer offers a new start, and people whose brand was removed are asked to choose a brand again.
+
+**Bug Fixes & Stability**
+
+- **Unsaved Variants are kept**: Text typed in one Variant is no longer lost when another Variant is saved in the WhatsApp, podcast and older newsletter editors.
+- **Dragged words keep their space**: A word dragged on the newsletter canvas, slides or tiles keeps its space and arrives where it is dropped, also in Safari.
+- **Pasted lines stay lines**: Several lines pasted into a bold word or a link keep their line break in the saved text.
+- **Scheduled messages on the right day**: A scheduled message goes out on the day of its slot after a retry past midnight, runs once on the night the clocks go back, and comes once per slot.
+- **Failed templates no longer hide the draft**: When every template of a scheduled run fails, the draft shows with the reason and the schedule moves on to its next time.
+- **WhatsApp pictures keep their credit**: A WhatsApp message always goes out with its picture's credit, and a text that is too long with the credit is refused with how much to shorten it.
+- **Template attributes print safely**: Code in the size, alignment or border attributes of a Template's tables, cells and pictures prints as text, and your email service's personalization tags in an attribute or style now go out.
+- **Text and spacing kept in Templates**: A changed text keeps the words inside HTML that is left out of the email, and a converted HTML Template reads margins and paddings in the order they are written.
+
+</Update>
+
 <Update label="December 25, 2026" description="Released December 25, 2026">
 {/* release:191109599f06 */}
 
