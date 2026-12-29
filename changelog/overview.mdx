@@ -11,6 +11,25 @@ rss: true
 ## Recent Updates
 
 <Update label="December 29, 2026" description="Released December 29, 2026">
+{/* release:66f0b73c73fa */}
+
+**Improvements**
+
+- **Every reason a button is disabled**: A disabled Publish, Generate post, Post or Push to Brevo button now lists all open reasons at once.
+- **Clear messages for failed generations**: Slack and Teams explain a failed generation in plain words instead of showing the raw error.
+- **Uploaded episodes stay as uploaded**: The details of an uploaded podcast episode can only be changed, and metadata only generated, after going back to editing.
+- **Onboarding texts are checked, not cut**: A text over its limit on the client onboarding page is refused with a message naming the field and the limit, instead of being shortened silently.
+
+**Bug Fixes & Stability**
+
+- **No duplicate scheduled drafts**: A Blueprint runs one scheduled run at a time, and no second run starts on a day a retry has already made a draft.
+- **Source form keeps your edits**: Unsaved changes in an open source form are no longer lost when the source list reloads.
+- **Quiz segments stay correct**: Verify says which segments still have an earlier quiz, and a pick beside a quiz no longer goes to every quiz segment.
+- **Hand-added articles reach filtered Squares**: An article added by hand gets the facets of its source, so Squares that filter by them find it.
+
+</Update>
+
+<Update label="December 29, 2026" description="Released December 29, 2026">
 {/* release:d95584cb801c */}
 
 **New Features**
