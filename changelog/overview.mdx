@@ -11,6 +11,36 @@ rss: true
 ## Recent Updates
 
 <Update label="December 29, 2026" description="Released December 29, 2026">
+{/* release:d95584cb801c */}
+
+**New Features**
+
+- **Stop a metadata run**: A podcast's metadata run can now be stopped at any time, including the first one.
+- **Last month's revenue**: Admins can enter and correct last month's revenue as well as this month's, and the Square's page shows both, each with its month.
+
+**Improvements**
+
+- **Stay on the episode after Publish**: After Publish, a podcast episode's page stays open and shows the player, or the reason when the audio failed.
+- **Publish waits for the metadata**: Publish waits until a podcast's title and show notes are written and says so, and a publish call through the API is refused until then.
+- **Block types keep their settings**: Changing a block between Heading, Paragraph and Field keeps its words, class, maximum length and style, and the editor asks before a Field drops bold, italic and links.
+- **Clearer Raw block help**: The help beside Raw blocks in the template editor now describes what the conversion actually does.
+- **Complete audit log exports**: An audit log export that is cut off now says in its last line that older entries are missing and how to get them.
+
+**Bug Fixes & Stability**
+
+- **Late audio no longer overwrites**: An audio run that was given up and finished late no longer replaces the newer audio of the episode.
+- **Voices for a typed key**: The podcast voice settings offer the voices of a typed key whether the key or the provider is chosen first.
+- **Written-out characters are kept**: Characters that a Template writes out by number or name stay those characters when the Template is converted, saved and exported.
+- **Duplicated blocks stand alone**: A block duplicated in the template editor no longer shares its changes with the original.
+- **Shared Slide styles are kept**: A new Slide with its own styles adds them to the styles all Slides of its Blueprint share, instead of replacing them.
+- **Fonts and pictures in Slide styles are stored**: A font or picture in a Slide's styles whose upload failed is stored by the next save, with a warning shown until then.
+- **Unchanged styles no longer block saving**: A style that was stored before and comes back unchanged no longer stops a post from being saved.
+- **Organization deletions in the audit log**: The "Organization settings" filter now finds Organization deletions.
+- **Engagement rate on every channel**: A Square's engagement rate now skips posts without a rate on every channel.
+
+</Update>
+
+<Update label="December 29, 2026" description="Released December 29, 2026">
 {/* release:dd66a0e3266c */}
 
 **New Features**
