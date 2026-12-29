@@ -1,21 +1,22 @@
 ---
 title: "Add a source"
-description: "Add an RSS feed, sitemap, link roundup, listing page, or personal LinkedIn profile as a content source for your organization."
+description: "Add an RSS feed, sitemap, link roundup, listing page, LinkedIn profile, or Instagram account as a content source for your organization."
 rows: [SR1]
 ---
 
-A content source brings external articles, events, press releases, or web pages into your organization so your team and Squares can turn them into media items. You can add five source types yourself under **Organization Settings** → **Sources**:
+A content source brings external articles, events, press releases, web pages, or social media posts into your organization so your team and Squares can turn them into media items. You can add six source types yourself under **Organization Settings** → **Sources**:
 
 - **RSS feed** — imports entries from an RSS or Atom feed as articles, events, or press releases.
 - **Sitemap** — crawls URLs from a sitemap (`<urlset>` or `<sitemapindex>`) as web pages, apartment listings, articles, events, or press releases.
 - **Link roundup** — reads an RSS feed of newsletter or hub issues, then scrapes the outbound third-party articles each issue links to.
 - **Listing page** — reads a single web page that links to your items (such as a newsroom or events calendar without a feed or sitemap) and scrapes every link matching a regular expression pattern.
 - **LinkedIn profile** — imports public posts from up to 20 personal LinkedIn profiles as articles.
+- **Instagram account** — imports posts published in the last 90 days by an Instagram Business or Creator account connected to your organization under **Social accounts** as social media posts (Instagram Stories are skipped).
 
-When you click **Add Source**, BeatSquares confirms *Source created successfully.*, adds the source to **Content Sources** with an **Active** badge and *Last import: Never*, and runs its first import on the next scheduled tick (unless you choose **No schedule (manual only)**). Adding a source makes it available across your organization; to feed its content into a specific Square, open that Square's **Settings** → **Sources** tab and attach the source there.
+When you click **Add Source**, BeatSquares confirms *Source created successfully.*, adds the source to **Content Sources** with an **Active** badge and *Last import: Never*, and runs its first import on the next scheduled tick (unless you choose **No schedule (manual only)**). Adding a source makes it available across your organization; to feed its content into a specific Square, open that Square's **Settings** → **Sources** tab and attach the source there (see [Choose a Square's sources](/core-features/choose-square-sources)).
 
 <Note>
-  Only **Admin** accounts see **Settings** on the Dashboard and can add content sources or attach them to Squares. Other source types — such as custom website scrapers, email sources, WordPress or JSON API feeds, Google Sheets, Contentful, or S3 imports — are set up by our team; contact [support@beatsquares.com](mailto:support@beatsquares.com) if you need one of those.
+  Only **Admin** accounts see **Settings** on the Dashboard and can add content sources or attach them to Squares. To add an **Instagram account** source, connect at least one Instagram Business or Creator account under **Organization Settings** → **Social accounts** → **Instagram** first. Other source types — such as custom website scrapers, email sources, WordPress or JSON API feeds, Google Sheets, Contentful, or S3 imports — are set up by our team; contact [support@beatsquares.com](mailto:support@beatsquares.com) if you need one of those.
 </Note>
 
 ## Add a source in Organization Settings
@@ -29,46 +30,46 @@ When you click **Add Source**, BeatSquares confirms *Source created successfully
   <Step title="Choose the source type and fill in its connection details">
     Select the **Source type** you want to add, enter a **Name \*** (at least 2 characters), and optionally enter a **Display name** (if left blank, the list shows **Name**).
 
-    Then fill in the fields for your chosen source type (see [Settings by source type](#settings-by-source-type) below for every field and option).
+    Then fill in the connection fields for your chosen source type (see [Settings by source type](#settings-by-source-type) below for every field and option).
 
     <Frame>
       ![Organization Settings open on the Sources tab with Add Source expanded for an RSS feed showing Source type, Name, Display name, Content type, and RSS feed URL](/images/add-source/sources-tab-add-source.png)
     </Frame>
   </Step>
-  <Step title="Choose the schedule, image permission, and analysis settings">
+  <Step title="Choose the schedule, image permission, and event settings">
     Review the shared settings below the connection fields:
 
     - **Schedule**: Pick how often BeatSquares should check this source, or select **No schedule (manual only)** to prevent automatic runs. Available presets are **Every 15 minutes**, **Every hour**, **Every 3 hours**, **Every 6 hours**, **Every 12 hours**, **Daily**, **Daily at 06:00**, and **Weekly** (evaluated in Europe/Berlin local time). Each source type starts with its own default schedule.
     - **Use this source's images**: Starts **off**. Switch this on only when the rights to this source's pictures are cleared. Changes apply to new generations only; existing drafts keep the images they already have.
-    - **Analysis**: Starts **off** (shown for sources that produce articles, events, or press releases; hidden for **Web page** and **Apartment listing** sitemaps). Switch this on if you want BeatSquares to enrich articles with topics, tags, user needs, genres, and a summary for curation, or score events and press releases. A Square that filters by topics or user needs requires **Analysis** switched on. Changes apply only to items arriving afterwards.
+    - **Analysis** (shown when **Content type** is **Event** or **Press release**): Starts **off**. Switch this on to have BeatSquares score each event and press release for the curation agent. Changes apply only to items arriving afterwards.
     - **District for venue address lookup** (shown only when **Content type** is **Event** or **Press release**): If this source covers events for a single district, enter both **City** and **District** so BeatSquares looks up addresses when an item names only the venue. Leave both fields empty for a source covering a whole city or wider area.
 
     <Frame>
-      ![The lower half of the Add Source form showing Feed has the full text, Auth, Schedule, Use this source's images, Analysis, Advanced settings, Facet filters, Test connection, and Add Source](/images/add-source/schedule-and-switches.png)
+      <img src="/images/add-source/schedule-and-switches.png" alt="The lower half of the Add Source form for an Event RSS feed showing Schedule, Use this source's images, Analysis, District for venue address lookup with City and District fields, Advanced settings, Facet filters, Test connection, and Add Source" width="1296" />
     </Frame>
   </Step>
   <Step title="Configure Advanced settings and Facet filters (optional)">
-    - Click **Advanced settings** to reveal type-specific options such as language overrides, URL substring filters, Firecrawl CSS selectors, per-run caps, or first-run archive behavior. Leaving **Advanced settings** collapsed applies each type's defaults.
-    - Click **Facet filters** and click **Add facet** if you want Squares to filter this source by custom values (such as a district or desk):
+    - Click **Advanced settings** (available on **RSS feed**, **Sitemap**, **Link roundup**, **Listing page**, and **LinkedIn profile**) to reveal type-specific options such as language overrides, URL substring filters, Firecrawl CSS selectors, per-run caps, or first-run archive behavior. Leaving **Advanced settings** collapsed applies each type's defaults.
+    - Click **Facet filters** and click **Add facet** if you want Squares to filter this source by custom values (such as a district or topic). **Facet filters** is available on **RSS feed**, **Link roundup**, **Listing page**, **LinkedIn profile**, **Instagram account**, and **Sitemap** sources whose **Content type** is **Article**, **Event**, or **Press release** (hidden on **Web page** and **Apartment listing** sitemaps):
       1. Enter a lowercase **Key \*** with no spaces (for example, `district`) and an optional **Display name** shown to editors when binding the source to a Square.
-      2. Choose an **Extraction** method: **Text match** (exact match in imported text) or **LLM (semantic)** (optionally add a **Description** to guide classification). **Metadata field** is disabled until the source is saved (*Fields can be picked after the source is saved.*).
+      2. Choose an **Extraction** method: **Text match** (exact match in imported text) or **LLM (semantic)** (optionally add a **Description** to guide classification). **Metadata field** is disabled on the create form (*Fields can be picked after the source is saved.*); after saving, reopen the source to add a **Metadata field** facet on sources whose items carry fields (for example, **Media type** on an **Instagram account** source).
       3. Type each allowed value into **Values** and press **Enter** (or comma). Values are tagged onto newly imported items, not retroactively.
   </Step>
   <Step title="Test the connection (optional)">
     For **RSS feed**, **Sitemap**, **Link roundup**, and **Listing page** sources, you can click **Test connection** to dry-run your current unsaved configuration against a live, publicly reachable URL without saving anything.
 
-    - **RSS feed**, **Sitemap**, and **Link roundup** preview fetched entries, URLs, or outbound links (plus any warnings if URL filters dropped entries).
-    - **Listing page** lists every link your regular expression matched, how many links were not matched or skipped as off-domain/duplicate, how many URLs the first run would load, and the commonest shapes among links your pattern left out so you can refine the regex.
+    - **RSS feed**, **Sitemap**, and **Link roundup** preview fetched articles, URLs (with `lastmod` dates where present), or outbound links, along with a sample enrichment preview and any warnings if URL filters dropped entries.
+    - **Listing page** lists every link your regular expression matched, how many links were not matched or skipped as off-domain or duplicate, how many URLs the first run would load, and *Commonest shapes among the links not matched:* so you can refine the regex.
 
-    Testing is optional — you can save a source without running **Test connection** first. **LinkedIn profile** sources do not have a **Test connection** button.
+    Testing is optional — you can save a source without running **Test connection** first. **LinkedIn profile** and **Instagram account** sources do not have a **Test connection** button.
   </Step>
   <Step title="Save the source">
     Click **Add Source** at the bottom right of the form.
 
-    A confirmation message (*Source created successfully.*) appears, the form collapses, and your new source appears under **Content Sources** with an **Active** badge and *Last import: Never*.
+    A confirmation message (*Source created successfully.*) appears, the form collapses and resets its fields, and your new source appears under **Content Sources** with an **Active** badge and *Last import: Never*.
 
     <Frame>
-      ![The Content Sources list showing newly added RSS feed, Listing page, Sitemap, Link roundup, and LinkedIn profile sources, each marked Active with Last import: Never](/images/add-source/sources-list-active.png)
+      <img src="/images/add-source/sources-list-active.png" alt="The Content Sources list showing newly added RSS feed, Instagram account, Link roundup, LinkedIn profile, Sitemap, and Listing page sources, each marked Active with Last import: Never" width="1296" />
     </Frame>
 
     If you switch to another tab or close **Organization Settings** before clicking **Add Source**, BeatSquares prompts *Discard unsaved changes?* — click **Cancel** to keep editing or **Discard** to drop the form.
@@ -81,7 +82,7 @@ When you click **Add Source**, BeatSquares confirms *Source created successfully
 
 Default schedule: **Every 12 hours**.
 
-- **Content type \***: **Article** (default), **Event**, or **Press release**.
+- **Content type \***: **Article** (default), **Event**, or **Press release**. Choosing **Event** or **Press release** reveals **Analysis** and **District for venue address lookup**.
 - **RSS feed URL \***: Full `http://` or `https://` feed address.
 - **Feed has the full text**: Starts **off**. Switch **on** when the feed already contains the complete article text (BeatSquares stores the feed's text without fetching each article page). Leave **off** for teaser feeds so BeatSquares scrapes each linked page.
 - **Auth**: **None** (default), **Basic Auth** (**Username** and **Password**), or **API Key** (**Header name**, defaulting to `X-API-Key`, and **API key value**).
@@ -90,17 +91,21 @@ Default schedule: **Every 12 hours**.
   - **Include Url Patterns** / **Exclude Url Patterns**: Plain-text substrings (not regular expressions) — press **Enter** after each value. Exclude wins over include.
   - **Firecrawl**: Optional CSS **Include selectors** and **Exclude selectors** (used when **Feed has the full text** is off).
   - **Images from the article page**: Starts **off**. For article feeds with **Feed has the full text** off, takes images from the scraped page when a feed entry carries no image. Verify that the page's first image is the article photo, not a site logo.
+  - **CSS class of the image credit**: Optional CSS class of the element holding the photo credit inside a `<figcaption>` under an image. When set, an image taken from the article page gets both the caption and credit shown under it; leave blank to use the image's alt text as caption. Applies to new articles only.
   - **Additional Urls**: Extra feed URLs to fetch and merge alongside the primary feed (press **Enter** after each URL).
   - **Enrichment Concurrency**: Concurrent scrapes per run (`1`–`10`, default `5`, used when **Feed has the full text** is off).
   - **Max Entries Per Run**: Per-run scrape cap (`1`–`10000`, default `50`, used when **Feed has the full text** is off).
   - **Auto-reschedule when pending**: Starts **on**. Automatically queues another run when **Max Entries Per Run** is hit.
   - **Roundup section**: For newsletter feeds whose issues stay one article with structured entries, enter the exact heading of the section holding the entries. Leave blank for regular feeds.
+  - **Other headings of the roundup section**: If some issues use a different exact heading for the same roundup section (for example, a weekend heading), list those alternative headings one per line. Applies to new issues only.
 
 ### Sitemap
 
 Default schedule: **Daily at 06:00**. Each sitemap URL can be added only once per organization.
 
 - **Content type \***: **Web page** (default), **Apartment listing**, **Article**, **Event**, or **Press release**.
+  - **Facet filters** is shown for **Article**, **Event**, and **Press release** (hidden for **Web page** and **Apartment listing**).
+  - **Analysis** and **District for venue address lookup** are shown for **Event** and **Press release**.
 - **Sitemap URL \***: Full `http://` or `https://` URL of a `<urlset>` or `<sitemapindex>` XML file.
 - **Auth**: **None** (default), **Basic Auth**, or **API Key**.
 - **Advanced settings**:
@@ -126,7 +131,7 @@ Default schedule: **Daily at 06:00**. Crawls a newsletter or hub RSS feed and im
 - **Advanced settings**:
   - **Include Url Patterns** / **Exclude Url Patterns**: Plain-text substrings applied to outbound article URLs.
   - **Firecrawl**: Optional CSS **Include selectors** and **Exclude selectors**.
-  - **Max Issues Per Run**: Number of hub pages crawled per run, newest first (leave empty to use the default).
+  - **Max Issues Per Run**: Number of issues read per run, newest first (leave empty to read the five newest; remaining issues follow on later runs).
   - **Max Urls Per Run**: Outbound article scrapes per run (`1`–`10000`, default `200`).
   - **Auto-reschedule when pending**: Starts **on**.
   - **Concurrency**: Concurrent scrapes per run (`1`–`20`, default `5`).
@@ -136,7 +141,7 @@ Default schedule: **Daily at 06:00**. Crawls a newsletter or hub RSS feed and im
 
 Default schedule: **Daily at 06:00**. Reads one page per run and scrapes every link matching your regular expression. Pages that paginate or load more on scroll yield only the links visible on that page.
 
-- **Content type \***: **Article** (default), **Event**, or **Press release**.
+- **Content type \***: **Article** (default), **Event**, or **Press release**. Choosing **Event** or **Press release** reveals **Analysis** and **District for venue address lookup**.
 - **Listing page URL \***: Full `http://` or `https://` address of the page that lists the item links.
 - **URL pattern (regex) \***: Regular expression (up to 500 characters) matched against each link as the page carries it (for example, `/events/[0-9]+/$`).
 - **Query string of the stored URL**: Controls how BeatSquares normalizes query parameters on matched links (URL fragments are always stripped):
@@ -150,7 +155,7 @@ Default schedule: **Daily at 06:00**. Reads one page per run and scrapes every l
 </Frame>
 
 - **Advanced settings**:
-  - **Language** (for **Article** sources): Leave at **Auto-detect** unless overriding the language of an **Article** listing page (**German**, **English**, or **Danish**).
+  - **Language** (shown for **Article** sources only): **Auto-detect** (default), **German**, **English**, or **Danish**.
   - **Firecrawl**: Optional CSS **Include selectors** and **Exclude selectors**.
   - **Max Urls Per Run**: Scrapes per run (`1`–`10000`, default `200`).
   - **Auto-reschedule when pending**: Starts **on**.
@@ -160,7 +165,7 @@ Default schedule: **Daily at 06:00**. Reads one page per run and scrapes every l
 
 ### LinkedIn profile
 
-Default schedule: **Every hour**. Imports posts from personal LinkedIn profiles as articles.
+Default schedule: **Every hour**. Imports public posts from personal LinkedIn profiles as articles.
 
 - **LinkedIn profile URLs \***: Type each personal profile URL (for example, `https://www.linkedin.com/in/jordan-ellis/`) and press **Enter** to add it as a chip. You can add between 1 and 20 personal profiles per source. Company page URLs (`/company/...`) are not supported here. Tracking parameters are stripped and a trailing slash is added automatically on save.
 - **Advanced settings**:
@@ -173,11 +178,27 @@ After saving, click the source row in **Content Sources** to view each profile's
   ![An expanded LinkedIn profile source showing the Waiting for first import status card for the normalized profile URL and the profile chip under LinkedIn profile URLs](/images/add-source/linkedin-profile-status.png)
 </Frame>
 
+### Instagram account
+
+Default schedule: **Every hour**. Imports posts published in the last 90 days by one of your organization's connected Instagram Business or Creator accounts as social media posts (Instagram Stories are skipped). Later imports update edited captions in place without creating duplicates.
+
+- **Instagram account \***: Click **Choose an account** and pick one of the Instagram accounts connected under **Organization Settings** → **Social accounts** → **Instagram**. Accounts are listed by their display name (or handle if no display name is set); an account whose connection needs re-authorization shows `— reconnect needed`.
+- **Use this source's images**: Starts **off**. Switch **on** when the rights to this account's post pictures are cleared so newsletter slots and other previews can show the post's pictures alongside its caption.
+- **Facet filters**: Available on create with **Text match** and **LLM (semantic)**. After saving, reopen the source to add a **Metadata field** facet on **Media type** (for example, image, carousel, or video).
+
+<Frame>
+  <img src="/images/add-source/instagram-account-form.png" alt="The Add Source form configured for an Instagram account showing Source type Instagram account, Name Coastal Daily Instagram, Instagram account dropdown set to Coastal Daily, Schedule Every hour, and Use this source's images" width="1296" />
+</Frame>
+
 ## If it did not work
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
 | No **Settings** button appears on the Dashboard | Only **Admin** accounts can open **Organization Settings** and add content sources. | Ask an Admin in your organization to add the source, or to upgrade your role under **Settings** → **Users**. |
+| **No Instagram account connected** (*Connect one under Social accounts in these settings first, then choose it here.*) | Your organization has not connected an Instagram Business or Creator account yet. | Open the **Social accounts** tab in **Organization Settings**, select **Instagram**, connect your account, then return to **Sources** → **Add Source**. |
+| *Choose a connected Instagram account.* | You clicked **Add Source** for an **Instagram account** source without selecting an account in **Instagram account \***. | Pick an account from **Instagram account \*** (or connect one under **Social accounts** → **Instagram** first), then click **Add Source**. |
+| **Failed to load accounts** (*Close and reopen settings to retry.*) | The form could not load your organization's connected Instagram accounts. | Close **Organization Settings** and reopen **Settings** → **Sources** to retry. |
+| Account shows `— reconnect needed` in **Instagram account \***, or *This Instagram account is not connected to this organization. Connect it under the organization's social accounts first, then choose it for this source.* | The Instagram account's authorization expired or the account was disconnected before you saved. | Open **Organization Settings** → **Social accounts** → **Instagram** to reconnect the account, then select it again in **Add Source**. |
 | *url: field required* or *field required* under the URL field | The required feed, sitemap, or listing page URL was left blank. | Enter the full `http://` or `https://` URL and click **Add Source** again. |
 | *url must start with http:// or https://* | The URL is missing its protocol or uses a protocol other than HTTP(S). | Start the URL with `https://` or `http://`. |
 | *A sitemap source with this URL already exists in this organization* | Your organization already has an active or deactivated sitemap source using that exact URL. | Open and update the existing sitemap source in **Content Sources** instead of adding a duplicate, or delete the old one first. |
@@ -188,6 +209,13 @@ After saving, click the source row in **Content Sources** to view each profile's
 | *profile_urls: List should have at least 1 item after validation, not 0* | No personal LinkedIn profile URL chip was added before clicking **Add Source** (or text was typed without pressing **Enter**). | Paste a personal profile URL into **LinkedIn profile URLs \***, press **Enter** so it turns into a chip, and click **Add Source** again. |
 | *Value error, Enter a personal LinkedIn profile URL: https://www.linkedin.com/in/name/* | A URL in **LinkedIn profile URLs \*** is not an `https://` personal LinkedIn `/in/` profile (for example, it is a `/company/` page or another site). | Remove the invalid chip, paste a personal LinkedIn `/in/` profile URL starting with `https://`, press **Enter**, and click **Add Source**. |
 | *Enter a URL before testing the connection.* | You clicked **Test connection** while the URL field was empty. | Enter the feed, sitemap, or listing page URL first, then click **Test connection**. |
-| *Failed to fetch feed. Check URL and authentication settings.*, *Failed to fetch sitemap. Check URL and authentication settings.*, *No entries found in feed...*, *No URLs found in sitemap...*, or *Could not scrape the listing page (...). Try adjusting the selectors.* | BeatSquares could not reach the URL, received an empty or non-feed/non-sitemap response, or could not extract content with the current selectors. | Check the URL for typos, confirm it is publicly reachable (or add **Auth** credentials for feeds/sitemaps), and adjust **Firecrawl** selectors under **Advanced settings** if needed. |
+| *Failed to fetch feed. Check URL and authentication settings.*, *Failed to fetch sitemap. Check URL and authentication settings.*, *No entries found in feed...*, *No issues found in feed...*, *No URLs found in sitemap...*, or *Could not scrape the listing page (...). Try adjusting the selectors.* | BeatSquares could not reach the URL, received an empty or non-feed/non-sitemap response, or could not extract content with the current selectors. | Check the URL for typos, confirm it is publicly reachable (or add **Auth** credentials for feeds/sitemaps), and adjust **Firecrawl** selectors under **Advanced settings** if needed. |
 | *You do not have permission to perform this action.* | Your account does not have Admin permissions for this organization. | Ask an Admin in your organization to add the source. |
 | *Failed to load sources* (*Please close and reopen settings to retry.*) | The Sources tab failed to load your organization's sources. | Close **Organization Settings** and click **Settings** → **Sources** again. |
+
+## Next steps
+
+- [Choose a Square's sources](/core-features/choose-square-sources) to attach your new source to one or more Squares and tick facet filter values.
+- [Change a source](/core-features/change-a-source) to adjust its schedule, URL filters, facets, or switch it off later.
+- [Allow or withhold a source's images](/core-features/allow-or-withhold-a-sources-images) for how **Use this source's images** behaves across drafts and channels.
+- [Delete a source](/core-features/delete-a-source) to remove a source you no longer need.
