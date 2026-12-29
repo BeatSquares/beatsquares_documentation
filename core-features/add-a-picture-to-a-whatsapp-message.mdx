@@ -1,6 +1,6 @@
 ---
 title: "Add a picture to a WhatsApp message"
-description: "Attach, replace, or remove a picture on a WhatsApp message, check the 4,096-character limit with automatic picture credits, and see how BeatSquares prepares images for delivery."
+description: "Attach, generate, upload, replace, or remove a picture on a WhatsApp message from any of the six Message image tabs, check the 4,096-character limit with automatic picture credits, and see how BeatSquares prepares images for delivery."
 rows: [W5]
 ---
 
@@ -10,12 +10,12 @@ You can attach one picture to a WhatsApp message, replace it, or remove it befor
 
 - **In the Square's list:** Saving a picture sets it as the message card's thumbnail in your Square's list. Removing the picture removes the thumbnail.
 - **Verification:** Adding, replacing, or removing a picture on a **Verified** message automatically sets it back to **Draft** so it can be reviewed again before sending.
-- **Delivery format:** WhatsApp only displays JPEG and PNG photos cleanly. When BeatSquares sends your message to a WhatsApp channel, JPEG and PNG images up to 1,600 px on the longest side are sent as they are; other formats (including WebP, AVIF, and HEIC) and larger images are converted to JPEG (up to 1,600 px) automatically so readers never see a broken placeholder.
+- **Delivery format:** WhatsApp only displays JPEG and PNG photos cleanly. When BeatSquares sends your message to a WhatsApp channel, it strips known CDN resize parameters and sends JPEG and PNG images up to 1,600 px on the longest side as they are; other formats (including WebP, AVIF, and HEIC) and larger images are converted to JPEG (up to 1,600 px, with transparency placed on white) automatically so readers never see a broken placeholder.
 - **Cross-posting and RSS feeds:** Cross-posted copies carry the attached picture and any automatic picture credit. On a Square set up to publish as an RSS feed, the picture is included as the item's media enclosure (with any automatic credit appended to the item's text).
-- **WhatsApp polls:** Pictures apply to regular WhatsApp messages only — WhatsApp polls are sent without images.
+- **WhatsApp polls:** Pictures apply to regular WhatsApp messages only — WhatsApp polls are sent without images, and their editor does not show an image button.
 
 <Note>
-  Any **Editor** or **Admin** can add, replace, or remove a picture on a WhatsApp message, as long as the message is not locked by a schedule, currently **Sending**, or already **Published**.
+  Any **Editor** or **Admin** can add, replace, or remove a picture on a WhatsApp message, as long as the message is not locked by a schedule, currently **Sending**, or already **Published**. On WhatsApp Squares where BeatSquares staff have turned on suggested Pexels pictures, a newly generated message with text and no usable source photo may arrive with a suggested square Pexels photo and credit already attached — you can keep, replace, or remove it like any other picture.
 </Note>
 
 ## Add a picture to a message
@@ -30,26 +30,51 @@ You can attach one picture to a WhatsApp message, replace it, or remove it befor
   </Step>
   <Step title="Open the Message image dialog">
     Click the **Image** button (the picture icon; hovering shows **Image**) at the right end of the toolbar. The **Message image** dialog opens (*Choose the image sent with this message*).
+
+    When your message's source article carries at least one usable photo, the dialog opens on the **Segment** tab automatically; otherwise (for example, on a **Write from scratch** message, an article with no photos, or an article whose photos are all withheld), it opens on **AI Generate**.
   </Step>
-  <Step title="Choose a picture">
-    Pick a picture from either **AI Generate** or **URL**:
+  <Step title="Choose a picture from any tab">
+    Pick a picture from any of the six tabs in **Message image**:
 
-    - **AI Generate:** Lists the AI-generated images available for this message, each marked `Bild mit KI unterstützt` in the top-left corner. Click **Show full prompt** beneath a card if you want to read the prompt used to render it. Click any image tile to attach it immediately.
-
-      <Frame>
-        <img src="/images/whatsapp-picture/message-image-ai.png" alt="The Message image dialog open on the AI Generate tab showing two square AI-generated image tiles marked Bild mit KI unterstützt and Cancel in the footer" width="960" />
-      </Frame>
-
-    - **URL:** Open the **URL** tab, paste an `http://` or `https://` image link into **Image URL** under **Add an image by link**, wait a moment for the preview box below to confirm the image loads, and click **Add image**.
+    - **Segment:** Appears whenever the message's source content carries photos. Click any photo tile to attach it immediately. Photos from a Data Source whose **Use this source's images** setting is turned off still appear here, greyed out and disabled with *Image rights not cleared for this source* (see [Allow or withhold a source's images](/core-features/allow-or-withhold-a-sources-images)).
 
       <Frame>
-        <img src="/images/whatsapp-picture/url-preview.png" alt="The Add an image by link card on the URL tab showing a pasted image URL, the enabled Add image button, the Save a copy to your library switch turned off, and a live preview of the image below" width="576" />
+        <img src="/images/whatsapp-picture/message-image-segment.png" alt="The Message image dialog open on the Segment tab showing all six tabs and two selectable photos from the source article with captions and plus badges" width="960" />
       </Frame>
 
-    The dialog closes as soon as you pick a picture, and the picture appears at the top of the message bubble.
+    - **AI Generate:** Lists the square AI-generated images available for this message, each marked `Bild mit KI unterstützt` in the top-left corner.
+      - **Pick an existing AI image:** Click any image tile to attach it immediately. Click **Show full prompt** beneath a card to read the prompt used to render it (press `Escape` or click outside to close the prompt popover without closing **Message image**).
+      - **Generate three new square AI images:** Type what you want the image to show in **New image subject** and click **Generate**. BeatSquares shows *Generating 3 images — they'll appear here shortly.* and displays three `Generating…` placeholders — you can close the dialog while they render (*You can close the image library. The images keep being made.*). Once at least one finishes, the new set replaces the message's previous AI images. A note under the field states whether your Square's configured client style or BeatSquares' neutral editorial default style applies automatically.
+      - **Refine one AI image:** Type an instruction into **Edit feedback** beneath a tile (for example, *make it brighter*) and click **Edit**. BeatSquares shows *Applying your edit — a new image will appear here shortly.* and appends the edited picture as an extra tile while keeping the existing ones.
+
+      <Frame>
+        <img src="/images/whatsapp-picture/message-image-ai.png" alt="The Message image dialog open on the AI Generate tab showing the New image subject field, Generate button, automatic style note, and two square AI-generated image tiles marked Bild mit KI unterstützt" width="960" />
+      </Frame>
+
+    - **Pexels:** Type a search phrase in **Search Pexels** and click **Search** (or press `Enter`) to browse square stock photos (16 per page; click **Load more** below the grid for additional pages). Click any tile to attach it immediately — BeatSquares attaches the photographer's credit automatically.
+
+    - **Upload:** Optionally choose **Unsorted** or an organization folder in the left sidebar (the line inside the dropzone confirms *Upload into …*), then drag and drop a `PNG`, `JPEG`, `GIF`, `WebP`, or `AVIF` file onto **Drag & drop images here** — or click to **browse** your files. Files can be up to **5 MB** and **2000 × 2000 px** (larger images are resized automatically in your browser before uploading). Once uploaded, the picture attaches automatically and is filed into that shelf of your **Library**.
+
+    - **URL:** Paste an `http://` or `https://` image link into **Image URL** under **Add an image by link** and wait a moment for the preview box below to confirm the image loads:
+      - **Use the original link:** Leave **Save a copy to your library** switched off (*Uses the original link. Nothing is saved.*) and click **Add image**.
+      - **Save a copy into your Library:** Switch on **Save a copy to your library** (requires an `https://` link). The left folder sidebar unlocks so you can pick **Unsorted** or a folder (*Save into …*), and the button changes to **Save and add**. Click **Save and add** to store a copy in that folder and attach BeatSquares' copy to your message.
+
+      <Frame>
+        <img src="/images/whatsapp-picture/url-preview.png" alt="The Message image dialog open on the URL tab showing a pasted image URL, Save a copy to your library switched on, Harbor photos selected in the folder sidebar with Save into Harbor photos, the enabled Save and add button, and a live preview below" width="960" />
+      </Frame>
+
+    - **Library:** Browse **Unsorted** (*Images uploaded from this screen.* — images uploaded without a folder in WhatsApp) or any organization-wide folder under **Folders** (shared across newsletters, LinkedIn, Instagram, WhatsApp, X, and Bluesky), then click any tile to attach it immediately (click **Load more** if a shelf has multiple pages).
+      - **Shared folder selection:** **Library**, **Upload**, and **URL** (with **Save a copy to your library** on) share the selected folder while **Message image** is open, and reset to **Unsorted** when the dialog closes.
+      - **Create or delete a folder:** Click **New folder** at the bottom of the sidebar, enter a **Folder name** (up to 64 characters, no `/` or `\`, and not `.` or `..`), and click **Create** (entering a name that differs only in capitalization or spacing opens the existing folder). To remove an **empty** folder, click the trash icon next to its name and confirm **Delete** beside *Delete?*.
+
+      <Frame>
+        <img src="/images/whatsapp-picture/message-image-library.png" alt="The Message image dialog open on the Library tab showing Unsorted selected in the left sidebar, Harbor photos under Folders, New folder at the bottom, and an uploaded photo tile in the grid" width="960" />
+      </Frame>
+
+    The dialog closes as soon as you pick or upload a picture, and the picture appears at the top of the message bubble.
   </Step>
   <Step title="Check the credit and character count, then save">
-    Review how the picture looks above your text in the green message bubble. If the picture carries an automatic credit (such as `Bild mit KI unterstützt`), BeatSquares displays it beneath your text and includes it in the character count against WhatsApp's 4,096-character limit.
+    Review how the picture looks above your text in the green message bubble. If the picture carries an automatic credit (`Bild mit KI unterstützt` from **AI Generate** or `Foto: <photographer> / Pexels` from **Pexels**), BeatSquares displays it beneath your text and includes it — along with the blank line before it — in the character count against WhatsApp's **4,096-character** limit.
 
     <Frame>
       <img src="/images/whatsapp-picture/editor-with-picture.png" alt="A WhatsApp message in edit mode showing the variant selector and toolbar with Exit, Save, and Image buttons above a green message bubble containing the attached photo, message text, Bild mit KI unterstützt credit line, and 279/4096 character counter" width="610" />
@@ -57,7 +82,7 @@ You can attach one picture to a WhatsApp message, replace it, or remove it befor
 
     Click **Save** (the disk icon) in the toolbar to store the picture on the message — or click **Exit** (the **X** icon) or press `Escape` to discard unsaved picture changes.
 
-    On a message with multiple variants (**Variant 1**, **Variant 2**, **Variant 3**), saving a picture on the active variant stores it on the message, and any other variant that does not have its own picture shows it as well.
+    **Messages with multiple variants (Variant 1, Variant 2, Variant 3):** Each variant can hold its own picture and credit. Saving a picture on the active variant stores it on that variant and on the message, and any other variant that does not have its own picture falls back to showing it as well. If you changed a picture or text on more than one variant in the same edit session and click **Save**, BeatSquares saves only the active variant, displays *Not saved yet: Variant N. Save each Variant on its own.*, and keeps edit mode open so you can switch to each remaining variant and click **Save** (or **Exit** to discard it).
   </Step>
 </Steps>
 
@@ -68,25 +93,26 @@ You can attach one picture to a WhatsApp message, replace it, or remove it befor
     Open the message, click **Edit** (the pencil icon), and click the **Image** button (the picture icon) in the toolbar.
   </Step>
   <Step title="Pick a replacement or remove the current picture">
-    - **Replace the picture:** Select another tile on **AI Generate**, or paste a new link on **URL** and click **Add image**. The new picture replaces the previous one immediately, and its automatic credit (if any) updates to match the newly chosen picture.
+    - **Replace the picture:** Choose another picture from **Segment**, **AI Generate**, **Pexels**, **Upload**, **URL**, or **Library**. The new picture replaces the previous one immediately, and its automatic credit (if any) updates — or disappears if you switch to a picture with no automatic credit.
     - **Remove the picture:** Click **Remove image** at the bottom left of the **Message image** dialog (shown only when a picture is already attached). The dialog closes and the message returns to text only.
 
     <Frame>
-      <img src="/images/whatsapp-picture/message-image-with-remove.png" alt="The Message image dialog opened for a message that already has a picture, showing the Remove image button at the bottom left and Cancel at the bottom right" width="960" />
+      <img src="/images/whatsapp-picture/message-image-with-remove.png" alt="The Message image dialog opened for a message that already has a picture, showing all six tabs, the source article photo on Segment, Remove image at the bottom left, and Cancel at the bottom right" width="960" />
     </Frame>
   </Step>
   <Step title="Save your change">
-    Click **Save** (the disk icon) in the toolbar to keep the replacement or removal, or click **Exit** (the **X** icon) to revert to the previously saved picture.
+    Click **Save** (the disk icon) in the toolbar to keep the replacement or removal, or click **Exit** (the **X** icon) or press `Escape` to revert to the previously saved picture.
   </Step>
 </Steps>
 
 ## Character limit, credits, and sending
 
 - **4,096-character limit:** Every WhatsApp message has a 4,096-character cap — the same limit whether or not a picture is attached. Each emoji counts as one character.
-- **Automatic picture credits:** An AI-generated picture carries the automatic credit `Bild mit KI unterstützt` (and a stock photo from Pexels carries `Foto: <photographer> / Pexels`, or `Foto: Pexels` when no photographer is named). Pictures added by **URL** carry no automatic credit.
-- **How credits are counted and sent:** BeatSquares shows any automatic credit beneath your message inside the bubble and sends it as the caption's last line after a blank line. That blank line and credit line count toward the 4,096-character limit — for example, `Bild mit KI unterstützt` uses 25 characters. Removing the picture or replacing it with an uncredited link drops the credit line and frees those characters right away.
+- **Automatic picture credits:** An **AI Generate** picture carries the automatic credit `Bild mit KI unterstützt`, and a **Pexels** stock photo carries `Foto: <photographer> / Pexels` (or `Foto: Pexels` when no photographer is named). Pictures from **Segment**, **Upload**, **URL**, and **Library** carry no automatic credit.
+- **How credits are counted and sent:** BeatSquares shows any automatic credit beneath your message inside the bubble and sends it as the caption's last line after a blank line. That blank line and credit line count toward the 4,096-character limit — for example, `Bild mit KI unterstützt` uses 25 characters. If the total exceeds 4,096 characters, the counter displays *• Message too long* and **Save**, **Verify**, **Schedule**, and **Publish** stay disabled until you shorten the text or replace or remove the credited picture.
 - **Text required on WhatsApp channels:** A WhatsApp channel requires message text even when a picture is attached. You can save an image-only draft while working on it, but **Schedule** and **Publish** stay disabled with *Write a message first* until you add text. On a Square set up as an RSS feed, an image without text can be published on its own.
-- **After publishing:** Once a message is **Published**, opening it shows a read-only view of the sent picture, message text, credit line, and send timestamp.
+- **If a colleague saves a newer picture while your page is open:** BeatSquares only saves, verifies, schedules, or publishes the picture you actually saw on screen. If a colleague saved a different picture on the same message or variant after you opened the page, clicking **Save**, **Verify**, **Schedule**, or **Publish** is refused with *A newer picture was saved after you opened this page, so yours was not saved, verified or sent. Check the new picture, then try again.* (and *The picture you chose was not saved. Choose it again.* if your own unsaved pick leaves the card). BeatSquares reloads your colleague's picture onto the card so you can review it before trying again.
+- **After publishing:** Once a message is **Published**, opening it shows a read-only view of the sent picture, message text, credit line, character count, and send timestamp.
 
 <Frame>
   <img src="/images/whatsapp-picture/published-with-picture.png" alt="A read-only published WhatsApp message bubble displaying the sent photo, message text, Bild mit KI unterstützt credit line, 279/4096 character counter, and delivery timestamp" width="480" />
@@ -96,13 +122,21 @@ You can attach one picture to a WhatsApp message, replace it, or remove it befor
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| The **Image** button does not appear in the toolbar | The message is open in view mode; the picture control is only shown while editing. | Click **Edit** (the pencil icon) first, then click the **Image** button. |
+| The **Image** button does not appear in the toolbar | The message is open in view mode, or the item is a WhatsApp poll (which cannot carry a picture). | On a regular message, click **Edit** (the pencil icon) first, then click the **Image** button. |
 | **Edit** is greyed out, and a notice says *This message is scheduled for dd.MM.yyyy HH:mm. Cancel the schedule to change it.* | Scheduled messages are locked against text and picture edits until their schedule is cancelled. | Click **Cancel schedule** in the bottom bar to unlock the message, change or remove the picture and click **Save**, then schedule it again. |
 | **Edit** is greyed out with *This message is being sent. Wait until sending finishes.*, or no **Edit** button appears on a **Published** message | Messages currently being sent or already delivered to WhatsApp cannot be edited. | Wait for **Sending** to finish, or create a new message if you need to send a different picture. |
+| **Segment** tab does not appear in **Message image**, or a photo on **Segment** is greyed out with *Image rights not cleared for this source* | Either the message has no source article with images (for example, a **Write from scratch** message), or the article's Data Source has **Use this source's images** turned off. | Pick a picture from **AI Generate**, **Pexels**, **Upload**, **URL**, or **Library** instead, or ask an Admin to check rights and turn on **Use this source's images** under **Settings** → **Sources** for future messages. |
 | **Remove image** does not appear in **Message image** | The message does not currently have a picture attached. | Click **Cancel** to close the dialog, or pick a picture to attach one. |
-| **URL** tab shows *That link didn’t load an image. Check the address.*, or **Add image** stays greyed out | The link is not a valid `http://` or `https://` address, or the server did not return a loadable image for the preview. | Make sure the address starts with `https://` and points directly to an image file rather than a web page. |
-| **AI Generate** shows *No AI images yet. Enter a subject and generate one.* | No AI-generated images are stored for this message yet. | Switch to the **URL** tab to paste an image link, or use another available image source. |
-| Character counter shows *• Message too long*, or **Verify**, **Schedule**, or **Publish** is greyed out with *The message is over the character limit* (or a warning says *WhatsApp messages are limited to 4096 characters, the image's credit included; this one is ….*) | Your message text — including the blank line and automatic picture credit, when present — exceeds WhatsApp's 4,096-character limit. | Shorten the message text, or replace or remove the credited picture, then click **Save**. |
+| **AI Generate** shows *No AI images yet. Enter a subject and generate one.* or *Enter a subject to generate an image.* | No AI images have been generated for this message yet, or **Generate** was clicked with an empty subject box. | Type what you want the picture to show in **New image subject** and click **Generate**. |
+| Clicking **Generate** or **Edit** on **AI Generate** shows *Waits until generating is done* | A new set of 3 AI images is already being generated for this message. | Wait for the `Generating…` placeholders to finish, then generate or edit again. |
+| **Pexels** shows *Enter a search term.*, *No results — try another search.*, *Pexels is rate-limiting requests — try again in a moment.*, or *Pexels image search is unavailable right now.* | No phrase was entered, no photos matched, or Pexels could not be reached right now. | Enter a broader search phrase and click **Search**, or try again in a moment / use another tab. |
+| Uploading shows toast *Skipped files that are not PNG, JPEG, GIF, WebP or AVIF images* | One or more dropped files were in an unsupported format (such as SVG or PDF). | Convert or export the picture as `PNG`, `JPEG`, `GIF`, `WebP`, or `AVIF` and upload it again. |
+| **URL** tab shows *That link didn’t load an image. Check the address.*, *Only https:// links can be saved to your library.*, or **Add image** stays greyed out | The link is not a valid `http://` or `https://` address, does not point directly to a loadable image, or uses `http://` while **Save a copy to your library** is turned on. | Use an `https://` address pointing directly to an image file rather than a web page. |
+| Folder sidebar is dimmed on **URL** with *Turn on Save a copy to your library to choose a folder.* | **Save a copy to your library** is off, so nothing is being saved to a folder. | Switch on **Save a copy to your library** to choose a destination folder and click **Save and add**. |
+| Deleting a folder shows *This folder still holds images.* (or creating a folder refuses a name with `/`, `\`, over 64 characters, invisible characters, or `.` / `..`) | Folders are single-level (1–64 visible characters) and only empty folders can be deleted. | Use a valid single-level folder name, or delete only folders that contain no images. |
+| Character counter shows *• Message too long*, and **Save**, **Verify**, **Schedule**, and **Publish** are greyed out (with *The message is over the character limit*) | Your message text — including the blank line and automatic picture credit, when present — exceeds WhatsApp's 4,096-character limit. | Shorten the message text, or replace or remove the credited picture, then click **Save**. |
+| Warning toast says *Not saved yet: Variant N. Save each Variant on its own.* and edit mode stays open | You changed pictures or text on more than one variant before clicking **Save**. | Switch to the named variant and click **Save** to keep its changes, or click **Exit** to discard them. |
+| Warning toast says *A newer picture was saved after you opened this page, so yours was not saved, verified or sent. Check the new picture, then try again.* | A colleague saved another picture on the same message or variant while your page was open; BeatSquares reloaded their picture onto the card. | Review the reloaded picture on the card, then pick your picture again (if needed) and click **Save**, **Verify**, **Schedule**, or **Publish**. |
 | **Schedule** and **Publish** are greyed out with *Finish editing the message first* | Edit mode is still open after adding or changing a picture. | Click **Save** (the disk icon) to keep your change, or **Exit** (the **X** icon) to discard it. |
 | **Schedule** and **Publish** are greyed out with *Write a message first* | The message has a picture attached but no text; a WhatsApp channel requires caption text alongside a picture. | Click **Edit**, write your message text, and click **Save**. |
 | Error toast says *The image's credit could not be saved, so it would be sent without one. Pick it again.* | BeatSquares could not record the automatic credit for the picture you picked (for example, because of a brief connection issue or because the message became locked). | Open **Message image** and pick the picture again, then click **Save**. |
