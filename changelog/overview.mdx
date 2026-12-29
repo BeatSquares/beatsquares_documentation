@@ -10,6 +10,51 @@ rss: true
 
 ## Recent Updates
 
+<Update label="December 29, 2026" description="Released December 29, 2026">
+{/* release:dd66a0e3266c */}
+
+**New Features**
+
+- **Auto-generate on more formats**: Podcast, WhatsApp, LinkedIn and Instagram Squares now offer Auto-generate in the Create menu for Blueprints whose schedule is on, with Try again on a failed run.
+- **Settings for Admins on WhatsApp and Instagram**: Admins can now open the Settings of WhatsApp and Instagram Squares to manage name, owners, sources, notifications and API keys, and on WhatsApp also analytics.
+- **Pick an Instagram account by name**: An Instagram account source is set up by choosing one of your connected Instagram accounts from a list, instead of typing an ID.
+- **Link warnings in X and Bluesky threads**: The thread editor now warns about links that cannot carry an article ID, as the LinkedIn editor already does.
+- **Add segments to a reopened newsletter**: A newsletter that was sent and is back in editing can take a restored or new segment, which is verified before the next send.
+
+**Improvements**
+
+- **Too long texts marked as you type**: The newsletter canvas marks a text that is too long while you type, and only a changed text that is still too long stops a save.
+- **Paragraphs on every Square**: Return and paste on the newsletter canvas add a paragraph even where the list of blocks has no Paragraph.
+- **Very large newsletters**: Newsletters of up to 16 MB can be reordered and changed again.
+- **Safe edits during a build**: An edit made while a post or newsletter is being built is refused with a reason, instead of being lost to the build.
+- **Posts go where the page says**: LinkedIn and Instagram posts go out only to the account the page shows, a post still in editing is not posted, and a scheduled or posting post can no longer be changed apart from its name.
+- **No more endless Posting**: A LinkedIn or Instagram post whose outcome is never reported now ends as not confirmed, so you can check the profile and post again or mark it as posted.
+- **Clear upload limits**: Audio files and divider sounds over 4 MB are refused as soon as they are chosen, with a message that names the limit.
+- **Large pictures shrink before upload**: Pictures over 4 MB are made smaller in the browser before they are sent, or refused with a message when they cannot shrink.
+- **Readable error messages**: A failed action now says in a plain sentence what did not work, instead of showing technical text.
+- **Escape closes the innermost step**: In an image gallery or library, Escape now closes the New folder field or the Delete confirmation first, so a typed folder name is kept.
+- **WhatsApp Squares that can send**: A new WhatsApp Square, Sub-Square or copy needs a channel or Publish as RSS, so none is created unable to send.
+- **Schedules start when you expect**: A schedule switched on again waits for its next regular time, a change made during a run is kept, and a weekly schedule needs at least one day.
+- **Email when Slack fails**: When a Slack notification cannot be delivered, each owner of the Square gets an email instead.
+- **Source saves keep colleagues' changes**: Saving a source sends only what you changed, so it no longer undoes another Admin's edits, and facets are offered only for content that can answer them.
+
+**Bug Fixes & Stability**
+
+- **Full article text stays in canvas segments**: A canvas segment whose template shows the full text of an article, event or press release and is generated from now on keeps that text when it is verified, previewed, saved or refreshed.
+- **Blueprint refresh keeps segments working**: When a refresh cannot build a segment's text with the Blueprint's template, the segment keeps its text and template, stays usable on the canvas, and is named in the refresh result.
+- **Linked headlines**: A headline that ends in an opening curly brace now reaches its linked segment.
+- **Podcast previews without speaker labels**: A script without speaker labels now previews with audio, and a Publish whose speech comes back empty fails visibly with Try again instead of leaving that speech out.
+- **Picture credits on borrowed Instagram pictures**: Instagram tiles that borrow another tile's picture now carry its credit, and a missing-font message names the slide or tile.
+- **LinkedIn tags**: Tags of a post marked as posted are recorded, an address in a tag ends at a quotation mark and is recognised in any capitals, and link tracking no longer changes the name inside a tag.
+- **Corrected dates and authors arrive**: A corrected publication date or author now reaches the article at the next read of its source, and an article dated in the future is refused with a reason.
+- **Settings tabs show what is stored**: A settings tab you have not edited shows changes made elsewhere, what you type is no longer rewritten, saving twice in a row is no longer refused, and new owners show by name.
+- **Audio Assets and divider sounds**: The Audio Assets list shows the current files after a refused delete, and a playing divider sound keeps playing when another divider is uploaded or deleted.
+- **Users without a full name**: People without a first or last name can use API keys, make carousels and sign off segments.
+- **Adding users**: An address that still signs in another user is refused when a user is added, and nobody is added without a working sign-in.
+- **Composer Blueprints in Sub-Squares**: A composer Blueprint no longer runs in a Sub-Square, and its settings explain why.
+
+</Update>
+
 <Update label="December 28, 2026" description="Released December 28, 2026">
 {/* release:41fd9ea605fe */}
 
