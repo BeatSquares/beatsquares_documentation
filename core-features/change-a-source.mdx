@@ -1,16 +1,16 @@
 ---
 title: "Change a source"
-description: "Update a content source's import schedule, facet and URL filters, Analysis switch, or other settings, and deactivate or reactivate a source."
+description: "Update a content source's import schedule, facet and URL filters, Analysis switch for events and press releases, or other settings, and deactivate or reactivate a source."
 rows: [SR3]
 ---
 
-You can edit any existing content source in your organization under **Organization Settings** → **Sources**: change how often it imports (**Schedule**), manage its **Facet filters** and crawl URL filters, switch **Analysis** on or off, update its display name, content type, or connection details, or switch it off (**Deactivate**) and back on (**Activate**) without deleting it.
+You can edit any existing content source in your organization under **Organization Settings** → **Sources**: change how often it imports (**Schedule**), manage its **Facet filters** and crawl URL filters, switch **Analysis** on or off (for event and press-release sources), update its display name, content type, or connection details, or switch it off (**Deactivate**) and back on (**Activate**) without deleting it.
 
 What happens after you save or switch a source:
 
-- **Saving settings** (**Save**) confirms *Source updated successfully.* and applies immediately. Editing a source while an import run is in progress is safe — your changes are preserved when the run finishes.
-- **Schedule and Analysis changes** apply to future runs and items arriving afterwards. Already-imported items are not re-analysed or stripped.
-- **Facet filter changes** automatically reconcile every Square bound to that source: if you remove a facet or one of its values, stale selections are dropped from bound Squares so they do not silently stop receiving items.
+- **Saving settings** (**Save**) confirms *Source updated successfully.* and applies immediately. Editing a source while an import run is in progress is safe — your changes are preserved when the run finishes. Changes are also recorded under **Organization Settings** → **Audit log**.
+- **Schedule and Analysis changes** apply to future runs and items arriving afterwards. Already-imported items are not re-scored or stripped.
+- **Facet filter changes** reconcile every Square, Blueprint, and segment bound to that source: removed facets or values are dropped from bound Squares so they do not silently stop receiving items. If removing a facet, renaming its key, or dropping values removes the last ticked value of a facet on any active Square, Blueprint, or segment, BeatSquares names those Squares and asks you to confirm before saving.
 - **Switching off (Deactivate)** takes effect immediately without clicking **Save**. Scheduled imports stop, the source moves below active sources with a **Deactivated** badge, and already-imported items stay available. The source remains bound to any Squares that use it (showing a **Deactivated** badge there) until you reactivate it or unbind it on each Square.
 
 <Note>
@@ -33,27 +33,27 @@ What happens after you save or switch a source:
     Click the source row to expand its settings form. Only one source row stays open at a time.
   </Step>
   <Step title="Change the schedule and Analysis switch">
-    Adjust how often the source runs and whether incoming items are analysed:
+    Adjust how often the source runs and, where applicable, whether newly arriving items are scored for curation:
 
     - **Schedule**: Select how frequently BeatSquares checks the source — **Every 15 minutes**, **Every hour**, **Every 3 hours**, **Every 6 hours**, **Every 12 hours**, **Daily**, **Daily at 06:00**, or **Weekly** (all evaluated in Europe/Berlin local time). Choose **No schedule (manual only)** if you want the scheduler to skip the source while keeping it **Active**.
-    - **Analysis**: Switch **on** to run LLM enrichment on newly arriving articles (adding topics, tags, user needs, genres, and a summary for the curation agent) or editorial scoring on newly arriving events and press releases. Any Square that filters articles by topics or user needs requires **Analysis** switched on for its sources. Changes apply only to items arriving afterwards.
+    - **Analysis** (shown on **Event** and **Press release** sources): Switch **on** to score each newly arriving event and press release for the curation agent (*Scores each event and press release for the curation agent. A change applies to items that arrive after it.*). Switching **Analysis** on or off affects only items arriving afterwards; items already stored are not re-scored or stripped.
 
     <Note>
-      **Analysis** appears only for sources whose content runs analysis (articles, events, and press releases). It is hidden on **Web page** and **Apartment listing** sitemaps, **Instagram account** sources, and press-release **Google Sheet** sources.
+      **Analysis** appears only on **Event** and **Press release** sources (and team-managed sources without a fixed content type). **Article** sources do not have an **Analysis** switch, and neither do **Web page** or **Apartment listing** sitemaps, **Instagram account** sources, or press-release **Google Sheet** sources.
     </Note>
 
     <Frame>
-      <img src="/images/change-source/schedule-analysis-deactivate.png" alt="An expanded RSS feed source showing Auth, Schedule set to Every 6 hours, Use this source's images, Analysis switched on, collapsed Advanced settings and Facet filters (1), Test connection, and the Delete, Deactivate, and Save buttons" width="1296" />
+      <img src="/images/change-source/schedule-analysis-deactivate.png" alt="An expanded Press release RSS feed source showing Auth, Schedule set to Every 6 hours, Use this source's images, Analysis switched on with its curation scoring note, District for venue address lookup, collapsed Advanced settings and Facet filters (1), Test connection, and the Delete, Deactivate, and Save buttons" width="1296" />
     </Frame>
   </Step>
   <Step title="Update facet filters and URL filters (optional)">
     You can control both how Squares filter this source (**Facet filters**) and which URLs the source imports:
 
-    **Facet filters** (available on every source type except **Google Sheet**):
+    **Facet filters** (available on all self-service sources and on team-managed **Event** and **Press release** sources; hidden on **Google Sheet** sources and on team-managed **Web scraping**, **Email**, and **Chrome plugin** article sources whose items do not store facet answers):
 
     1. Click **Facet filters** (or **Facet filters (N)** when facets already exist) to expand the section.
     2. Click **Add facet** to create a new facet, or edit an existing facet card:
-       - **Key \***: Enter a lowercase identifier with no spaces (for example, `desk` or `district`). Changing a facet's key acts as a new facet and clears Square selections on the old key.
+       - **Key \***: Enter a lowercase identifier with no spaces (for example, `desk` or `district`). Changing a facet's key acts as a new facet and drops Square selections on the old key.
        - **Display name**: Enter the label shown to Admins when filtering this source on a Square's **Sources** tab.
        - **Extraction**: Choose how values are assigned to incoming items:
          - **Text match**: Searches imported text for exact matches of the values you list. Applies to newly imported items only, not retroactively.
@@ -61,10 +61,10 @@ What happens after you save or switch a source:
          - **Metadata field**: Reads values directly from a structured **Source field \*** carried by the source's items (for example, **Event type** or **Format** on event sources, or **Category** on press-release sources). Available only on sources whose items carry declared fields; on sources without structured fields, **Metadata field** is disabled (*Metadata field is not available: this source's items carry no fields to read.*).
        - **Values**:
          - For **Text match** and **LLM (semantic)** facets, type each allowed value and press **Enter** (or comma) to add it as a chip. Click **×** (**Remove**) on a chip to drop a value.
-         - For **Metadata field** facets, choose a **Source field \*** — you do not need to type values, because values arrive automatically from imported items. When you save a new **Metadata field** facet (or point one at another **Source field \***), BeatSquares also answers already-stored items that carry that field in the background (older items stored without the field remain unanswered). Once the source has added a value, that facet and its values cannot be removed while the source still carries the field.
-    3. Click **Remove** at the bottom right of a facet card to remove a facet (not applicable to source-grown **Metadata field** facets whose field the source still carries).
+         - For **Metadata field** facets, choose a **Source field \*** — you do not need to type values, because values arrive automatically from imported items. When you save a new **Metadata field** facet (or point one at another **Source field \***), BeatSquares also answers already-stored items that carry that field in the background (older items stored without the field remain unanswered). Once the source has added a value, that facet and its values cannot be removed while the source still carries the field: saving without them restores the preserved values automatically.
+    3. Click **Remove** at the bottom right of a facet card to remove a facet (not applicable to source-grown **Metadata field** facets whose field the source still carries, unless you also change **Content type \*** to a type without that field).
 
-    Facet tagging runs independently of **Analysis** — a source with **Analysis** switched off still tags its facets.
+    Facet tagging runs independently of **Analysis** — an event or press-release source with **Analysis** switched off still tags its facets.
 
     <Frame>
       <img src="/images/change-source/facet-filters-editor.png" alt="Expanded Facet filters (1) section showing a Text match facet with Key desk, Display name Desk, Metadata field unavailable note, Values chips City Hall, Transit, and Housing, Remove, and Add facet" width="1212" />
@@ -85,14 +85,24 @@ What happens after you save or switch a source:
     Depending on the source type, you can also adjust:
 
     - **Name \*** and **Display name**: Edit **Name \*** (at least 2 characters, editable on self-service sources) or **Display name** (optional label shown in the list; leaving it blank falls back to **Name**).
-    - **Content type \*** (on **RSS feed**, **Sitemap**, and **Listing page** sources): Switch between the content types supported by that source type. Already-imported items keep their previous content type, and BeatSquares schedules a re-import on the next tick (resetting `Last import:` to `Never` when the source is active and idle). Read the note directly below **Content type \*** before saving to see whether existing entries, sitemap pages, or listing links will be collected again or only new ones (when **Import archive on first run** is switched off under **Advanced settings**). On **Sitemap** sources, **Language** under **Advanced settings** applies only to **Article** sitemaps and is cleared automatically if you switch to another content type.
+    - **Content type \*** (on **RSS feed**, **Sitemap**, and **Listing page** sources): Switch between the content types supported by that source type. Already-imported items keep their previous content type, and BeatSquares schedules a re-import on the next tick (resetting `Last import:` to `Never` when the source is active and idle). Read the note directly below **Content type \*** before saving to see whether existing entries, sitemap pages, or listing links will be collected again or only new ones (when **Import archive on first run** is switched off under **Advanced settings**). On **Sitemap** and **Listing page** sources, **Language** under **Advanced settings** applies only to **Article** sources and is cleared automatically if you switch to another content type.
     - **Auth**: When credentials are already saved, BeatSquares masks the secret (`••••••••`) and notes *Credentials are set. Leave the secret untouched to keep it, or type a new value to replace it.* Switch **Auth** to **None** and save to clear stored credentials; switching between **Basic Auth** and **API Key** starts the new secret field empty.
     - **District for venue address lookup** (shown on **Event** and **Press release** sources, except Google Sheets): Update **City** and **District** together for a single-district source, or clear both fields to disable venue address lookup.
-    - **Use this source's images**: Controls whether generated content may use pictures that came with this source's items (switch on only when image rights are cleared; applies to new generations only).
+    - **Use this source's images**: Controls whether generated content may use pictures that came with this source's items (switch on only when image rights are cleared; applies to new generations only — see [Allow or withhold a source's images](/core-features/allow-or-withhold-a-sources-images)).
     - **Test connection** (on **RSS feed**, **Sitemap**, **Link roundup**, and **Listing page** sources): Click **Test connection** to dry-run your unsaved edits against the live URL without saving. Stored credentials are reused automatically as long as the URL's scheme, host, and port stay the same.
   </Step>
-  <Step title="Save your changes">
+  <Step title="Save your changes (and confirm if Squares will get more content)">
     Click **Save** at the bottom right of the expanded source form.
+
+    - If your facet edits remove the last ticked value of a facet from any active Square, Blueprint, or segment bound to this source, BeatSquares does not save yet and opens the **Some Squares will get more content** dialog listing each affected Square, Blueprint, or segment and the facet it will stop filtering by:
+      - Click **Go back** to cancel without saving and keep editing.
+      - Click **Save anyway** to save your changes and drop those filters from the listed Squares. If a colleague updated one of those Squares' selections while the dialog was open, BeatSquares asks again with the updated list.
+
+      <Frame>
+        <img src="/images/change-source/widening-dialog.png" alt="The Some Squares will get more content dialog listing Morning Dispatch: no longer filters by Desk with Go back and Save anyway buttons" width="512" />
+      </Frame>
+
+    - Otherwise, BeatSquares saves immediately.
 
     A confirmation message reads *Source updated successfully.* and your changes take effect immediately. If you switch to another tab or close **Organization Settings** before clicking **Save**, BeatSquares prompts *Discard unsaved changes?* — click **Cancel** to stay and save, or **Discard** to drop your edits.
   </Step>
@@ -130,7 +140,8 @@ Sources configured in code by our team — such as **Web scraping**, **Email**, 
 When you expand a **Read-only** source:
 
 - **Name \*** is fixed (*Name is fixed for this source type — it identifies the source in code.*) and connection settings are not shown (*This source type is managed in code. You can edit its display name and schedule here; its name and connection settings are read-only.*).
-- You can still edit **Display name**, **Schedule**, **Use this source's images**, **Analysis** (when applicable), **District for venue address lookup** (when applicable), and **Facet filters**, then click **Save** — or click **Deactivate** / **Activate** to pause or resume imports.
+- You can still edit **Display name**, **Schedule**, **Use this source's images**, and — for **Event** and **Press release** sources (or sources without a fixed content type) — **Analysis**, **District for venue address lookup**, and **Facet filters**, then click **Save**, or click **Deactivate** / **Activate** to pause or resume imports.
+- **Read-only** article sources (such as standard **Web scraping**, **Email**, and **Chrome plugin** article sources) do not show **Analysis** or **Facet filters** because their articles do not run curation scoring or store facet answers.
 - To change a **Read-only** source's underlying scraper or connection settings, contact [support@beatsquares.com](mailto:support@beatsquares.com).
 
 ## If it did not work
@@ -138,8 +149,11 @@ When you expand a **Read-only** source:
 | What you see | What it means | What to do |
 | --- | --- | --- |
 | No **Settings** button appears on the Dashboard | Only **Admin** accounts can open **Organization Settings** and edit content sources. | Ask an Admin in your organization to update the source, or to upgrade your role under **Settings** → **Users**. |
-| Source shows a **Read-only** badge and **Name \*** cannot be edited | The source is managed in code (**Web scraping**, **Email**, or **Chrome plugin**), so its name and connection settings are locked. | Edit **Display name**, **Schedule**, **Analysis**, **Facet filters**, or **Deactivate** / **Activate** here, or contact [support@beatsquares.com](mailto:support@beatsquares.com) for connection changes. |
-| No **Analysis** switch appears in the expanded form | The source's type or **Content type \*** does not run LLM analysis (for example, a **Web page** or **Apartment listing** sitemap, an **Instagram account**, or a press-release **Google Sheet**). | No action needed unless you intended a different **Content type \*** on a sitemap source (such as **Article**, **Event**, or **Press release**). |
+| Source shows a **Read-only** badge and **Name \*** cannot be edited | The source is managed in code (**Web scraping**, **Email**, or **Chrome plugin**), so its name and connection settings are locked. | Edit **Display name**, **Schedule**, **Use this source's images** (and **Analysis** or **Facet filters** where shown), or **Deactivate** / **Activate** here. Contact [support@beatsquares.com](mailto:support@beatsquares.com) for connection changes. |
+| No **Analysis** switch appears in the expanded form | **Analysis** applies only to **Event** and **Press release** sources (and team-managed sources without a fixed content type). It is not offered on **Article** sources, **Web page** or **Apartment listing** sitemaps, **Instagram account** sources, or press-release **Google Sheet** sources. | No action needed unless you intended **Content type \*** to be **Event** or **Press release** on an RSS feed, Sitemap, or Listing page source. |
+| No **Facet filters** section appears in the expanded form | **Google Sheet** sources and standard team-managed article sources (**Web scraping**, **Email**, **Chrome plugin**) do not store facet answers on their items. | Filter by source on the Square's **Sources** tab instead, or contact [support@beatsquares.com](mailto:support@beatsquares.com) if you need facets on a custom crawler. |
+| **Some Squares will get more content** dialog opens when you click **Save** | Removing a facet, renaming its **Key \***, or dropping values would remove the last ticked value of a facet from one or more active Squares, Blueprints, or segments, causing them to stop filtering by that facet. | Review the listed Squares. Click **Save anyway** to confirm and save, or click **Go back** to keep the values so those Squares keep their filter. |
+| A removed **Metadata field** facet or value reappears after clicking **Save** | Ingestion has already grown that **Metadata field** facet from imported items, so BeatSquares keeps the facet and its values while the source's items still carry that field. | Leave the facet in place, add values or change **Extraction** if needed, or remove the facet together with a **Content type \*** change that removes the field. |
 | **Metadata field** is disabled under **Extraction** (*Metadata field is not available: this source's items carry no fields to read.*) | This source's items do not carry structured source attributes to read. | Use **Text match** or **LLM (semantic)** extraction for facets on this source. |
 | *Required: a Metadata field facet reads its values from this field, and the source cannot be saved without it.* or toast *Value error, facet '\<key\>' extracts by `metadata` but names no `source_field` to read* | You chose **Metadata field** under **Extraction** without picking a **Source field \***. | Choose a field in **Source field \*** and click **Save** again, or switch **Extraction** to **Text match** or **LLM (semantic)**. |
 | *Facet '\<key\>' reads '\<field\>', which this source's items do not carry. A metadata facet on this source can read no field: its items carry none.* (or *...can read only ...*) | You changed **Content type \*** to a type whose items do not carry the field named by an existing **Metadata field** facet. | Expand **Facet filters**, remove that facet (or switch it to **Text match**, **LLM (semantic)**, or a supported **Source field \***), then click **Save** again. |
@@ -155,5 +169,7 @@ When you expand a **Read-only** source:
 ## What's next
 
 - [Add a source](/core-features/add-a-source)
+- [Allow or withhold a source's images](/core-features/allow-or-withhold-a-sources-images)
 - [Choose a Square's sources](/core-features/choose-square-sources)
+- [Delete a source](/core-features/delete-a-source)
 - [Pick content for a segment](/core-features/pick-content-for-a-segment)
