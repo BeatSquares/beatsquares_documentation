@@ -23,9 +23,9 @@ Manual slides let you write LinkedIn carousel (or single-image) slides by hand i
   <Step title="Create the post">
     How you start depends on the Blueprints configured on your Square:
 
-    - **One all-manual Blueprint alongside AI Blueprints**: click the arrow beside **Create Linkedin post** and select **From scratch**.
-    - **Multiple all-manual Blueprints**: click the arrow beside **Create Linkedin post** and pick **From scratch: [Blueprint name]** for the post shape or template set you want.
-    - **Only an all-manual Blueprint**: click **Create Linkedin post** directly — no dropdown is needed when the Square only creates posts by hand.
+    - **One all-manual Blueprint alongside AI Blueprints**: click the arrow beside **Create Linkedin post** (or beside **Carousel from an article**, if the Square's AI Blueprints only build carousels from one picked article) and select **From scratch**.
+    - **Multiple all-manual Blueprints**: click the arrow beside **Create Linkedin post** (or **Carousel from an article**) and pick **From scratch: [Blueprint name]** for the post shape or template set you want.
+    - **Only one all-manual Blueprint**: click **Create Linkedin post** directly — no dropdown appears when the Square only has one manual Blueprint. (If the Square has multiple all-manual Blueprints and no AI Blueprints, **Create Linkedin post** starts the first one and the arrow menu lists **From scratch: [Blueprint name]** for each.)
     - **Mixed Blueprint (AI slides and manual slides together)**: create the post from **Create Linkedin post** (or its Blueprint entry in the menu) as usual; the AI slides ask for source articles while the manual slides open ready to write by hand.
 
     <Frame>
@@ -57,9 +57,9 @@ Each manual slide opens centered in the **Slides** card with no **Source** panel
     Click any **Click to write** field — or any fixed template text you want to change — and start typing directly on the slide:
 
     - The floating **Text** toolbar appears with **Bold**, **Italic**, **Text size** presets (**Aa**), a pixel size box, **Undo**, and **Redo**.
-    - Highlight specific words inside a field to apply **Bold** or **Italic** only to the selected words.
+    - Highlight specific words inside a field to apply **Bold** or **Italic** only to the selected words. (If the whole field is already bold or italic in the template, toggling **Bold** or **Italic** changes the whole field.)
     - You do not have to fill in every field on a slide: a single text field, a background picture, or a change to the template's fixed words is enough to mark the slide written and unlock **Save and verify**. If you leave the background picture empty, your text sits over the Square's brand background.
-    - Click **Undo all changes** in the footer at any time to discard unsaved edits to the open slide.
+    - Switching to another slide before saving keeps your unsaved edits on that slide (marked **Unsaved** in the strip). Click **Undo all changes** in the footer at any time to discard unsaved edits to the open slide.
 
     <Frame>
       <img src="/images/linkedin-manual-slides/editing-manual-slide.png" alt="A manual LinkedIn slide being edited on the canvas with a background photo, headline, body text, and the floating Text toolbar with Bold, Italic, text size presets, pixel size, Undo, and Redo" width="512" />
@@ -82,7 +82,7 @@ Each manual slide opens centered in the **Slides** card with no **Source** panel
     - Editing a verified slide unverifies it until you click **Save and verify** again. Click **Unverify** to take back verification manually.
 
     <Frame>
-      <img src="/images/linkedin-manual-slides/whats-next-unwritten.png" alt="The What's next popover showing 2 slides done, Write slide 2/4 and Write slide 3/4 with Nothing written yet, Write the post text, and locked Generate post reading Write or delete slide 2/4" width="361" />
+      <img src="/images/linkedin-manual-slides/whats-next-unwritten.png" alt="The What's next popover showing 2 slides done, Write slide 2/4 and Write slide 3/4 with Nothing written yet, Write the post text, and locked Generate post listing Write or delete slides 2/4 and 3/4 and Write the post text first" width="360" />
     </Frame>
   </Step>
 </Steps>
@@ -125,11 +125,11 @@ Each manual slide opens centered in the **Slides** card with no **Source** panel
 
 <Steps>
   <Step title="Write or generate Post text">
-    Once every slide is written and verified, **Post text** expands at the top of the **Edit** tab and the header badge updates to **To post: write the post text**:
+    Once every slide is written and verified, **Post text** expands automatically at the top of the **Edit** tab and the header badge updates to **To post: write the post text** (you can also open **Post text** earlier to start typing by hand once no written slide is waiting to be verified):
 
     - **Write by hand**: click inside **Post text** and type your caption. Changes save automatically 2 seconds after you pause (shown as **Saved** in the header) and when you leave the field or click **Generate post**.
     - **Draft from your slides**: click **Generate** in the **Post text** header once your slides are written and verified to draft a caption based on your hand-written slides, then edit it as needed.
-    - Check the counter (up to **3,000 characters**) and hook status (**Hook fits** vs *Hook is cut · shorten the first sentence*), and use **Insert emoji**, **Tag**, or **Suggest tags** to add emoji or tag up to 10 people or companies (see [Tag people and companies in a LinkedIn post](/core-features/tag-people-and-companies-in-a-linkedin-post)).
+    - Check the counter (up to **3,000 characters**) and hook status (**Hook fits**, *Hook is cut · shorten the first sentence*, or *Hook is cut · remove a line break near the top*), and use **Insert emoji**, **Tag**, or **Suggest tags** to add emoji or tag up to 10 people or companies (see [Tag people and companies in a LinkedIn post](/core-features/tag-people-and-companies-in-a-linkedin-post)).
     - If you edit or delete a verified slide after writing **Post text**, BeatSquares flags **Post text** as out of date — click **Regenerate** to update it from your revised slides, edit it yourself, or click **Dismiss** if the caption still fits.
   </Step>
   <Step title="Preview and click Generate post">
@@ -152,7 +152,8 @@ Each manual slide opens centered in the **Slides** card with no **Source** panel
 | --- | --- | --- |
 | No **From scratch** entry appears under the Create arrow | Your LinkedIn Square does not have an all-manual Blueprint configured yet (or it is the Square's only Blueprint, in which case **Create Linkedin post** starts it directly). | If **Create Linkedin post** opens an AI draft instead, contact [support@beatsquares.com](mailto:support@beatsquares.com) to add a manual slides Blueprint to this Square. |
 | **Save and verify** is greyed out, *Write this slide first.* (or error: *Write this slide before verifying it.*) | The open manual slide has empty fields and nothing has been written or changed on it yet (whitespace-only text and styling-only changes do not count). | Click any **Click to write** field and type text, add a background image via **Select background image** → **Change image**, or edit any fixed template text on the slide, then click **Save and verify**. |
-| **Generate post** is greyed out, *Write or delete slide N/M* (header badge reads **To post: write 1 more slide** or **To post: write N more slides**; or error: *Slide N has no content yet. Write or delete it before creating the post.*) | At least one manual slide is still unwritten (**No content yet**). BeatSquares refuses to render or post unwritten manual slides. | Click the header badge to open **What's next** and jump to the unwritten slide, then either write content on it and click **Save and verify**, or delete the slide if you do not need it. |
+| **Save and verify** is greyed out, *Shorten the text that is too long first.* (or *Shorten the N texts that are too long first.*) | One or more text fields on the slide exceed the character limit defined in the slide template (outlined in red on the canvas). | Shorten the highlighted text until the warning clears, then click **Save and verify**. |
+| **Generate post** is greyed out, *Write or delete slide N/M* or *Write or delete slides …* (header badge reads **To post: write 1 more slide** or **To post: write N more slides**; or error: *Slide N has no content yet. Write or delete it before creating the post.*) | At least one manual slide is still unwritten (**No content yet**). When more than one requirement is open (such as unverified slides, unwritten slides, and missing **Post text**), **Generate post** lists every open reason on its own line. | Click the header badge to open **What's next** and jump to each unwritten slide, then either write content on it and click **Save and verify**, or delete the slide if you do not need it. |
 | **Generate post** is greyed out, *Verify N more slide(s)* (or **Post text** reads *Verify N more slide(s) to write the post text*) | One or more slides with content (including fixed-text slides or edited slides) have not been verified yet. | Click the header badge (or select each slide marked **To review** / **Unsaved** in the strip), review it, and click **Save and verify**. |
 | **Generate post** is greyed out, *A carousel needs at least one slide. Add a slide first.* (header badge reads **To post: add a slide**, or error: *A LinkedIn carousel needs at least one slide.*) | Every slide was deleted from the carousel. | Click **Add slide**, pick a slide design, write and verify it, then click **Generate post**. |
 | **Add slide** is greyed out, *This post is full. It takes at most 1 slide.* | The post was created from a single-image Blueprint, which allows at most 1 slide (`1/1 slide`). | Edit the existing slide, or start a carousel post if you need multiple slides. |
@@ -162,7 +163,7 @@ Each manual slide opens centered in the **Slides** card with no **Source** panel
 | **Crop image** is greyed out, *Change the image first.* or *This template shows the whole image, so it can't be cropped.* | The slide does not have a background image set yet, or its template displays the full image without cropping. | Add a background image via **Change image** first; layouts that show the whole image cannot be cropped. |
 | **Generate post** is greyed out, *Write the post text first* or *The post text is N character(s) too long* | **Post text** is empty, or exceeds LinkedIn's 3,000-character limit and cannot be saved until shortened. | Open **Post text**, write or generate a caption of 3,000 characters or fewer, wait for **Saved**, then click **Generate post**. |
 | Slide save fails with *Not saved: This segment changed while you were saving it. Reload the page and try again.* | Another editor or browser tab saved this slide while you were saving, so BeatSquares refused the write to avoid overwriting their changes. | Copy any text edits you want to keep, reload the page, reapply your edits, and click **Save and verify**. |
-| **Generation failed** when clicking **Generate post** (font, `<head>` CSS, or aspect-ratio message) | A slide template or theme has a font, stylesheet, or render-ratio mismatch that stops PDF/image rendering. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to update the slide template or theme, then create a new post. |
+| **Generation failed** when clicking **Generate post** (font, image URL, or render-ratio message) | A slide image URL cannot be loaded or is not a public link, or a slide template/theme has a font or render-ratio mismatch that stops PDF/image rendering. | For image link errors, pick a public image via **Change image** and retry. For font or render-ratio mismatches, contact [support@beatsquares.com](mailto:support@beatsquares.com) to update the slide template or theme, then create a new post. |
 
 ## What's next?
 
