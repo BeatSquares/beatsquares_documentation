@@ -1,0 +1,139 @@
+---
+title: "Generate and download a LinkedIn carousel PDF"
+description: "Build a LinkedIn carousel into a swipeable multi-page Carousel PDF, inspect it in BeatSquares or a new tab, download it to your computer, and regenerate it after edits."
+rows: [L5]
+---
+
+When your LinkedIn carousel slides are verified and your post text is ready, **Generate post** renders every slide in order into a single multi-page **Carousel PDF** and marks the post **Ready**.
+
+- **Building never posts to LinkedIn**: clicking **Generate post** only renders and stores the **Carousel PDF**. Nothing goes out to LinkedIn until someone clicks **Post to LinkedIn** or **Schedule** (see [Post to LinkedIn or schedule a post](/core-features/post-to-linkedin)).
+- **No LinkedIn account required**: any **Editor** or **Admin** can generate, preview, open, and download a **Carousel PDF**, even before a LinkedIn account is connected or on a Square that restricts publishing to its owners.
+- **One finished file**: BeatSquares stores the rendered PDF once. The embedded preview, the **Open** and **Download** buttons, and the file uploaded when you later post to LinkedIn all use the exact same PDF, sized to the post's render ratio (`4:5` at `1080 × 1350 px` by default on LinkedIn, or `1:1` at `1080 × 1080 px`).
+- **AI marking**: when at least one slide or segment was written by AI, BeatSquares embeds an invisible AI marker and Content Credentials signature inside the PDF. Carousels written wholly by hand are not marked.
+
+<Note>
+  Only **Carousel** LinkedIn posts produce a **Carousel PDF** panel with **Download** and **Open**. A **Single-image** LinkedIn post renders one JPEG image shown directly inside the preview card, and a **Text** post renders no file.
+</Note>
+
+## 1. Generate the carousel PDF
+
+<Steps>
+  <Step title="Open your carousel post">
+    On the Dashboard, open your LinkedIn Square and click the carousel post you want to build.
+
+    - A carousel whose slides are all verified and whose post text is saved shows **Verified** in the Square's list and **Ready to post** beside the title when opened.
+    - If your carousel is already marked **Ready** (or **Scheduled** / **Published**), skip ahead to [Inspect, open, and download the Carousel PDF](#2-inspect-open-and-download-the-carousel-pdf).
+    - If the header pill still lists remaining steps (for example, **To post: verify 1 more slide** or **To post: write the post text**), click the pill to open **What's next** and finish each remaining slide or the **Post text** first (see [Create a LinkedIn post](/core-features/creating-linkedin-carousels) or [Write LinkedIn carousel slides by hand](/core-features/write-linkedin-slides-by-hand)).
+  </Step>
+  <Step title="Check Preview on mobile (optional)">
+    Click the **Preview and publish** tab before building to review **Preview on mobile**, check the hook verdict (**Hook fits**, or click **Edit post text** beside a cut-hook warning), test **…mehr** / **weniger**, and step through every slide with **Previous slide**, **Next slide**, or the slide dots.
+
+    <Frame>
+      <img src="/images/linkedin-carousel-pdf/ready-to-generate.png" alt="The Preview and publish tab before building a LinkedIn carousel showing Ready to post, Preview on mobile with Hook fits, the mobile slide preview card, and the enabled Generate post button in the bottom bar" width="580" />
+    </Frame>
+  </Step>
+  <Step title="Click Generate post">
+    Click **Generate post** in the bottom bar (available from both the **Edit** tab and the **Preview and publish** tab). You can also click the **Ready to post** pill in the header to see **Generate post** (*Builds the post from the slides and the text*) in **What's next**.
+
+    - **Post text** has no separate Verify button: clicking **Generate post** saves any pending edit in **Post text** and signs it off automatically.
+    - If your carousel includes an overview slide (such as **Intro** or **Outro**) that is marked **Out of date** because a story slide changed after it was written, BeatSquares opens **Some content is out of date** naming the affected slide(s). Click **Update [Intro]** to jump there and regenerate it first, or click **Generate anyway** to build the PDF as it stands.
+
+    <Frame>
+      <img src="/images/linkedin-carousel-pdf/out-of-date-dialog.png" alt="The Some content is out of date confirmation dialog reading Out of date: Intro. with Update Intro and Generate anyway buttons" width="512" />
+    </Frame>
+
+    - If another editor still has unsaved changes, BeatSquares opens **You have unsaved changes** — click **Go back** to save them or **Generate anyway** to continue without them.
+  </Step>
+  <Step title="Wait for rendering to finish">
+    While BeatSquares renders the PDF:
+
+    - **Preview and publish** opens automatically with an outline placeholder of the post.
+    - A **Generating** badge appears beside the post title and in the Square's post list.
+    - The **Edit** tab is disabled so changes cannot be missed from the build.
+    - **Generating…** replaces **Generate post** in the bottom bar (switching to **Taking longer than usual…** after 3 minutes). Opening or reloading the post while it renders shows the same state.
+
+    Once rendering finishes, BeatSquares announces *Post generated, ready to post.*, changes the list badge to **Ready**, unlocks the **Edit** tab, and displays the LinkedIn feed preview alongside the **Carousel PDF** panel.
+  </Step>
+</Steps>
+
+## 2. Inspect, open, and download the Carousel PDF
+
+Once the post is **Ready**, the **Carousel PDF** panel appears on the right side of the **Preview and publish** tab beside the LinkedIn feed preview.
+
+<Frame>
+  <img src="/images/linkedin-carousel-pdf/preview-and-pdf.png" alt="The Preview and publish card for a built LinkedIn carousel showing the LinkedIn feed preview on the left alongside the Carousel PDF panel on the right with the embedded multi-page PDF viewer, Download, and Open buttons" width="539" />
+</Frame>
+
+<Steps>
+  <Step title="Scroll through the embedded PDF">
+    Scroll inside the **Carousel PDF** box to inspect every rendered page in order — each slide of your carousel is one page of the PDF, with the exact typography, images, and aspect ratio LinkedIn will receive.
+  </Step>
+  <Step title="Open the PDF in a new tab (optional)">
+    Click **Open** beneath the embedded viewer to open the full-size **Carousel PDF** in a new browser tab.
+  </Step>
+  <Step title="Download the PDF to your computer">
+    Click **Download** beneath the embedded viewer. Your browser downloads the file directly (named `carousel-<id>.pdf`).
+  </Step>
+</Steps>
+
+<Note>
+  You can open any **Ready**, **Scheduled**, or **Published** carousel post later and click **Download** or **Open** on the **Preview and publish** tab at any time. BeatSquares serves the PDF through a fresh signed link on every request, so links do not expire while you are signed in.
+</Note>
+
+## 3. Edit slides and regenerate the PDF (optional)
+
+If you spot a typo or want to change a slide after inspecting the PDF, reopen the editor and build the PDF again:
+
+<Steps>
+  <Step title="Click the Edit tab">
+    Click **Edit** at the top of the panel.
+
+    - On a **Ready** post, the editor opens immediately, the list badge switches back to **Verified**, and all previously verified slides stay **Verified**.
+    - If the post is already **Scheduled**, **Sending**, or **Published**, BeatSquares asks you to confirm first (**This post is scheduled** cancels the schedule when you click **Edit anyway**; **This post is already live** warns that posting an edited copy creates a second post on LinkedIn).
+  </Step>
+  <Step title="Update slides and click Save and verify">
+    Edit any slide you want to change and click **Save and verify** on each modified slide (unchanged slides stay verified). If **Post text** shows an out-of-date notice after your slide edit, click **Regenerate**, edit it yourself, or click **Dismiss** if the caption still matches.
+  </Step>
+  <Step title="Click Generate post again">
+    Click **Generate post** in the bottom bar. BeatSquares renders a fresh **Carousel PDF**, replaces the previous stored file, and refreshes the embedded preview, **Open**, and **Download** with the new version.
+  </Step>
+</Steps>
+
+## If it did not work
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| **Generate post** is greyed out and its tooltip lists one or more reasons (for example, *Verify 1 more slide*, *Select the source article first*, *Write or delete slide 2/3*, *Generate or delete slide 2/3*, *Regenerate 1 failed slide*, *Write the post text first*, or *The post text is 5 characters too long*) | BeatSquares lists every open requirement blocking PDF generation at once. A carousel needs at least one slide, content on every non-fixed slide, every slide verified, and saved **Post text** of 1–3,000 characters. | Click the header progress pill to open **What's next** and jump straight to each remaining step, then click **Generate post**. |
+| **Generate post** shows *Waits until generating is done* | A slide or **Post text** is still being generated or rewritten. | Wait for generation to finish, or click the waiting message to jump to the part being written. |
+| **Carousel PDF** panel shows *Generate the post to see the PDF here.* with no **Download** or **Open** buttons | No rendered PDF is stored for this carousel yet. | Open the **Edit** tab, make sure every slide is verified and **Post text** is saved, and click **Generate post**. |
+| No **Carousel PDF** panel appears on **Preview and publish** | The post is a **Single-image** post (which renders a JPEG shown directly inside the feed preview) or a **Text** post (which renders no file). | Only **Carousel** LinkedIn posts produce a **Carousel PDF**. |
+| **Generation failed** banner above the editor: *A slide image could not be loaded — check the image links and try again*, *Carousel rendering failed — please retry*, or *Generation timed out — please retry* (and the Square's list reads **Failed** · *Generation failed. Open it to try again.*) | Rendering the PDF failed because a slide image could not be fetched or headless rendering errored or timed out (a lost build times out after 20 minutes). All of your slides and post text are kept. | Click **Try again** in the banner (all slides must remain verified; otherwise BeatSquares shows the remaining step). If a slide image failed to load, replace it via **More slide actions** (`…`) → **Select background image** → **Change image**, click **Save and verify**, and click **Generate post**. |
+| **Generation failed** banner (no **Try again** button): *A slide image URL is not allowed — use a public image link and try again* | One of the slides references a private or disallowed image URL. | Open the affected slide, replace its picture with a public image or library upload via **Select background image** → **Change image**, click **Save and verify**, and click **Generate post**. |
+| **Generation failed** banner (no **Try again** button): *The fonts of Slide 1 won't carry over to the PDF — re-import the template with the CSS inline and try again* or *Slide 1 could not be rendered: …* | A slide template relies on a font missing from the shared theme, styles `<head>` instead of inline CSS, or failed to render its fields. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to update the slide template or theme, then generate the post again. |
+| **Generation failed** banner (no **Try again** button): *The slide template is drawn for …* or *The template's theme sets a … page, but this post renders at … Support can change … or the Square's render ratio. Then create a new post.* | A slide template or its theme is sized for a different aspect ratio than this post's render ratio (for example, `1:1` vs `4:5`). Each post keeps the render ratio it was created with, so retrying this post cannot succeed. | Contact [support@beatsquares.com](mailto:support@beatsquares.com) to update the slide template, the theme's `@page` size, or the Square's render ratio, then create a new LinkedIn post. |
+| **Generation failed** banner (no **Try again** button): *A segment was edited after Publish. Verify it and publish again.* or *This LinkedIn post has no slides to render — add at least one slide segment* | A slide was edited right as the build started and became unverified, or no slides remain on the carousel. | Ensure the carousel has at least one slide, click **Save and verify** on any unverified slide, and click **Generate post**. |
+| **Generation failed** banner (no **Try again** button): *Carousel rendering is temporarily unavailable — our team has been notified.* | The PDF renderer is temporarily unavailable on the server. | Wait a few minutes and try **Generate post** again, or contact [support@beatsquares.com](mailto:support@beatsquares.com) if it persists. |
+| Error toast when clicking **Generate post**: *This post is already being generated. Wait for the current render to finish.* or *This post was generated a moment ago. Reload the page to see it.* | Another click (for example, from another tab or a colleague) already started or just finished building this post. | Wait for the running render to finish, or reload the page to see the newly built **Ready** post and its **Carousel PDF**. |
+| Error toast when clicking **Generate post**: *This post was changed at the same moment. Check it and try again.*, *The connection was lost. Check if it went through before you try again.*, or *The app has a new version. Reload the page, then try again.* | Someone updated the post at the same moment, the browser lost the response, or BeatSquares updated while your tab was open. | Reload the page, check whether the post is **Generating** or **Ready**, review any changes, and click **Generate post** again if it is still a draft. |
+| Clicking **Download** or **Open** shows *Not authorized — please sign in again.* | Your browser session expired. | Sign in to BeatSquares again, reopen the carousel post on **Preview and publish**, and click **Download** or **Open**. |
+| **Edit** tab is greyed out and the bottom bar reads *Slides and post text are locked* | The post is in the **LinkedIn didn't confirm this post** state after an unconfirmed send, so editing and rebuilding are locked while you check LinkedIn. | Use **Post again** or **Mark as posted** in the banner above the preview (see [Post to LinkedIn or schedule a post](/core-features/post-to-linkedin)). You can still click **Download** or **Open** in the **Carousel PDF** panel. |
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Post to LinkedIn or schedule a post" icon="paper-plane" href="/core-features/post-to-linkedin">
+    Publish your ready carousel PDF to LinkedIn now, schedule it for later, and read delivery statuses.
+  </Card>
+
+  <Card title="Create a LinkedIn post" icon="linkedin" href="/core-features/creating-linkedin-carousels">
+    Create carousel, single-image, or text posts, edit slides on the canvas, and verify each slide.
+  </Card>
+
+  <Card title="Write LinkedIn carousel slides by hand" icon="pen" href="/core-features/write-linkedin-slides-by-hand">
+    Start a manual carousel from scratch without source articles and build its PDF.
+  </Card>
+
+  <Card title="Tag people and companies in a LinkedIn post" icon="at" href="/core-features/tag-people-and-companies-in-a-linkedin-post">
+    Tag LinkedIn profiles and company pages in your post text before generating the post.
+  </Card>
+</CardGroup>
