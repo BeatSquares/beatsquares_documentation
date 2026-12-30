@@ -11,6 +11,25 @@ rss: true
 ## Recent Updates
 
 <Update label="December 30, 2026" description="Released December 30, 2026">
+{/* release:2a7b8d10245d */}
+
+**Improvements**
+
+- **Warning for messages that stay drafts**: Saving a Blueprint that writes several times a day but auto-sends at only one posting time now shows a warning about the messages that will stay drafts.
+- **Select all shows what it selects**: Select all in the schedule dialog opens the whole list of Squares, so no hidden Square is ticked unseen.
+- **Refused LinkedIn tags are named**: When LinkedIn refuses a tag on a scheduled post, the failure names that tag.
+- **Webhook key stays with its server**: A podcast's stored webhook key is used only with the server it was saved for, and another server asks for its own key.
+- **Clearer audit log**: The audit log names the Editor who asked for a new tile design, and an item published again after a failed build is released only once.
+
+**Bug Fixes & Stability**
+
+- **RSS feed retries after an error**: A WhatsApp message that hits an error going into its RSS feed is tried again for up to an hour before it fails with a reason, and never appears in the feed twice.
+- **Hand-written slides need real content**: A hand-written slide counts as written only once its text or picture is filled in, not when a fixed word alone is changed.
+- **Cancelled schedules no longer read Failed**: A cancelled LinkedIn, Instagram, X or Bluesky schedule shows the item as it is on its card, for example Ready.
+
+</Update>
+
+<Update label="December 30, 2026" description="Released December 30, 2026">
 {/* release:532a5e683f72 */}
 
 **Improvements**
